@@ -35,6 +35,7 @@ namespace ASP_site.Pages.Events
             _context = context;
             EventList = new List<Event>();
             EventViews = new List<EventView>();
+            LiveEvents = new List<EventView>();
             CalendarDays = new List<CalendarCell>();
 
             AllCategoryGroups = Enum.GetValues(typeof(EventCategoryGroup))
@@ -70,6 +71,7 @@ namespace ASP_site.Pages.Events
 
         public IList<Event> EventList { get; set; }
         public IList<EventView> EventViews { get; set; }
+        public IList<EventView> LiveEvents { get; set; }
         public IList<CalendarCell> CalendarDays { get; set; }
         public IReadOnlyDictionary<DateOnly, List<EventView>> EventsByDay { get; private set; } =
             new Dictionary<DateOnly, List<EventView>>();
@@ -169,7 +171,7 @@ namespace ASP_site.Pages.Events
                                     .Column(c =>
                                     {
                                         c.Item().Text(evt.Name ?? "-").Bold().FontSize(10).FontColor(Colors.Black);
-                                        c.Item().Text($"{row.DisplayDay:MMM d, yyyy} · {row.TimeText} · {watchStr} · {row.CategoryText}")
+                                        c.Item().Text($"{row.DateText} · {row.TimeText} · {row.Status} · {watchStr} · {row.CategoryText}")
                                             .FontSize(8).FontColor(Colors.Grey.Darken1);
                                         if (!string.IsNullOrEmpty(evt.Description))
                                             c.Item().PaddingTop(2).Text(evt.Description).FontSize(8).FontColor(Colors.Grey.Darken2);
@@ -209,6 +211,18 @@ namespace ASP_site.Pages.Events
             views = ApplyDisplayDateFilter(views, forCalendar);
             EventViews = SortViews(views);
             EventList = EventViews.Select(v => v.Event).ToList();
+            LiveEvents = await LoadLiveEventsAsync();
+        }
+
+        private async Task<List<EventView>> LoadLiveEventsAsync()
+        {
+            var events = await QueryEventsAsync(TodayInZone.AddDays(-1), TodayInZone.AddDays(1));
+            return events.Select(ToView)
+                .Where(v => v.IsLive)
+                .OrderBy(v => v.DisplayTime == null ? 1 : 0)
+                .ThenBy(v => v.DisplayTime)
+                .ThenBy(v => v.Event.Name)
+                .ToList();
         }
 
         private void EnsureFilterDefaults()
@@ -338,7 +352,7 @@ namespace ASP_site.Pages.Events
             if (minDay.HasValue)
             {
                 var min = minDay.Value;
-                query = query.Where(e => e.Day >= min);
+                query = query.Where(e => (e.EndDay ?? e.Day) >= min);
             }
             if (maxDay.HasValue)
             {
@@ -375,16 +389,16 @@ namespace ASP_site.Pages.Events
 
             if (window != null)
             {
-                filtered = filtered.Where(v => v.DisplayDay >= window.Value.Start && v.DisplayDay <= window.Value.End);
+                filtered = filtered.Where(v => Overlaps(v.DisplayDay, v.DisplayEndDay, window.Value.Start, window.Value.End));
             }
             else if (forCalendar)
             {
                 var monthEnd = CalendarMonthStart.AddMonths(1).AddDays(-1);
-                filtered = filtered.Where(v => v.DisplayDay >= CalendarMonthStart && v.DisplayDay <= monthEnd);
+                filtered = filtered.Where(v => Overlaps(v.DisplayDay, v.DisplayEndDay, CalendarMonthStart, monthEnd));
             }
             else if (!ShowPastEvents)
             {
-                filtered = filtered.Where(v => v.DisplayDay >= TodayInZone);
+                filtered = filtered.Where(v => v.DisplayEndDay >= TodayInZone);
             }
 
             return filtered.ToList();
@@ -403,7 +417,8 @@ namespace ASP_site.Pages.Events
             }
 
             return views
-                .OrderBy(v => v.DisplayDay)
+                .OrderBy(v => v.IsLive ? 0 : 1)
+                .ThenBy(v => v.DisplayDay)
                 .ThenBy(v => v.DisplayTime == null ? 1 : 0)
                 .ThenBy(v => v.DisplayTime)
                 .ThenBy(v => v.Event.Name)
@@ -412,9 +427,25 @@ namespace ASP_site.Pages.Events
 
         private void BuildCalendarDays()
         {
-            EventsByDay = EventViews
-                .GroupBy(v => v.DisplayDay)
-                .ToDictionary(g => g.Key, g => g.OrderBy(v => v.DisplayTime == null ? 1 : 0).ThenBy(v => v.DisplayTime).ThenBy(v => v.Event.Name).ToList());
+            var byDay = new Dictionary<DateOnly, List<EventView>>();
+            foreach (var view in EventViews)
+            {
+                var last = view.DisplayEndDay < view.DisplayDay ? view.DisplayDay : view.DisplayEndDay;
+                for (var day = view.DisplayDay; day <= last; day = day.AddDays(1))
+                {
+                    if (!byDay.TryGetValue(day, out var list))
+                    {
+                        list = new List<EventView>();
+                        byDay[day] = list;
+                    }
+                    list.Add(view);
+                }
+            }
+            foreach (var list in byDay.Values)
+            {
+                list.Sort(CompareDayEvents);
+            }
+            EventsByDay = byDay;
 
             var window = GetRangeWindow();
             var first = CalendarMonthStart;
@@ -441,6 +472,25 @@ namespace ASP_site.Pages.Events
             }
         }
 
+        private static int CompareDayEvents(EventView a, EventView b)
+        {
+            var live = (a.IsLive ? 0 : 1).CompareTo(b.IsLive ? 0 : 1);
+            if (live != 0) return live;
+            var aMissing = a.DisplayTime == null ? 1 : 0;
+            var bMissing = b.DisplayTime == null ? 1 : 0;
+            var missing = aMissing.CompareTo(bMissing);
+            if (missing != 0) return missing;
+            if (a.DisplayTime.HasValue && b.DisplayTime.HasValue)
+            {
+                var time = a.DisplayTime.Value.CompareTo(b.DisplayTime.Value);
+                if (time != 0) return time;
+            }
+            return string.Compare(a.Event.Name, b.Event.Name, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool Overlaps(DateOnly start, DateOnly end, DateOnly windowStart, DateOnly windowEnd)
+            => start <= windowEnd && end >= windowStart;
+
         public EventView ToView(Event evt)
         {
             var categoryText = evt.CategoryGroup?.ToString() ?? "-";
@@ -449,35 +499,85 @@ namespace ASP_site.Pages.Events
                 categoryText += $" / {GetEnumDisplayName(evt.Category)}";
             }
 
-            if (!string.IsNullOrEmpty(evt.TimeDisplay) || !evt.SortTime.HasValue)
+            var dateOnly = !string.IsNullOrEmpty(evt.TimeDisplay) || !evt.SortTime.HasValue;
+            DateOnly displayDay;
+            TimeOnly? displayTime;
+            DateOnly displayEndDay;
+            TimeOnly? displayEndTime;
+            DateTime? startUtc = null;
+            DateTime? endUtc = null;
+
+            if (dateOnly)
             {
-                return new EventView
+                displayDay = evt.Day;
+                displayTime = evt.SortTime;
+                displayEndDay = evt.EndDay ?? evt.Day;
+                displayEndTime = null;
+            }
+            else
+            {
+                var converted = ConvertFromEastern(evt.Day, evt.SortTime!.Value, _eastern, _displayZone);
+                displayDay = converted.Day;
+                displayTime = converted.Time;
+                startUtc = converted.Utc;
+
+                if (evt.EndTime.HasValue)
                 {
-                    Event = evt,
-                    DisplayDay = evt.Day,
-                    DisplayTime = evt.SortTime,
-                    TimeText = Event.FormatTime(evt.SortTime, evt.TimeDisplay, TzSuffix),
-                    ChipTimeText = Event.FormatTime(evt.SortTime, evt.TimeDisplay, suffix: null),
-                    DateText = evt.Day.ToString("dddd, MMMM d, yyyy"),
-                    CategoryText = categoryText,
-                    WatchText = FormatWatch(evt),
-                    UtcIso = GetUtcIsoForEvent(evt)
-                };
+                    var end = ConvertFromEastern(evt.EndDay ?? evt.Day, evt.EndTime.Value, _eastern, _displayZone);
+                    displayEndDay = end.Day;
+                    displayEndTime = end.Time;
+                    endUtc = end.Utc;
+                }
+                else
+                {
+                    displayEndDay = evt.EndDay ?? displayDay;
+                    displayEndTime = null;
+                }
             }
 
-            var converted = ConvertFromEastern(evt.Day, evt.SortTime.Value, _eastern, _displayZone);
+            if (displayEndDay < displayDay)
+                displayEndDay = displayDay;
+
+            var status = GetStatus(evt.IsPointInTime, dateOnly, displayDay, displayEndDay, startUtc, endUtc);
             return new EventView
             {
                 Event = evt,
-                DisplayDay = converted.Day,
-                DisplayTime = converted.Time,
-                TimeText = Event.FormatTime(converted.Time, null, TzSuffix),
-                ChipTimeText = Event.FormatTime(converted.Time, null, suffix: null),
-                DateText = converted.Day.ToString("dddd, MMMM d, yyyy"),
+                DisplayDay = displayDay,
+                DisplayEndDay = displayEndDay,
+                DisplayTime = displayTime,
+                DisplayEndTime = displayEndTime,
+                TimeText = Event.FormatTimeRange(displayTime, displayEndTime, evt.TimeDisplay, TzSuffix),
+                ChipTimeText = Event.FormatTime(displayTime, evt.TimeDisplay, suffix: null),
+                DateText = Event.FormatDateRange(displayDay, displayEndDay),
                 CategoryText = categoryText,
                 WatchText = FormatWatch(evt),
-                UtcIso = converted.Utc.ToString("yyyy-MM-ddTHH:mm:ssZ")
+                UtcIso = startUtc?.ToString("yyyy-MM-ddTHH:mm:ssZ") ?? GetUtcIsoForEvent(evt),
+                Status = status
             };
+        }
+
+        private EventTiming GetStatus(bool point, bool dateOnly, DateOnly displayDay, DateOnly displayEndDay, DateTime? startUtc, DateTime? endUtc)
+        {
+            var nowUtc = DateTime.UtcNow;
+            if (point)
+            {
+                if (startUtc.HasValue)
+                    return nowUtc < startUtc.Value ? EventTiming.Upcoming : EventTiming.Ended;
+                return TodayInZone <= displayDay ? EventTiming.Upcoming : EventTiming.Ended;
+            }
+
+            if (dateOnly || !startUtc.HasValue)
+            {
+                if (TodayInZone < displayDay) return EventTiming.Upcoming;
+                if (TodayInZone > displayEndDay) return EventTiming.Ended;
+                return EventTiming.Live;
+            }
+
+            if (nowUtc < startUtc.Value) return EventTiming.Upcoming;
+            if (endUtc.HasValue)
+                return nowUtc < endUtc.Value ? EventTiming.Live : EventTiming.Ended;
+            if (TodayInZone > displayEndDay) return EventTiming.Ended;
+            return EventTiming.Live;
         }
 
         public static (DateOnly Day, TimeOnly Time, DateTime Utc) ConvertFromEastern(DateOnly day, TimeOnly time, TimeZoneInfo destZone)
@@ -602,13 +702,15 @@ namespace ASP_site.Pages.Events
         private string BuildCsv()
         {
             var sb = new StringBuilder();
-            sb.AppendLine($"Name,Date,Time ({TzSuffix}),Platform,Channel,Category,Description,Link");
+            sb.AppendLine($"Name,Date,End date,Time ({TzSuffix}),End time ({TzSuffix}),Status,Platform,Channel,Category,Description,Link");
             foreach (var row in EventViews)
             {
                 var evt = row.Event;
                 var platformStr = evt.Platform?.ToString() ?? "";
                 var channelStr = evt.Channel ?? "";
-                sb.AppendLine($"{EscapeCsv(evt.Name ?? "")},{row.DisplayDay:yyyy-MM-dd},{EscapeCsv(row.TimeText)},{platformStr},{EscapeCsv(channelStr)},{EscapeCsv(row.CategoryText)},{EscapeCsv(evt.Description ?? "")},{EscapeCsv(evt.Link ?? "")}");
+                var startTime = Event.FormatTime(row.DisplayTime, evt.TimeDisplay, TzSuffix);
+                var endTime = row.DisplayEndTime.HasValue ? Event.FormatTime(row.DisplayEndTime, null, TzSuffix) : "";
+                sb.AppendLine($"{EscapeCsv(evt.Name ?? "")},{row.DisplayDay:yyyy-MM-dd},{row.DisplayEndDay:yyyy-MM-dd},{EscapeCsv(startTime)},{EscapeCsv(endTime)},{row.Status},{platformStr},{EscapeCsv(channelStr)},{EscapeCsv(row.CategoryText)},{EscapeCsv(evt.Description ?? "")},{EscapeCsv(evt.Link ?? "")}");
             }
             return sb.ToString();
         }
@@ -705,17 +807,35 @@ namespace ASP_site.Pages.Events
             catch { return null; }
         }
 
+        public enum EventTiming
+        {
+            Live,
+            Upcoming,
+            Ended
+        }
+
         public class EventView
         {
             public required Event Event { get; set; }
             public DateOnly DisplayDay { get; set; }
+            public DateOnly DisplayEndDay { get; set; }
             public TimeOnly? DisplayTime { get; set; }
+            public TimeOnly? DisplayEndTime { get; set; }
             public string TimeText { get; set; } = string.Empty;
             public string ChipTimeText { get; set; } = string.Empty;
             public string DateText { get; set; } = string.Empty;
             public string CategoryText { get; set; } = string.Empty;
             public string WatchText { get; set; } = string.Empty;
             public string? UtcIso { get; set; }
+            public EventTiming Status { get; set; }
+            public bool IsLive => Status == EventTiming.Live;
+            public bool IsUpcoming => Status == EventTiming.Upcoming;
+            public string StatusClass => Status switch
+            {
+                EventTiming.Live => "event-status event-status-live",
+                EventTiming.Upcoming => "event-status event-status-upcoming",
+                _ => "event-status event-status-ended"
+            };
         }
 
         public class CalendarCell

@@ -19,8 +19,12 @@
                     <a asp-page="./Post" asp-route-slug="@post.Slug" class="list-group-item list-group-item-action flex-column align-items-start bg-dark text-light border-secondary mb-3 rounded">
                         <div class="d-flex w-100 justify-content-between">
                             <h5 class="mb-1">@post.Title</h5>
-                            <small class="text-muted">@post.Date.ToString("MMMM dd, yyyy")</small>
+                            <small class="text-muted text-nowrap ms-3">@post.Date.ToString("MMMM dd, yyyy")</small>
                         </div>
+                        @if (!string.IsNullOrEmpty(post.Excerpt))
+                        {
+                            <p class="blog-excerpt mb-1">@post.Excerpt</p>
+                        }
                     </a>
                 }
             </div>

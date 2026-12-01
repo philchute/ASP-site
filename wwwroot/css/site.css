@@ -66,8 +66,21 @@ a:hover, .nav-link:hover {
 .bg-dark {
     background-color: rgba(5, 5, 5, 0.85) !important; /* Semi-transparent black */
     border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important; /* Subtle border */
-    backdrop-filter: blur(5px); /* Nice blur effect */
-    z-index: 1030; /* Ensure navbar stays on top */
+}
+
+/* Stacking and blur stay on the bar and footer. Content with .bg-dark
+   (list rows, cards) must not share the navbar's z-index or it paints over menus. */
+.navbar.bg-dark,
+.footer.bg-dark {
+    backdrop-filter: blur(5px);
+}
+
+.navbar.bg-dark {
+    z-index: 1030;
+}
+
+.footer.bg-dark {
+    z-index: 1000;
 }
 
 .navbar {
@@ -100,6 +113,12 @@ a:hover, .nav-link:hover {
 .card, .list-group-item {
     background-color: #0a0a0a;
     border-color: #222;
+}
+
+/* Dates and previews inside linked rows. The global link color would otherwise paint them blue. */
+.list-group-item small,
+.list-group-item .blog-excerpt {
+    color: #888 !important;
 }
 
 .card-header {
@@ -648,6 +667,64 @@ section.grid a:hover {
 .event-cal-more:focus {
     color: #fff;
     outline: none;
+}
+
+.event-chip.is-continued {
+    opacity: 0.72;
+    background: transparent;
+    border-left-style: dashed;
+}
+
+.event-chip.is-live {
+    background: rgba(92, 191, 122, 0.18);
+}
+
+.event-now {
+    border: 1px solid rgba(92, 191, 122, 0.45);
+    background: rgba(92, 191, 122, 0.08);
+    padding: 0.75rem 1rem 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.event-now-title {
+    font-size: 1rem;
+    margin: 0 0 0.35rem;
+    color: #d7ffe4;
+}
+
+.event-now-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    align-items: baseline;
+    padding: 0.35rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.event-status {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+    vertical-align: middle;
+}
+
+.event-status-live {
+    background: #1e7a3a;
+    color: #fff;
+}
+
+.event-status-upcoming {
+    background: #24365c;
+    color: #c5d4ff;
+}
+
+.event-status-ended {
+    background: #2a2a2a;
+    color: #999;
 }
 
 .event-day-panel {

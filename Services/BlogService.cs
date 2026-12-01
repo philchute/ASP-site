@@ -86,6 +86,7 @@ namespace ASP_site.Services
                     Title = filename,
                     Date = DateTime.Now, 
                     Content = rawContent,
+                    Excerpt = BuildExcerpt(rawContent),
                 };
             }
 
@@ -102,7 +103,38 @@ namespace ASP_site.Services
                 Title = title,
                 Date = date,
                 Content = body,
+                Excerpt = BuildExcerpt(body),
             };
+        }
+
+        private static string BuildExcerpt(string markdown, int maxLength = 180)
+        {
+            if (string.IsNullOrWhiteSpace(markdown))
+            {
+                return string.Empty;
+            }
+
+            var paragraph = Regex.Split(markdown.Trim(), @"\r?\n\s*\r?\n")[0];
+            paragraph = Regex.Replace(paragraph, @"!\[[^\]]*\]\([^)]+\)", "");
+            paragraph = Regex.Replace(paragraph, @"\[([^\]]+)\]\([^)]+\)", "$1");
+            paragraph = Regex.Replace(paragraph, @"\[([^\]]+)\]\[[^\]]*\]", "$1");
+            paragraph = Regex.Replace(paragraph, @"[*_]{1,3}([^*_]+)[*_]{1,3}", "$1");
+            paragraph = Regex.Replace(paragraph, @"`([^`]+)`", "$1");
+            paragraph = Regex.Replace(paragraph, @"^#+\s*", "", RegexOptions.Multiline);
+            paragraph = Regex.Replace(paragraph, @"\s+", " ").Trim();
+
+            if (paragraph.Length <= maxLength)
+            {
+                return paragraph;
+            }
+
+            var cut = paragraph.LastIndexOf(' ', maxLength);
+            if (cut < maxLength / 2)
+            {
+                cut = maxLength;
+            }
+
+            return paragraph[..cut].TrimEnd() + "…";
         }
 
         private string? ExtractValue(string metadata, string key)

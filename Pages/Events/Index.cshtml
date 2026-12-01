@@ -130,6 +130,32 @@
         <i>(@(Model.EventViews?.Count ?? 0) shown)</i>
     </p>
 
+    @if (Model.LiveEvents.Count > 0)
+    {
+        <section class="event-now" aria-label="Happening now">
+            <h2 class="event-now-title">Happening now</h2>
+            @foreach (var row in Model.LiveEvents)
+            {
+                var evt = row.Event;
+                <div class="event-now-row">
+                    <span class="@row.StatusClass">Live</span>
+                    <span class="fw-bold">
+                        @if (evt.Link != null)
+                        {
+                            <a href="@evt.Link" target="_blank" rel="noopener" class="text-decoration-none">@(evt.Name ?? "-")</a>
+                        }
+                        else
+                        {
+                            @(evt.Name ?? "-")
+                        }
+                    </span>
+                    <span class="text-muted">@row.DateText@if (!string.IsNullOrEmpty(row.TimeText)) { <text> · @row.TimeText</text> }</span>
+                    <span class="text-muted">@row.WatchText</span>
+                </div>
+            }
+        </section>
+    }
+
     @if (Model.IsCalendarView)
     {
         var prev = Model.PreviousMonth;
@@ -169,10 +195,14 @@
                         </button>
                         @foreach (var row in shown)
                         {
-                            var chipLabel = string.IsNullOrEmpty(row.ChipTimeText)
+                            var continued = cell.Date > row.DisplayDay;
+                            var chipLabel = continued || string.IsNullOrEmpty(row.ChipTimeText)
                                 ? row.Event.Name
                                 : $"{row.ChipTimeText} {row.Event.Name}";
-                            <button type="button" class="event-chip @ASP_site.Pages.Events.IndexModel.ChipClass(row.Event.CategoryGroup)" data-day="@iso" title="@chipLabel">
+                            var chipClass = ASP_site.Pages.Events.IndexModel.ChipClass(row.Event.CategoryGroup)
+                                + (continued ? " is-continued" : "")
+                                + (row.IsLive ? " is-live" : "");
+                            <button type="button" class="event-chip @chipClass" data-day="@iso" title="@chipLabel">
                                 @chipLabel
                             </button>
                         }
@@ -210,6 +240,10 @@
                             <div class="p-1 text-center col-sm-2 text-muted">@row.CategoryText</div>
                             <div class="p-1 text-start col-sm">
                                 <div class="fw-bold">
+                                    @if (row.IsLive || row.IsUpcoming)
+                                    {
+                                        <span class="@row.StatusClass me-1">@row.Status</span>
+                                    }
                                     @if (evt.Link != null)
                                     {
                                         <a href="@evt.Link" target="_blank" rel="noopener" class="text-decoration-none">@(evt.Name ?? "-")</a>
@@ -257,6 +291,10 @@
                         <div class="p-1 text-center col-sm-2 text-muted">@row.WatchText</div>
                         <div class="p-1 text-center col-sm-2 text-muted">@row.CategoryText</div>
                         <div class="p-1 text-start col-sm fw-bold" title="@titleAttr">
+                            @if (row.IsLive || row.IsUpcoming)
+                            {
+                                <span class="@row.StatusClass me-1">@row.Status</span>
+                            }
                             @if (evt.Link != null)
                             {
                                 <a href="@evt.Link" target="_blank" rel="noopener" class="text-decoration-none">@(evt.Name ?? "-")</a>

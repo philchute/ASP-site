@@ -192,6 +192,14 @@ namespace ASP_site.Data.Initializers
                     Content = "<p>Updated events, books, maps, and other data.</p>",
                     PostedDate = new DateTime(2026, 8, 30, 12, 0, 0, DateTimeKind.Utc), Author = "Phil",
                     Tags = new List<Tag> { tags.Single(t => t.Name == "Website Update"), tags.Single(t => t.Name == "Gaming Update") }
+                },
+                new UpdatePost
+                {
+                    Id = 23,
+                    Title = "Sometimes I do things",
+                    Content = "<p>Updated events page and added some 2027 events.</p>",
+                    PostedDate = new DateTime(2026, 11, 30, 12, 0, 0, DateTimeKind.Utc), Author = "Phil",
+                    Tags = new List<Tag> { tags.Single(t => t.Name == "Website Update"), tags.Single(t => t.Name == "Gaming Update") }
                 }
             };
             return (posts, tags);
