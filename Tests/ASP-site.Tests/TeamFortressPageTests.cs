@@ -33,9 +33,25 @@ namespace ASP_site.Tests
 
             var tf2 = page.Families.Single(f => f.Host.GameID == "tf2");
             Assert.True(tf2.Host.IsTeamFortress);
-            Assert.Contains(tf2.Mods, m => m.GameID == "tf2classic");
+            Assert.Contains(tf2.Mods, m => m.GameID == "tf2classified");
             Assert.Contains(tf2.Mods, m => m.GameID == "openfortress");
             Assert.DoesNotContain(tf2.Mods, m => m.GameID == "tf2");
+
+            var quake2 = page.Families.Single(f => f.Host.GameID == "quake2");
+            Assert.Contains(quake2.Mods, m => m.GameID == "q2customtf");
+
+            var eliteForce = page.Families.Single(f => f.Host.GameID == "startrekeliteforce");
+            Assert.Contains(eliteForce.Mods, m => m.GameID == "teamelite");
+
+            var ut = page.Families.Single(f => f.Host.GameID == "ut");
+            Assert.Contains(ut.Mods, m => m.GameID == "unrealfortress");
+
+            var ut2004 = page.Families.Single(f => f.Host.GameID == "ut2004");
+            Assert.Contains(ut2004.Mods, m => m.GameID == "unrealfortressevo");
+
+            var gangGarrison = page.Families.Single(f => f.Host.GameID == "ganggarrison2");
+            Assert.True(gangGarrison.Host.IsTeamFortress);
+            Assert.Empty(gangGarrison.Mods);
         }
 
         [Fact]

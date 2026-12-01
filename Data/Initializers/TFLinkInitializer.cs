@@ -422,7 +422,24 @@ namespace ASP_site.Data.Initializers
         new Link { GameID = "tfc", Label = "How to shoop the shoop", Description = "How to shoop the shoop",
           LinkType = LinkType.Guide, MapID = "shoop", Url = "https://www.youtube.com/watch?v=sIaEaAeiIgo" },
         new Link { GameID = "ff", Label = "shutdown2 map guide", Description = "shutdown2 map guide",
-          LinkType = LinkType.Guide, MapID = "shutdown2", Url = "https://www.youtube.com/watch?v=Z2GIVYdFk9k" }
+          LinkType = LinkType.Guide, MapID = "shutdown2", Url = "https://www.youtube.com/watch?v=Z2GIVYdFk9k" },
+
+        new Link { GameID = "ganggarrison2", Label = "Gang Garrison 2", Description = "Gang Garrison 2 official site",
+          LinkType = LinkType.Official, Url = "https://www.ganggarrison.com/" },
+
+        new Link { GameID = "q2customtf", Label = "ProzacQ2 CustomTF", Description = "ProzacQ2 CustomTF official site",
+          LinkType = LinkType.Official, Url = "http://quake.midioz.com/quake2/" },
+        new Link { GameID = "q2customtf", Label = "Prozac CustomTF Discord", Description = "Prozac CustomTF Discord",
+          LinkType = LinkType.Discord, Url = "https://discord.gg/q4XdQpG" },
+
+        new Link { GameID = "teamelite", Label = "Team Elite on ModDB", Description = "Team Elite, a Team Fortress mod for Star Trek: Voyager - Elite Force",
+          LinkType = LinkType.Download, Url = "https://www.moddb.com/mods/team-elite" },
+
+        new Link { GameID = "unrealfortress", Label = "Unreal Fortress on ModDB", Description = "Unreal Fortress, a Team Fortress mod for Unreal Tournament",
+          LinkType = LinkType.Download, Url = "https://www.moddb.com/mods/unreal-fortress" },
+
+        new Link { GameID = "unrealfortressevo", Label = "Unreal Fortress Evolution on ModDB", Description = "Unreal Fortress Evolution, a Team Fortress mod for Unreal Tournament 2004",
+          LinkType = LinkType.Download, Url = "https://www.moddb.com/mods/unreal-fortress-evolution" },
       };
     }
   }

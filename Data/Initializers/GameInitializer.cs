@@ -3568,6 +3568,22 @@ namespace ASP_site.Data.Initializers {
           ]
         },
         new Game {
+          GameID = "ganggarrison2",
+          Name = "Gang Garrison 2",
+          IsTeamFortress = true,
+          Description = "A free 2D demake of Team Fortress 2, with the nine classes and team modes in an 8-bit multiplayer game.",
+          Developer = "Faucet Software",
+          IsFree = true,
+          IsPaid = false,
+          IsOpenSource = true,
+          IsCommunityMaintained = true,
+          Genre = Genre.FPS,
+          PlayWith = new List<int> { 0 },
+          ReleaseDates = [
+            new ReleaseDate{Year = 2008},
+          ]
+        },
+        new Game {
           GameID = "gmod",
           Name = "Garry's Mod",
           Description = "Source engine sandbox game.",
@@ -5433,6 +5449,22 @@ namespace ASP_site.Data.Initializers {
           }
         },
         new Game {
+          GameID = "q2customtf",
+          Name = "Quake 2 CustomTF",
+          IsTeamFortress = true,
+          Description = "A Quake 2 port of CustomTF by Clan Prozac. It is in beta, with weekly playtests, and is the first playable Fortress mod for Quake 2.",
+          ModForGameID = "quake2",
+          EngineID = "idtech2",
+          Developer = "Clan Prozac",
+          IsFree = true,
+          IsPaid = false,
+          IsOpenSource = false,
+          IsReleased = false,
+          IsCommunityMaintained = true,
+          Genre = Genre.FPS,
+          PlayWith = new List<int> { 0 },
+        },
+        new Game {
           GameID = "q3f",
           Name = "Quake 3 Fortress",
           IsTeamFortress = true,
@@ -6620,6 +6652,22 @@ namespace ASP_site.Data.Initializers {
           ]
         },
         new Game {
+          GameID = "teamelite",
+          Name = "Team Elite",
+          IsTeamFortress = true,
+          Description = "A Team Fortress mod for Star Trek: Voyager - Elite Force, with ten Star Trek classes, sentries, and team abilities. Version 2.0 was released in 2003.",
+          ModForGameID = "startrekeliteforce",
+          EngineID = "idtech3",
+          IsFree = true,
+          IsPaid = false,
+          IsOpenSource = false,
+          Genre = Genre.FPS,
+          PlayWith = new List<int> { 0 },
+          ReleaseDates = [
+            new ReleaseDate{Year = 2003, Month = 8, Day = 28},
+          ]
+        },
+        new Game {
           GameID = "tf2",
           Name = "Team Fortress 2",
           IsTeamFortress = true,
@@ -6648,7 +6696,7 @@ namespace ASP_site.Data.Initializers {
           GameID = "tf2classified",
           Name = "Team Fortress 2: Classified",
           IsTeamFortress = true,
-          Description = "A Source engine mod that recreates the 2008 era of Team Fortress 2.",
+          Description = "A Source engine mod that recreates the 2008 era of Team Fortress 2, was formally known as 'Team Fortress 2: Classic'.",
           ModForGameID = "tf2",
           EngineID = "source",
           SteamID = 3545060,
@@ -7413,6 +7461,39 @@ namespace ASP_site.Data.Initializers {
             MasterServerKey = "333networks",
             QueryProtocol = "GameSpy",
           }
+        },
+        new Game {
+          GameID = "unrealfortress",
+          Name = "Unreal Fortress",
+          IsTeamFortress = true,
+          Description = "A class-based Team Fortress total conversion for Unreal Tournament, with nine classes and modes including capture the flag, command points, and escort.",
+          ModForGameID = "ut",
+          EngineID = "unreal",
+          IsFree = true,
+          IsPaid = false,
+          IsOpenSource = false,
+          Genre = Genre.FPS,
+          PlayWith = new List<int> { 0 },
+          ReleaseDates = [
+            new ReleaseDate{Year = 2002},
+          ]
+        },
+        new Game {
+          GameID = "unrealfortressevo",
+          Name = "Unreal Fortress Evolution",
+          IsTeamFortress = true,
+          Description = "The Unreal Tournament 2004 follow-up to Unreal Fortress. A public beta was released in 2005, and the project never left beta.",
+          ModForGameID = "ut2004",
+          EngineID = "unreal2",
+          IsFree = true,
+          IsPaid = false,
+          IsOpenSource = false,
+          IsReleased = false,
+          Genre = Genre.FPS,
+          PlayWith = new List<int> { 0 },
+          ReleaseDates = [
+            new ReleaseDate{Year = 2005},
+          ]
         },
         new Game {
           GameID = "ut",
