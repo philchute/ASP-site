@@ -46,13 +46,5 @@
     "DataFile": "portugueseGiannotti.json",
     "Tier": 2,
     "IsDefaultInTier": false
-  },
-  {
-    "LanguageKey": "userNotes",
-    "DisplayName": "Phil's Notes & Commentary",
-    "SourceInfo": "Phil's notes and commentary",
-    "DataFile": "notes.json",
-    "Tier": 3,
-    "IsDefaultInTier": true
   }
 ]

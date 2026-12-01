@@ -1,8 +1,9 @@
 # tractatus-json-structure-to-json-template.py
 #
 # README:
-# This script generates a template JSON file for creating new translations or commentary
-# for the Tractatus Logico-Philosophicus.
+# This script generates a template JSON file for creating new translations
+# of the Tractatus Logico-Philosophicus. Commentary tracks live in
+# wwwroot/data/commentary/, as markdown keyed by the printed proposition numbers.
 #
 # Purpose:
 # To extract all unique proposition IDs from 'wwwroot/data/structure.json' and create
@@ -16,8 +17,8 @@
 #
 # Next Steps:
 # 1. Copy 'blank_translation_template.json' to a new file in the 'wwwroot/data/'
-#    directory (e.g., 'my_new_translation.json', 'modern_text.json', 'notes.json').
-# 2. Edit the new JSON file to add your translation text or notes for each proposition ID.
+#    directory (e.g., 'my_new_translation.json', 'modern_text.json').
+# 2. Edit the new JSON file to add translation text for each proposition ID.
 # 3. Update 'wwwroot/data/language-info.json' to include metadata for your new
 #    translation, pointing the 'DataFile' property to your new JSON file name.
 import json
@@ -82,7 +83,7 @@ def generate_blank_template_file():
         with open(BLANK_TEMPLATE_OUTPUT_FILE, 'w', encoding='utf-8') as f:
             json.dump(blank_data, f, indent=2, ensure_ascii=False)
         print(f"Successfully generated blank template: {BLANK_TEMPLATE_OUTPUT_FILE}")
-        print(f"You can now copy this file to create new translation/notes files (e.g., modern_text.json, notes.json).")
+        print(f"You can now copy this file to create a new translation file (e.g., modern_text.json).")
     except IOError as e:
         print(f"Error writing {BLANK_TEMPLATE_OUTPUT_FILE}: {e}")
 

@@ -1,5 +1,6 @@
 [
   {
+    "Id": "mounce1981",
     "Title": "Wittgenstein's Tractatus An Introduction",
     "Author": "H.O. Mounce",
     "Publisher": "State University of Chicago Press",
@@ -8,6 +9,7 @@
     "Notes": ""
   },
   {
+    "Id": "schulte1992",
     "Title": "Wittgenstein An Introduction",
     "Author": "Joachim Schulte",
     "Translator": "William H. Brenner and John F. Holley",
@@ -17,6 +19,7 @@
     "Notes": "Chapter 2 focuses on the Tractatus. 'How to read the Tractatus. Philosophy. World. Signs. Analysis and Picture. Saying and Show - Logic. Limits.' Very critical of perceived contradictions in the Tractatus."
   },
   {
+    "Id": "white2006",
     "Title": "Wittgenstein's Tractatus Logico-Philosophicus Readers Guide",
     "Author": "Roger M. White",
     "Publisher": "Continuum",
@@ -25,6 +28,7 @@
     "Notes": "Context, Overview of Themes, then largely a reading accompaniment to the Tractatus. Reception and Influence. Further Reading."
   },
   {
+    "Id": "ogden1922",
     "Title": "Wittgenstein's Tractatus Logico-Philosophicus",
     "Author": "Ludwig Wittgenstein, Translated by C.K. Ogden",
     "Publisher": "Dover Publications",
@@ -33,6 +37,7 @@
     "Notes": "1922 by Routledge and Kegan Paul Ltd, 1955 Edition includes index and new introduction, 1999 Dover edition"
   },
   {
+    "Id": "pi1953",
     "Title": "Philosophical Investigations",
     "Author": "Ludwig Wittgenstein, Translated by G.E.M. Anscombe",
     "Publisher": "Blackwell Publishing Ltd.",

@@ -67,16 +67,6 @@ namespace ASP_site.Models
             return string.IsNullOrEmpty(suffix) ? formatted : $"{formatted} {suffix}";
         }
 
-        /// <summary>Formats a start/end clock as "2:00 PM – 4:00 PM ET". TimeDisplay replaces the range when set.</summary>
-        public static string FormatTimeRange(TimeOnly? start, TimeOnly? end, string? timeDisplay, string? suffix = "ET")
-        {
-            if (!string.IsNullOrEmpty(timeDisplay)) return timeDisplay;
-            if (!start.HasValue) return string.Empty;
-            if (!end.HasValue || end.Value == start.Value) return FormatTime(start, null, suffix);
-            var range = $"{start.Value:h:mm tt} – {end.Value:h:mm tt}";
-            return string.IsNullOrEmpty(suffix) ? range : $"{range} {suffix}";
-        }
-
         /// <summary>Single day as "Sunday, November 30, 2026", or a span as "Nov 24 – Dec 12, 2026".</summary>
         public static string FormatDateRange(DateOnly start, DateOnly end)
         {

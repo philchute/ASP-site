@@ -170,8 +170,123 @@
 .proposition-text-content {
     line-height: 1.6;
     color: #c8c8c8;
+    white-space: pre-line;
 }
 
 .proposition-text-content.empty-text {
     min-height: 50px;
+}
+
+.reading-config {
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    color: #c8c8c8;
+    text-align: left;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.reading-config strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #9d65ff;
+}
+
+.reading-option {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.6rem;
+    margin: 0 0 6px;
+    font-size: 0.9em;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.reading-option input {
+    margin: 0;
+}
+
+.reading-title {
+    font-weight: bold;
+    color: #c8c8c8;
+}
+
+.reading-blurb {
+    color: #8a8a8a;
+    font-weight: normal;
+}
+
+.tractatus-crossrefs {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    background-color: #0e0e0e;
+    border-radius: .20rem;
+    border-left: 3px solid #ffa028;
+    font-size: 0.92em;
+}
+
+.tractatus-crossrefs p {
+    margin: 0 0 6px;
+}
+
+.tractatus-crossrefs p:last-child {
+    margin-bottom: 0;
+}
+
+.tractatus-crossrefs a {
+    margin-right: 0.7rem;
+}
+
+.crossref-label {
+    color: #ffa028;
+    margin-right: 0.4rem;
+}
+
+.commentary-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #0e0e0e;
+    border-radius: .20rem;
+    border-left: 3px solid #9d65ff;
+}
+
+.commentary-section h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+    color: #9d65ff;
+    font-weight: bold;
+}
+
+.commentary-scope {
+    color: #ffa028;
+    font-size: 0.85em;
+    margin-bottom: 0.6rem;
+}
+
+.commentary-entry + .commentary-entry {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #222;
+}
+
+.commentary-body {
+    line-height: 1.6;
+}
+
+.commentary-body p:last-child {
+    margin-bottom: 0;
+}
+
+.commentary-sources {
+    margin-top: 8px;
+    color: #9a9a9a;
+    font-size: 0.9em;
+}
+
+.tractatus-cite {
+    color: #ffa028;
 }

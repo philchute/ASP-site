@@ -679,28 +679,6 @@ section.grid a:hover {
     background: rgba(92, 191, 122, 0.18);
 }
 
-.event-now {
-    border: 1px solid rgba(92, 191, 122, 0.45);
-    background: rgba(92, 191, 122, 0.08);
-    padding: 0.75rem 1rem 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.event-now-title {
-    font-size: 1rem;
-    margin: 0 0 0.35rem;
-    color: #d7ffe4;
-}
-
-.event-now-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.75rem;
-    align-items: baseline;
-    padding: 0.35rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
 .event-status {
     display: inline-block;
     font-size: 0.65rem;

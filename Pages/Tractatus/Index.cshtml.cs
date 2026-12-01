@@ -1,27 +1,31 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Text.Json; // Required for System.Text.Json
+using System.Text.Json;
 using System.Collections.Generic;
-using System.Linq; // Required for LINQ operations like Select
-using System.IO; // Added for file operations
-using Microsoft.AspNetCore.Hosting; // Added for IWebHostEnvironment
+using System.Linq;
+using System.IO;
+using Microsoft.AspNetCore.Hosting;
+using ASP_site.Helpers;
+using ASP_site.Services;
 
 namespace ASP_site.Pages
 {
     public class TractatusModel : PageModel
     {
-        private readonly IWebHostEnvironment _environment; // Added
+        private readonly IWebHostEnvironment _environment;
+        private readonly MarkdownService _markdownService;
 
-        // We'll populate these later, perhaps from a service that parses the Tractatus
         public string? TractatusJsonData { get; private set; }
         public string? TranslationsJsonData { get; private set; }
+        public string? CommentaryJsonData { get; private set; }
 
         // Placeholder for Tractatus data structures
         public class TractatusPropositionNode
         {
             public string Id { get; set; } = "";
+            public string CanonicalId { get; set; } = "";
             public List<TractatusPropositionNode> Children { get; set; } = new List<TractatusPropositionNode>();
-            public int ReadingOrderIndex { get; set; } // New property
+            public int ReadingOrderIndex { get; set; }
         }
 
         public class TractatusTranslationData
@@ -48,10 +52,11 @@ namespace ASP_site.Pages
         }
 
         // Constructor for IWebHostEnvironment injection
-        public TractatusModel(IWebHostEnvironment environment) // Added
-        { // Added
-            _environment = environment; // Added
-        } // Added
+        public TractatusModel(IWebHostEnvironment environment, MarkdownService markdownService)
+        {
+            _environment = environment;
+            _markdownService = markdownService;
+        }
 
         private void AssignReadingOrder(List<TractatusPropositionNode> propositions, ref int currentIndex, int totalPropositions)
         {
@@ -91,7 +96,8 @@ namespace ASP_site.Pages
             {
                 var propNode = new TractatusPropositionNode
                 {
-                    Id = structureNode.Id
+                    Id = structureNode.Id,
+                    CanonicalId = TractatusNumbers.ToCanonical(structureNode.Id)
                 };
 
                 if (structureNode.Children != null && structureNode.Children.Any())
@@ -123,9 +129,9 @@ namespace ASP_site.Pages
 
             if (baseStructure == null)
             {
-                // Handle error: essential data missing
                 TractatusJsonData = "[]";
                 TranslationsJsonData = "{}";
+                CommentaryJsonData = "null";
                 return;
             }
 
@@ -167,17 +173,57 @@ namespace ASP_site.Pages
                 //.ThenBy(lm => lm.DisplayName)
                 .ToList();
             
-            TranslationsJsonData = JsonSerializer.Serialize(translationsData, serializationOptions);
+            var readingOrder = new List<string>();
+            var canonicalToTree = new Dictionary<string, string>(StringComparer.Ordinal);
+            CollectReadingOrder(propositions, readingOrder, canonicalToTree);
+            var knownCanonical = new HashSet<string>(readingOrder, StringComparer.Ordinal);
 
-            // Further escape backslashes for safe embedding in JavaScript single-quoted string for JSON.parse
-            if (TractatusJsonData != null)
+            Dictionary<string, string>? ogdenText = null;
+            if (translationsData.TranslationsByLanguage.TryGetValue("englishOgdenRamsey", out var ogden))
+                ogdenText = ogden;
+
+            var commentary = TractatusCommentaryLoader.Load(
+                dataPath,
+                _markdownService,
+                readingOrder,
+                canonicalToTree,
+                ogdenText);
+
+            if (ogdenText != null)
+                translationsData.TranslationsByLanguage["englishOgdenRamsey"] = LinkifyLanguage(ogdenText, knownCanonical);
+            if (translationsData.TranslationsByLanguage.TryGetValue("germanOriginal", out var german))
+                translationsData.TranslationsByLanguage["germanOriginal"] = LinkifyLanguage(german, knownCanonical);
+
+            TranslationsJsonData = JsonSerializer.Serialize(translationsData, serializationOptions);
+            CommentaryJsonData = JsonSerializer.Serialize(commentary, serializationOptions);
+
+            TractatusJsonData = TractatusNumbers.ForJsonScript(TractatusJsonData);
+            TranslationsJsonData = TractatusNumbers.ForJsonScript(TranslationsJsonData);
+            CommentaryJsonData = TractatusNumbers.ForJsonScript(CommentaryJsonData);
+        }
+
+        private static void CollectReadingOrder(
+            List<TractatusPropositionNode> nodes,
+            List<string> readingOrder,
+            Dictionary<string, string> canonicalToTree)
+        {
+            foreach (var node in nodes)
             {
-                TractatusJsonData = TractatusJsonData.Replace("\\", "\\\\"); // \ -> \\
+                readingOrder.Add(node.CanonicalId);
+                canonicalToTree[node.CanonicalId] = node.Id;
+                if (node.Children.Count > 0)
+                    CollectReadingOrder(node.Children, readingOrder, canonicalToTree);
             }
-            if (TranslationsJsonData != null)
-            {
-                TranslationsJsonData = TranslationsJsonData.Replace("\\", "\\\\"); // \ -> \\
-            }
+        }
+
+        private static Dictionary<string, string> LinkifyLanguage(
+            Dictionary<string, string> texts,
+            IReadOnlySet<string> knownCanonical)
+        {
+            var linked = new Dictionary<string, string>(texts.Count, StringComparer.Ordinal);
+            foreach (var pair in texts)
+                linked[pair.Key] = TractatusNumbers.LinkifyPropositionNumbers(pair.Value, knownCanonical);
+            return linked;
         }
     }
 } 

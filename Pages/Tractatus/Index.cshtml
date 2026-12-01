@@ -21,16 +21,23 @@
 </div>
 
 <!-- Data passed from Server-Side to Client-Side -->
+<script id="tractatus-propositions" type="application/json">@Html.Raw(Model.TractatusJsonData ?? "null")</script>
+<script id="tractatus-translations" type="application/json">@Html.Raw(Model.TranslationsJsonData ?? "null")</script>
+<script id="tractatus-commentary" type="application/json">@Html.Raw(Model.CommentaryJsonData ?? "null")</script>
 <script>
-    // Ensure the JSON data is correctly parsed and doesn't break if null/empty
-    try {
-        window.tractatusData = JSON.parse('@Html.Raw(Model.TractatusJsonData ?? "null")');
-        window.translationsData = JSON.parse('@Html.Raw(Model.TranslationsJsonData ?? "null")');
-    } catch (e) {
-        console.error("Error parsing Tractatus JSON data:", e);
-        window.tractatusData = null;
-        window.translationsData = null;
+    function readTractatusJson(id) {
+        var el = document.getElementById(id);
+        if (!el) return null;
+        try {
+            return JSON.parse(el.textContent);
+        } catch (e) {
+            console.error("Error parsing " + id + ":", e);
+            return null;
+        }
     }
+    window.tractatusData = readTractatusJson("tractatus-propositions");
+    window.translationsData = readTractatusJson("tractatus-translations");
+    window.commentaryData = readTractatusJson("tractatus-commentary");
 </script>
 
 <!-- React and ReactDOM -->

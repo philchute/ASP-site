@@ -1,0 +1,32 @@
+[
+  {
+    "id": "strict",
+    "title": "Strict reading",
+    "description": "The remarks taken as a doctrine: world, fact, picture, logic.",
+    "file": "strict.md"
+  },
+  {
+    "id": "evolutionary",
+    "title": "Evolutionary reading",
+    "description": "The book as an early theory that his later work revises.",
+    "file": "evolutionary.md"
+  },
+  {
+    "id": "resolute",
+    "title": "Resolute reading",
+    "description": "The formal system is written out so its danger shows.",
+    "file": "resolute.md"
+  },
+  {
+    "id": "therapeutic",
+    "title": "Therapeutic reading",
+    "description": "The book as nonsense, but helpful nonsense.",
+    "file": "therapeutic.md"
+  },
+  {
+    "id": "notes",
+    "title": "Notes",
+    "description": "Glossary, examples, and page cites, kept apart from any one reading.",
+    "file": "notes.md"
+  }
+]

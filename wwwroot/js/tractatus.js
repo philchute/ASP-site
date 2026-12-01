@@ -1,7 +1,7 @@
 // tractatus-app.js React application
 
 // Ensure React and ReactDOM are available (from CDN in Tractatus.cshtml)
-const { useState, useEffect, StrictMode, useRef } = React;
+const { useState, useEffect, useMemo, StrictMode, useRef } = React;
 
 // --- Global Configuration & Utilities ---
 
@@ -100,7 +100,7 @@ function NavBarItem({ proposition, onClick, isCurrentSelected, isAncestorPath })
 
     return (
         <div className={className} onClick={() => onClick(proposition.id)}>
-            {proposition.id}
+            {proposition.canonicalId || proposition.id}
         </div>
     );
 }
@@ -198,19 +198,72 @@ function TextWithMath({ text }) {
         return null; 
     }
 
-    return <div ref={textRef} />;
+    return <div ref={textRef} className="proposition-text-content" />;
 }
 
-// Content Pane Component
-function ContentPane({ proposition, translations, selectedLanguages }) {
+function ReadingsConfiguration({ tracks, selectedTracks, onTrackChange }) {
+    if (!tracks || tracks.length === 0) return null;
+
+    return (
+        <div className="reading-config">
+            <strong>Readings:</strong>
+            {tracks.map(track => (
+                <label key={track.id} className="reading-option">
+                    <input
+                        type="checkbox"
+                        checked={selectedTracks.includes(track.id)}
+                        onChange={() => onTrackChange(track.id)}
+                    />
+                    <span className="reading-title">{track.title}</span>
+                    {track.description && <span className="reading-blurb">{track.description}</span>}
+                </label>
+            ))}
+        </div>
+    );
+}
+
+function editionHref(edition, canonicalId) {
+    if (!edition || !canonicalId) return null;
+    if (canonicalId === "Preface") return edition.prefaceUrl || null;
+    if (!edition.numberedUrl) return null;
+    return edition.numberedUrl.replace("{canonical}", encodeURIComponent(canonicalId));
+}
+
+function entriesForRemark(track, treeId) {
+    if (!track || !track.entries) return [];
+    return track.entries.filter(entry => entry.treeIds && entry.treeIds.includes(treeId));
+}
+
+function ContentPane({ proposition, translations, selectedLanguages, commentary, selectedTracks, onContentClick }) {
     if (!proposition) {
       return <div className="content-pane" style={{ textAlign: 'center', paddingTop: '20px' }}>Select a proposition to view its details.</div>;
     }
 
-    const title = proposition.id === "Preface" ? "Preface" : `Proposition ${proposition.id}`;
+    const canonicalId = proposition.canonicalId || proposition.id;
+    const title = canonicalId === "Preface" ? "Preface" : `Proposition ${canonicalId}`;
+    const tracks = commentary?.tracks || [];
+    const cites = commentary?.cites?.[proposition.id] || [];
+    const citedBy = commentary?.citedBy?.[proposition.id] || [];
+    const editions = commentary?.editions || [];
+    const visibleEntries = tracks
+        .filter(track => selectedTracks.includes(track.id))
+        .map(track => ({ track, entries: entriesForRemark(track, proposition.id) }))
+        .filter(item => item.entries.length > 0);
+    const seenCitations = new Set();
+    const sources = [];
+    visibleEntries.forEach(item => {
+        item.entries.forEach(entry => {
+            (entry.citations || []).forEach(citation => {
+                const key = `${citation.workId}|${citation.locator || ""}`;
+                if (seenCitations.has(key)) return;
+                seenCitations.add(key);
+                sources.push(citation);
+            });
+        });
+    });
 
     return (
-        <div className={`content-pane`}>
+        <div className="content-pane" onClick={onContentClick}>
             <h3>{title}</h3>
 
             {selectedLanguages.length === 0 && (
@@ -223,7 +276,7 @@ function ContentPane({ proposition, translations, selectedLanguages }) {
 
                 let contentToRender;
                 if (text !== null && typeof text !== 'undefined' && text.trim() !== '') {
-                    const requiresKaTeX = /\[math\]/.test(text); // Check for the custom [math] tag
+                    const requiresKaTeX = /\[math\]/.test(text);
                     if (requiresKaTeX) {
                         contentToRender = <TextWithMath text={text} />;
                     } else {
@@ -240,21 +293,88 @@ function ContentPane({ proposition, translations, selectedLanguages }) {
                     </div>
                 );
             })}
+
+            {(cites.length > 0 || citedBy.length > 0 || editions.length > 0) && (
+                <div className="tractatus-crossrefs">
+                    {cites.length > 0 && (
+                        <p>
+                            <span className="crossref-label">Cites</span>
+                            {cites.map(canonical => (
+                                <a key={canonical} className="tractatus-ref" data-canonical={canonical} href={"#p" + canonical}>{canonical}</a>
+                            ))}
+                        </p>
+                    )}
+                    {citedBy.length > 0 && (
+                        <p>
+                            <span className="crossref-label">Cited by</span>
+                            {citedBy.map(canonical => (
+                                <a key={canonical} className="tractatus-ref" data-canonical={canonical} href={"#p" + canonical}>{canonical}</a>
+                            ))}
+                        </p>
+                    )}
+                    {editions.length > 0 && (
+                        <p>
+                            {editions.length > 1 && <span className="crossref-label">Editions</span>}
+                            {editions.map(edition => {
+                                const href = editionHref(edition, canonicalId);
+                                if (!href) return null;
+                                return (
+                                    <a key={edition.id || edition.label} href={href} target="_blank" rel="noopener noreferrer">{edition.label}</a>
+                                );
+                            })}
+                        </p>
+                    )}
+                </div>
+            )}
+
+            {visibleEntries.map(item => (
+                <div key={item.track.id} className="commentary-section">
+                    <h4>{item.track.title}</h4>
+                    {item.entries.map((entry, index) => (
+                        <div key={`${item.track.id}-${entry.scopeLabel}-${index}`} className="commentary-entry">
+                            <div className="commentary-scope">
+                                {entry.scopeLabel}
+                                {entry.title ? ` ${entry.title}` : ""}
+                            </div>
+                            <div className="commentary-body" dangerouslySetInnerHTML={{ __html: sanitizeText(entry.html) }}></div>
+                        </div>
+                    ))}
+                </div>
+            ))}
+
+            {sources.length > 0 && (
+                <p className="commentary-sources">
+                    Sources: {sources.map(citation => citation.label).join(" · ")}
+                </p>
+            )}
         </div>
     );
 }
 
 // Main Application Component
-function TractatusApp({ initialPropositions, initialTranslations }) {
+function TractatusApp({ initialPropositions, initialTranslations, initialCommentary }) {
     // Initialize selectedLanguages based on IsDefaultInTier from props first
     const initialSelectedLangs = initialTranslations?.availableTranslations
         ?.filter(lang => lang.isDefaultInTier)
         ?.map(lang => lang.languageKey) || [];
     const [selectedLanguages, setSelectedLanguages] = useState(initialSelectedLangs);
+    const tracks = initialCommentary?.tracks || [];
+    const [selectedTracks, setSelectedTracks] = useState(tracks.map(track => track.id));
 
     // Add missing state declarations
     const [navigationLevels, setNavigationLevels] = useState([]);
     const [currentAncestorPathIds, setCurrentAncestorPathIds] = useState([]);
+    const canonicalToTree = useMemo(() => {
+        const map = new Map();
+        const walk = (nodes) => {
+            (nodes || []).forEach(node => {
+                if (node.canonicalId) map.set(node.canonicalId, node.id);
+                if (node.children && node.children.length > 0) walk(node.children);
+            });
+        };
+        walk(initialPropositions);
+        return map;
+    }, [initialPropositions]);
 
     // Check for missing proposition data early
     if (!initialPropositions || initialPropositions.length === 0) {
@@ -354,6 +474,22 @@ function TractatusApp({ initialPropositions, initialTranslations }) {
         );
     };
 
+    const handleTrackToggle = (trackId) => {
+        setSelectedTracks(prev =>
+            prev.includes(trackId)
+                ? prev.filter(id => id !== trackId)
+                : [...prev, trackId]
+        );
+    };
+
+    const handleContentClick = (event) => {
+        const link = event.target.closest && event.target.closest("a.tractatus-ref");
+        if (!link) return;
+        event.preventDefault();
+        const treeId = canonicalToTree.get(link.getAttribute("data-canonical"));
+        if (treeId) setCurrentPropositionId(treeId);
+    };
+
     const handleNavigation = (type) => {
         let nextId = null;
         switch (type) {
@@ -391,6 +527,11 @@ function TractatusApp({ initialPropositions, initialTranslations }) {
                         selectedLanguages={selectedLanguages}
                         onLanguageChange={handleLanguageToggle}
                     />
+                    <ReadingsConfiguration
+                        tracks={tracks}
+                        selectedTracks={selectedTracks}
+                        onTrackChange={handleTrackToggle}
+                    />
                     {navigationLevels.map(levelData => (
                         <NavigationBar
                             key={`${levelData.level}-${levelData.parentIdForBarItems || 'root'}`}
@@ -404,6 +545,9 @@ function TractatusApp({ initialPropositions, initialTranslations }) {
                         proposition={currentPropositionDetails}
                         translations={initialTranslations} 
                         selectedLanguages={selectedLanguages}
+                        commentary={initialCommentary}
+                        selectedTracks={selectedTracks}
+                        onContentClick={handleContentClick}
                     />
                 </div>
 
@@ -428,6 +572,7 @@ if (container) {
         const root = ReactDOM.createRoot(container);
         const tractatusData = window.tractatusData;
         const translationsData = window.translationsData;
+        const commentaryData = window.commentaryData;
 
         // It's crucial that tractatusData and translationsData are at least empty arrays/objects
         // if they are expected by the TractatusApp, to avoid errors within the app before
@@ -437,11 +582,15 @@ if (container) {
             // Ensure they are not null if the app expects objects/arrays
             const propositions = tractatusData === null ? [] : tractatusData;
             const translations = translationsData === null ? { availableTranslations: [], translationsByLanguage: {} } : translationsData;
+            const commentary = commentaryData === null || typeof commentaryData === "undefined"
+                ? { tracks: [], bibliography: [], editions: [], cites: {}, citedBy: {} }
+                : commentaryData;
 
             root.render(
                 <TractatusApp 
                     initialPropositions={propositions} 
-                    initialTranslations={translations} 
+                    initialTranslations={translations}
+                    initialCommentary={commentary}
                 />
             );
         } else {

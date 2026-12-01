@@ -35,7 +35,6 @@ namespace ASP_site.Pages.Events
             _context = context;
             EventList = new List<Event>();
             EventViews = new List<EventView>();
-            LiveEvents = new List<EventView>();
             CalendarDays = new List<CalendarCell>();
 
             AllCategoryGroups = Enum.GetValues(typeof(EventCategoryGroup))
@@ -71,7 +70,6 @@ namespace ASP_site.Pages.Events
 
         public IList<Event> EventList { get; set; }
         public IList<EventView> EventViews { get; set; }
-        public IList<EventView> LiveEvents { get; set; }
         public IList<CalendarCell> CalendarDays { get; set; }
         public IReadOnlyDictionary<DateOnly, List<EventView>> EventsByDay { get; private set; } =
             new Dictionary<DateOnly, List<EventView>>();
@@ -211,18 +209,6 @@ namespace ASP_site.Pages.Events
             views = ApplyDisplayDateFilter(views, forCalendar);
             EventViews = SortViews(views);
             EventList = EventViews.Select(v => v.Event).ToList();
-            LiveEvents = await LoadLiveEventsAsync();
-        }
-
-        private async Task<List<EventView>> LoadLiveEventsAsync()
-        {
-            var events = await QueryEventsAsync(TodayInZone.AddDays(-1), TodayInZone.AddDays(1));
-            return events.Select(ToView)
-                .Where(v => v.IsLive)
-                .OrderBy(v => v.DisplayTime == null ? 1 : 0)
-                .ThenBy(v => v.DisplayTime)
-                .ThenBy(v => v.Event.Name)
-                .ToList();
         }
 
         private void EnsureFilterDefaults()
@@ -546,7 +532,7 @@ namespace ASP_site.Pages.Events
                 DisplayEndDay = displayEndDay,
                 DisplayTime = displayTime,
                 DisplayEndTime = displayEndTime,
-                TimeText = Event.FormatTimeRange(displayTime, displayEndTime, evt.TimeDisplay, TzSuffix),
+                TimeText = Event.FormatTime(displayTime, evt.TimeDisplay, TzSuffix),
                 ChipTimeText = Event.FormatTime(displayTime, evt.TimeDisplay, suffix: null),
                 DateText = Event.FormatDateRange(displayDay, displayEndDay),
                 CategoryText = categoryText,
