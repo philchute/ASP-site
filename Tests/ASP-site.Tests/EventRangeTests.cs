@@ -14,12 +14,19 @@ namespace ASP_site.Tests
                 .Select(e => e.Name)
                 .OrderBy(n => n, StringComparer.Ordinal)
                 .ToList();
-            Assert.Equal(new[]
-            {
-                "BLAST Open Fall 2027 Starts",
-                "FISSURE Playground #9 Starts",
-                "Street Fighter 6 Street Fighter League Pro-JP 2026 Starts"
-            }, unmatched);
+            Assert.True(unmatched.Count == 0, "Unmatched start rows:\n" + string.Join("\n", unmatched));
+
+            var fissure = events.Single(e => e.Name == "FISSURE Playground #9");
+            Assert.Equal(new DateOnly(2027, 10, 21), fissure.Day);
+            Assert.Equal(new DateOnly(2027, 10, 30), fissure.EndDay);
+
+            var blastFall = events.Single(e => e.Name == "BLAST Open Fall 2027");
+            Assert.Equal(new DateOnly(2027, 10, 4), blastFall.Day);
+            Assert.Equal(new DateOnly(2027, 10, 17), blastFall.EndDay);
+
+            var streetFighter = events.Single(e => e.Name == "Street Fighter 6 Street Fighter League Pro-JP 2026");
+            Assert.Equal(new DateOnly(2026, 8, 25), streetFighter.Day);
+            Assert.Equal(new DateOnly(2027, 2, 23), streetFighter.EndDay);
 
             var inverted = events
                 .Where(e => e.EndDay.HasValue && e.EndDay.Value < e.Day)
@@ -32,7 +39,7 @@ namespace ASP_site.Tests
             Assert.Equal(new DateOnly(2026, 12, 12), championship.EndDay);
             Assert.Null(championship.EndTime);
 
-            var australia = events.Single(e => e.Name == "F1 Australian Grand Prix");
+            var australia = events.Single(e => e.Name == "F1 Australian Grand Prix" && e.Day == new DateOnly(2026, 3, 8));
             Assert.Equal(new DateOnly(2026, 3, 8), australia.Day);
             Assert.Equal(new TimeOnly(23, 0), australia.SortTime);
             Assert.Equal(new DateOnly(2026, 3, 9), australia.EndDay);
