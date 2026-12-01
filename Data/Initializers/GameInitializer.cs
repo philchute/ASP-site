@@ -890,6 +890,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "attackersgored",
           Name = "Attackers Go Red",
+          IsTeamFortress = true,
           Description = "A team-based multiplayer mod for Quake.",
           ModForGameID = "quake1",
           IsFree = true,
@@ -1599,6 +1600,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "classicfortress2",
           Name = "Classic Fortress 2",
+          IsTeamFortress = true,
           Description = "A Source engine mod that brings Team Fortress Classic gameplay to the Source engine.",
           ModForGameID = "tf2",
           EngineID = "source",
@@ -2454,6 +2456,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "customtf",
           Name = "CustomTF",
+          IsTeamFortress = true,
           Description = "CustomTF allows for co-op and pub gameplay with customizable classes which you choose within a budget of money for equipment. CustomTF is played in a weekly pub game every Saturday at 7 pm EST on gamehost2.tastyspleen.net:27507",
           ModForGameID = "quake1",
           EngineID = "idtech2",
@@ -3073,6 +3076,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "etf",
           Name = "Enemy Territory Fortress",
+          IsTeamFortress = true,
           Description = "ETF is a port of Q3F to Enemy Territory. This game is currently playable though no one is playing that I know of.",
           ModForGameID = "et",
           EngineID = "idtech3",
@@ -3505,6 +3509,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "ff",
           Name = "Fortress Forever",
+          IsTeamFortress = true,
           Description = "Fortress Forever is a mod for the Source engine that iterated the Team Fortress Classic style gameplay.",
           ModForGameID = "sdk2006",
           EngineID = "source",
@@ -3527,6 +3532,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "fortressone",
           Name = "FortressOne",
+          IsTeamFortress = true,
           Description = "FortressOne is a free and open source mod for QuakeWorld that brings Team Fortress to the modern era.",
           ModForGameID = "quake1",
           EngineID = "idtech2",
@@ -4452,6 +4458,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "lambdafortress",
           Name = "Lambda Fortress",
+          IsTeamFortress = true,
           Description = "A Source engine mod that allows for co-op gameplay of Half-Life 2 with the mercenaries from Team Fortress 2.",
           ModForGameID = "tf2",
           EngineID = "source",
@@ -4665,6 +4672,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "megatf",
           Name = "Mega Team Fortress",
+          IsTeamFortress = true,
           Description = "Mega Team Fortress features expanded and extended abilities for the nine classes, and was the most widely played form of QWTF until replaced by the streamlined FortressOne. MegaTF is still played on a weekly Friday night game at 7pm EST on gamehost2.tastyspleen.net:27502",
           ModForGameID = "quake1",
           EngineID = "idtech2",
@@ -5093,6 +5101,8 @@ namespace ASP_site.Data.Initializers {
           GameID = "openfortress",
           Name = "Open Fortress",
           Description = "",
+          IsTeamFortress = true,
+          ModForGameID = "tf2",
           EngineID = "source",
           SteamID = 243750,
           Genre = Genre.FPS,  
@@ -5334,6 +5344,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "prefortress2",
           Name = "Pre-Fortress 2",
+          IsTeamFortress = true,
           Description = "A Source engine mod that recreates the beta era of Team Fortress 2.",
           ModForGameID = "tf2",
           EngineID = "source",
@@ -5424,6 +5435,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "q3f",
           Name = "Quake 3 Fortress",
+          IsTeamFortress = true,
           Description = "Q3F was created in 2000 by the team that would become Splash Damage Studios. It was last updated in 2003 and to my knowledge there are no servers and the mod is not currently playable.",
           ModForGameID = "quake3",
           EngineID = "idtech3",
@@ -5559,6 +5571,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "qwtf",
           Name = "QuakeWorld Team Fortress",
+          IsTeamFortress = true,
           Description = "The original Team Fortress, released as a mod in 1996. This team was hired by Valve to make TFC.",
           ModForGameID = "quake1",
           EngineID = "idtech2",
@@ -6609,6 +6622,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "tf2",
           Name = "Team Fortress 2",
+          IsTeamFortress = true,
           Description = "Team Fortress 2 is a team-based first-person shooter with unique character classes and cartoon-style graphics."
             + " TF2 was originally released as part of the Orange Box and as a standalone title, but it was converted to free to play."
             + " TF2 developed a massive playerbase and has had huge influcence on more recent class and hero based shooters.",
@@ -6631,19 +6645,19 @@ namespace ASP_site.Data.Initializers {
           ]
         },
         new Game {
-          GameID = "tf2classic",
-          Name = "Team Fortress 2 Classic",
+          GameID = "tf2classified",
+          Name = "Team Fortress 2: Classified",
+          IsTeamFortress = true,
           Description = "A Source engine mod that recreates the 2008 era of Team Fortress 2.",
           ModForGameID = "tf2",
           EngineID = "source",
-          SteamID = 440,
+          SteamID = 3545060,
           IsOpenSource = true,
           IsCommunityMaintained = true,
           Genre = Genre.FPS,
           PlayWith = new List<int> { 0 },
           ServerConfig = new ServerBrowserConfig {
-            IconPath = "img/icons/tf2",
-            GameDirectory = "tf2classic"
+            IconPath = "img/icons/tf2"
           },
           ReleaseDates = [
             new ReleaseDate{Year = 2008},
@@ -6652,6 +6666,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "tf2source",
           Name = "Team Fortress 2: Source",
+          IsTeamFortress = true,
           Description = "A Source 2 engine mod that recreates the early era of Team Fortress 2 in Source 2.",
           ModForGameID = "tf2",
           EngineID = "source",
@@ -6666,6 +6681,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "tf2vintage",
           Name = "Team Fortress 2: Vintage",
+          IsTeamFortress = true,
           Description = "A Source engine mod that recreates the 2010 era of Team Fortress 2.",
           ModForGameID = "tf2",
           EngineID = "source",
@@ -6680,6 +6696,7 @@ namespace ASP_site.Data.Initializers {
         new Game {
           GameID = "tfc",
           Name = "Team Fortress Classic",
+          IsTeamFortress = true,
           Description = "Team Fortress Classic is a mod for Half-Life that ported QWTF to the goldsrc engine.",
           ModForGameID = "halflife",
           EngineID = "goldsrc",

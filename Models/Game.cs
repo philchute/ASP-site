@@ -35,6 +35,7 @@ namespace ASP_site.Models {
     public bool? IsDeveloperMaintained { get; set; }
     public bool? IsCommunityMaintained { get; set; }
     public bool RequiresCommunityPatch { get; set; } = false;
+    public bool IsTeamFortress { get; set; } = false;
     public List<Game> Mods { get; set; } = new List<Game>();
     public List<Server> Servers { get; set; } = new List<Server>();
     public List<int> PlayWith { get; set; } = [];

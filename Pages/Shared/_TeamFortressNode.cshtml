@@ -1,0 +1,85 @@
+@model ASP_site.Pages.Games.TeamFortressModel.Family
+@{
+    var selectedId = ViewData["SelectedGameID"] as string;
+    var hostSelected = string.Equals(Model.Host.GameID, selectedId, StringComparison.OrdinalIgnoreCase);
+    var mods = Model.Mods;
+    string? previewHtml = null;
+    if (mods.Count > 0)
+    {
+        const int maxPreview = 8;
+        var items = new System.Text.StringBuilder();
+        items.Append("<ul class='engine-popover-games mb-0 ps-3'>");
+        foreach (var mod in mods.Take(maxPreview))
+        {
+            items.Append("<li>");
+            items.Append(System.Net.WebUtility.HtmlEncode(mod.Name));
+            if (mod.Year.HasValue)
+            {
+                items.Append(" <span class='text-muted'>(").Append(mod.Year).Append(")</span>");
+            }
+            items.Append("</li>");
+        }
+        items.Append("</ul>");
+        if (mods.Count > maxPreview)
+        {
+            items.Append("<div class='text-muted mt-1'>and ").Append(mods.Count - maxPreview).Append(" more</div>");
+        }
+        previewHtml = items.ToString();
+    }
+}
+<div class="engine-node@(hostSelected ? " is-selected" : "")" id="engine-@Model.Host.GameID">
+    <a class="node-card card shadow-sm text-decoration-none"
+       asp-page="/Games/TeamFortress"
+       asp-route-gameID="@Model.Host.GameID"
+       data-bs-toggle="@(previewHtml != null ? "popover" : null)"
+       data-bs-html="true"
+       data-bs-title="@Model.Host.Name"
+       data-bs-content="@previewHtml">
+        <div class="card-body p-2">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+                <h5 class="card-title h6 mb-1">@Model.Host.Name</h5>
+                @if (mods.Count > 0)
+                {
+                    <span class="badge engine-game-count">@mods.Count</span>
+                }
+            </div>
+            @if (Model.Host.Year != null)
+            {
+                <div class="text-muted small">@Model.Host.Year</div>
+            }
+            @if (!Model.Host.IsTeamFortress)
+            {
+                <div class="text-muted small">Base game</div>
+            }
+            else if (!string.IsNullOrEmpty(Model.Host.Developer))
+            {
+                <div class="text-muted small">@Model.Host.Developer</div>
+            }
+        </div>
+    </a>
+
+    @if (mods.Count > 0)
+    {
+        <ul class="engine-node-children">
+            @foreach (var mod in mods)
+            {
+                var modSelected = string.Equals(mod.GameID, selectedId, StringComparison.OrdinalIgnoreCase);
+                <li>
+                    <div class="engine-node@(modSelected ? " is-selected" : "")" id="engine-@mod.GameID">
+                        <a class="node-card card shadow-sm text-decoration-none"
+                           asp-page="/Games/TeamFortress"
+                           asp-route-gameID="@mod.GameID">
+                            <div class="card-body p-2">
+                                <h5 class="card-title h6 mb-1">@mod.Name</h5>
+                                @if (mod.Year != null)
+                                {
+                                    <div class="text-muted small">@mod.Year</div>
+                                }
+                            </div>
+                        </a>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</div>

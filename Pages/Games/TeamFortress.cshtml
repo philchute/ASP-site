@@ -1,0 +1,31 @@
+@page "/Games/teamfortress/{gameID?}"
+@model ASP_site.Pages.Games.TeamFortressModel
+
+@{
+    ViewData["Title"] = Model.Selected?.Name ?? "Team Fortress";
+}
+
+<div class="jumbotron p-2 mb-4">
+    <h2 class="display-3 mb-0">Team Fortress</h2>
+    <p class="lead text-muted mb-0">Base games and the Team Fortress mods built for them.</p>
+</div>
+
+<div class="row engine-explorer g-4">
+    <div class="col-lg-8">
+        <div class="evolution-tree">
+            @foreach (var family in Model.Families)
+            {
+                <div class="engine-family">
+                    <partial name="_TeamFortressNode" model="family" />
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <partial name="_TeamFortressDetail" model="Model" />
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/engine-tree.js" asp-append-version="true"></script>
+}

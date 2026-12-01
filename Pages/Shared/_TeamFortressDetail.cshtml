@@ -1,0 +1,97 @@
+@model ASP_site.Pages.Games.TeamFortressModel
+
+<aside class="engine-inspector">
+    @if (Model.Selected != null && Model.SelectedFamily != null)
+    {
+        var game = Model.Selected;
+        var host = Model.SelectedFamily.Host;
+        var isHost = string.Equals(game.GameID, host.GameID, StringComparison.OrdinalIgnoreCase);
+        <div class="card engine-inspector-card">
+            <div class="card-body">
+                <h3 class="h4 mb-1">@game.Name</h3>
+                @if (game.Year != null)
+                {
+                    <div class="text-muted mb-2">@game.Year</div>
+                }
+
+                <dl class="engine-meta mb-3">
+                    @if (!game.IsTeamFortress)
+                    {
+                        <div>
+                            <dt>Role</dt>
+                            <dd>Base game</dd>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(game.Developer))
+                    {
+                        <div>
+                            <dt>Developer</dt>
+                            <dd>@game.Developer</dd>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(game.EngineID))
+                    {
+                        var engineName = Model.EngineNames.GetValueOrDefault(game.EngineID, game.EngineID);
+                        <div>
+                            <dt>Engine</dt>
+                            <dd>
+                                <a asp-page="/Engines/Index" asp-route-engineID="@game.EngineID">@engineName</a>
+                            </dd>
+                        </div>
+                    }
+                </dl>
+
+                @if (!isHost)
+                {
+                    <nav class="engine-lineage mb-3" aria-label="Base game">
+                        <a asp-page="/Games/TeamFortress" asp-route-gameID="@host.GameID">@host.Name</a>
+                        <span class="text-muted"> / </span>
+                        <span class="text-white">@game.Name</span>
+                    </nav>
+                }
+
+                @if (!string.IsNullOrEmpty(game.Description))
+                {
+                    <p class="mb-3">@game.Description</p>
+                }
+
+                <p class="mb-3">
+                    <a asp-page="/Games/Game" asp-route-GameID="@game.GameID">Game page</a>
+                </p>
+
+                @if (isHost && Model.SelectedFamily.Mods.Count > 0)
+                {
+                    <hr />
+                    <h4 class="h6">Team Fortress mods (@Model.SelectedFamily.Mods.Count)</h4>
+                    <div class="engine-game-list">
+                        @foreach (var mod in Model.SelectedFamily.Mods)
+                        {
+                            <div class="engine-game-row">
+                                <span class="engine-game-year text-muted">@(mod.Year?.ToString() ?? "—")</span>
+                                <a asp-page="/Games/TeamFortress" asp-route-gameID="@mod.GameID">@mod.Name</a>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(Model.GameID))
+    {
+        <div class="card engine-inspector-card">
+            <div class="card-body">
+                <h3 class="h5">Game not found</h3>
+                <p class="text-muted mb-0">No Team Fortress game matches <code>@Model.GameID</code>. Pick a node from the tree.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card engine-inspector-card engine-inspector-empty">
+            <div class="card-body">
+                <h3 class="h5">Pick a game</h3>
+                <p class="text-muted mb-0">Select a base game or a mod to see its year, engine, and description.</p>
+            </div>
+        </div>
+    }
+</aside>
