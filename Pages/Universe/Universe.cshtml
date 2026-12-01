@@ -89,6 +89,11 @@ else
         <p>@Model.Universe.Description</p>
     }
 
+    @if (Model.Universe.FranchiseID == "halo")
+    {
+        <p><a href="/Halo/MccDates">MCC date achievements</a>: days to play Halo: The Master Chief Collection for date-based achievements.</p>
+    }
+
     @if (Model.Works.Any())
     {
         <section class="grid mt-3">

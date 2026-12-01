@@ -579,6 +579,20 @@ namespace ASP_site.Data.Initializers {
         new Link { GameID = "halflifealyx", Label = "Half-life: Alyx Changed Everything (Spoiler free)", Description = "Half-life: Alyx Documentary",
           LinkType = LinkType.Documentary, Url = "https://youtu.be/ZudAl7uUQfE" },
 
+        // Halo MCC date achievements
+        new Link { GameID = "halo", Label = "MCC date achievements", Description = "Play on the 15th of any month for A Day To Remember",
+          LinkType = LinkType.Guide, Url = "/Halo/MccDates" },
+        new Link { GameID = "halo2", Label = "MCC date achievements", Description = "Play on the 9th of any month for Back At It. Zanzibar signs for Destination Vacation are listed here too",
+          LinkType = LinkType.Guide, Url = "/Halo/MccDates" },
+        new Link { GameID = "halo3", Label = "MCC date achievements", Description = "Play on the 25th of any month for Third Time's The Charm. Valhalla sigils for Elder Signs are listed here too",
+          LinkType = LinkType.Guide, Url = "/Halo/MccDates" },
+        new Link { GameID = "halo3odst", Label = "MCC date achievements", Description = "Play on the 22nd of any month for Do You Remember When We Met?",
+          LinkType = LinkType.Guide, Url = "/Halo/MccDates" },
+        new Link { GameID = "halo4", Label = "MCC date achievements", Description = "Play on the 6th of any month for A Long Time Ago",
+          LinkType = LinkType.Guide, Url = "/Halo/MccDates" },
+        new Link { GameID = "haloreach", Label = "MCC date achievements", Description = "Play on the 14th of any month for Remember Reach",
+          LinkType = LinkType.Guide, Url = "/Halo/MccDates" },
+
         // HellLetLoose
         new Link { GameID = "hellletloose", Label = "Welcome to Hell", Description = "My first game of Hell Let Loose, playing as Rifleman on Foy", 
           LinkType = LinkType.Gameplay, Url = "https://www.youtube.com/watch?v=XRxRvMa512o" },
