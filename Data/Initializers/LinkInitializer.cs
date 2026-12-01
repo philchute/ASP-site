@@ -112,7 +112,7 @@ namespace ASP_site.Data.Initializers {
           LinkType = LinkType.Guide, Url = "https://www.youtube.com/watch?v=DGUGkEfQjKE" },
         new Link { GameID = "aoe2", Label = "AoE2: Things to know before playing Online/Multiplayer", Description = "Things to know before playing Online/Multiplayer [AoE2]",
           LinkType = LinkType.Guide, Url = "https://www.youtube.com/watch?v=yOC5gUM7fQM" },
-        new Link { GameID = "aoe2", Label = "AoE2: The BEST Beginner Build Order In AoE2 (Fast Castle Boom)", Description = "The BEST Beginner Build Order In AoE2 (Fast Castle Boom)",
+        new Link { GameID = "aoe2", Label = "AoE2: The BEST Beginner Build Order In AoE2", Description = "The BEST Beginner Build Order In AoE2 (Fast Castle Boom)",
           LinkType = LinkType.Guide, Url = "https://www.youtube.com/watch?v=JsTNM7j6fs4" },
 
         // AoE4

@@ -13846,12 +13846,20 @@ namespace ASP_site.Data.Initializers
                 },
                 new Book
                 {
-                    Title = "Ra",
+                    Title = "Ra (V1)",
                     Author = "qntm",
                     PublicationYear = 2021,
                     PublicationMonth = 6,
                     Type = BookType.Novel,
                     Description = "Magic is a real science.",
+                },
+                new Book
+                {
+                    Title = "Ra",
+                    Author = "qntm",
+                    PublicationYear = 2028,
+                    Type = BookType.Novel,
+                    Description = "Redone version of Ra (V1).",
                 },
                 new Book
                 {

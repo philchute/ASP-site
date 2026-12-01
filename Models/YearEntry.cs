@@ -6,11 +6,11 @@ namespace ASP_site.Models
     public enum ContentType  { Book, Play, Movie, Series, Episode, Game, GameMission }
     public enum AgeAppropriateness
     {
-        [Display(Name = "Early childhood")]
+        [Display(Name = "Early")]
         Early,
-        [Display(Name = "Middle school")]
+        [Display(Name = "Middle")]
         Middle,
-        [Display(Name = "Teen / Mature")]
+        [Display(Name = "Teen")]
         Teen,
         [Display(Name = "Adult Only")]
         Adult

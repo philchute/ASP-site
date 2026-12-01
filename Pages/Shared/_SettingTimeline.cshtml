@@ -1,0 +1,145 @@
+@model ASP_site.Pages.SettingTimelineModel
+@using ASP_site.Models
+@using ASP_site.Helpers
+
+<div class="container mt-4">
+    <form method="get" class="mb-4">
+        <div class="row align-items-end">
+            <div class="col-md-7">
+                 <h1 class="display-3">@Model.Heading</h1>
+                 <p class="lead">Timeline of media in historical settings. For real-world release dates, see <a asp-page="/Releases/Index">Releases</a>. Fictional chronologies are on <a asp-page="/Universe/Index">Universes</a>.</p>
+            </div>
+            <div class="col-md-5">
+                <div class="d-flex justify-content-end align-items-end flex-wrap gap-2">
+                    <div class="form-group flex-grow-1">
+                        <label class="form-label" for="SortField">Sort:</label>
+                        <select class="form-control" asp-for="SortField" asp-items="Model.SortOptions" onchange="this.form.submit();">
+                        </select>
+                    </div>
+                    <div class="form-group flex-grow-1">
+                        <label class="form-label" for="SearchString">Search:</label>
+                        <div class="d-flex">
+                            <input id="SearchString" type="text" asp-for="SearchString" class="form-control" placeholder="Search title..." />
+                            <button type="submit" class="btn btn-secondary ms-1">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold text-light">Age Appropriateness:</label>
+                <div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="SelectedAgeAppropriateness" value="Early" id="ageLevel_Early" checked="@(Model.SelectedAgeAppropriateness.Contains("Early"))" onchange="this.form.submit();" />
+                        <label class="form-check-label text-muted" for="ageLevel_Early">Early childhood appropriate</label>
+                    </div>
+                     <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="SelectedAgeAppropriateness" value="Middle" id="ageLevel_Middle" checked="@(Model.SelectedAgeAppropriateness.Contains("Middle"))" onchange="this.form.submit();" />
+                        <label class="form-check-label text-muted" for="ageLevel_Middle">Middle school and above</label>
+                    </div>
+                     <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="SelectedAgeAppropriateness" value="Teen" id="ageLevel_Teen" checked="@(Model.SelectedAgeAppropriateness.Contains("Teen"))" onchange="this.form.submit();" />
+                        <label class="form-check-label text-muted" for="ageLevel_Teen">Teen / Mature content</label>
+                    </div>
+                     <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="SelectedAgeAppropriateness" value="Adult" id="ageLevel_Adult" checked="@(Model.SelectedAgeAppropriateness.Contains("Adult"))" onchange="this.form.submit();" />
+                        <label class="form-check-label text-muted" for="ageLevel_Adult">Adult Only content</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <label class="form-label fw-bold text-light">Content Type:</label>
+                <div style="column-count: 2; column-gap: 20px;">
+                    @foreach (var contentType in Model.AllContentTypes)
+                    {
+                        <div class="form-check" style="break-inside: avoid-column;">
+                            <input class="form-check-input" type="checkbox" name="SelectedContentTypes" value="@contentType.Key" id="contentType_@contentType.Key" checked="@(Model.SelectedContentTypes.Contains(contentType.Key))" onchange="this.form.submit();" />
+                            <label class="form-check-label text-muted" for="contentType_@contentType.Key">@contentType.Value</label>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <p>
+        This page is an evolving list of movies, books, games, and other media in historical settings, arranged chronologically.
+        This is not a precise timeline or a comprehensive list, but will allow you find media from a particular time period.
+        Click a row for more information. Linked titles go to the matching game, book, movie, or comic arc when one exists in the catalog.
+    </p>
+
+    <section class="grid mt-3">
+        <div class="row g-0 bg-dark text-white fw-bold">
+            <div class="p-1 text-center col-sm-1">Year</div>
+            <div class="p-1 text-center col-sm-2">Era</div>
+            <div class="p-1 text-center col-sm-1">Age Group</div>
+            <div class="p-1 text-center col-sm-1">Type</div>
+            <div class="p-1 text-center col-sm-1">Published</div>
+            <div class="p-1 text-start col-sm">Title <i>(@(Model.TimelineEntries?.Count ?? 0) shown)</i></div>
+        </div>
+
+        @if(Model.TimelineEntries != null && Model.TimelineEntries.Any()) {
+            foreach (var entry in Model.TimelineEntries) {
+                <div class="timeline-row table-row-hover border-bottom" tabindex="0" role="button" aria-expanded="false">
+                    <div class="row g-0">
+                        <div class="p-1 text-center col-sm-1">
+                            @ViewHelper.FormatSettingYear(entry.Year, entry.SettingCalendar)
+                        </div>
+                        <div class="p-1 text-center col-sm-2 text-muted">@SettingTimelineModel.GetEra(entry.Year, entry.SettingCalendar)</div>
+                        <div class="p-1 text-center col-sm-1 text-muted">@SettingTimelineModel.GetEnumDisplayName(entry.Age)</div>
+                        <div class="p-1 text-center col-sm-1">
+                            @if (entry.Type.HasValue) {
+                                <img src="~/image/@(entry.Type.Value.ToString()).svg" alt="@entry.Type.Value.ToString()" title="@entry.Type.Value.ToString()" style="width: 24px; height: 24px; filter: invert(0.8);" />
+                            } else {
+                                <span>-</span>
+                            }
+                        </div>
+                        <div class="p-1 text-center col-sm-1 text-muted">
+                            @if (!string.IsNullOrEmpty(entry.Published)) {
+                                <span>@entry.Published</span>
+                            } else {
+                                <span>-</span>
+                            }
+                        </div>
+                        <div class="p-1 text-start col-sm fw-bold">
+                            @{
+                                var primary = entry.GetPrimaryLink();
+                            }
+                            @if (primary != null) {
+                                <a asp-page="@primary.Page" asp-route-id="@(primary.RouteName == "id" ? primary.RouteValue : null)" asp-route-GameID="@(primary.RouteName == "GameID" ? primary.RouteValue : null)" asp-route-BookTitle="@(primary.RouteName == "BookTitle" ? primary.RouteValue : null)">@(entry.Title ?? "-")</a>
+                            } else {
+                                @(entry.Title ?? "-")
+                            }
+                        </div>
+                    </div>
+                    <div class="timeline-detail px-2 pb-2 text-muted">
+                        @if (!string.IsNullOrEmpty(entry.Description)) {
+                            <div>@entry.Description</div>
+                        }
+                        @if (!string.IsNullOrEmpty(entry.Availability)) {
+                            <div>Availability: @entry.Availability</div>
+                        }
+                        @{
+                            var catalogLinks = entry.GetCatalogLinks();
+                        }
+                        @if (catalogLinks.Any()) {
+                            <div class="mt-1">
+                                Catalog:
+                                @foreach (var link in catalogLinks) {
+                                    <a class="me-2" asp-page="@link.Page" asp-route-id="@(link.RouteName == "id" ? link.RouteValue : null)" asp-route-GameID="@(link.RouteName == "GameID" ? link.RouteValue : null)" asp-route-BookTitle="@(link.RouteName == "BookTitle" ? link.RouteValue : null)">@link.Label</a>
+                                }
+                            </div>
+                        }
+                        @if (string.IsNullOrEmpty(entry.Description) && string.IsNullOrEmpty(entry.Availability) && !catalogLinks.Any()) {
+                            <div>No additional notes.</div>
+                        }
+                    </div>
+                </div>
+            }
+        } else {
+            <p class="p-2">No timeline entries found matching your criteria. Try adjusting the filters or search terms.</p>
+        }
+    </section>
+</div>

@@ -67,13 +67,13 @@ namespace ASP_site.Models
             return string.IsNullOrEmpty(suffix) ? formatted : $"{formatted} {suffix}";
         }
 
-        /// <summary>Single day as "Sunday, November 30, 2026", or a span as "Nov 24 – Dec 12, 2026".</summary>
+        /// <summary>Single day as "Sunday, November 30, 2026", or a span as "November 24 – December 12, 2026".</summary>
         public static string FormatDateRange(DateOnly start, DateOnly end)
         {
             if (end < start) end = start;
             if (start == end) return start.ToString("dddd, MMMM d, yyyy");
-            if (start.Year == end.Year) return $"{start:MMM d} – {end:MMM d, yyyy}";
-            return $"{start:MMM d, yyyy} – {end:MMM d, yyyy}";
+            if (start.Year == end.Year) return $"{start:MMMM d} – {end:MMMM d, yyyy}";
+            return $"{start:MMMM d, yyyy} – {end:MMMM d, yyyy}";
         }
     }
 }

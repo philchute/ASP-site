@@ -127,7 +127,6 @@
     <p>
         @(Model.IsCalendarView ? "Calendar of upcoming esports tournaments, races, and broadcasts." : "A list of upcoming esports tournaments, races, and broadcasts.")
         Filter by category, series, or platform. Click a day for details.
-        <i>(@(Model.EventViews?.Count ?? 0) shown)</i>
     </p>
 
     @if (Model.IsCalendarView)

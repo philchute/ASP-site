@@ -5,6 +5,7 @@ using ASP_site.Pages.Universe;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.EntityFrameworkCore;
 
 namespace ASP_site.Tests
 {
@@ -191,43 +192,8 @@ namespace ASP_site.Tests
             Assert.DoesNotContain("The Fellowship of the Ring", titles);
             Assert.DoesNotContain("The Lord of the Rings: The Rings of Power season 1", titles);
             Assert.Contains("Halo: Combat Evolved", titles);
-            Assert.Equal(new List<string> { nameof(SettingCalendar.Gregorian) }, page.SelectedCalendars);
-        }
-
-        [Fact]
-        public async Task YearsPage_IncludesDuneWhenAfterGuildSelected()
-        {
-            var page = new ASP_site.Pages.Years.IndexModel(_context)
-            {
-                SelectedCalendars = new List<string> { nameof(SettingCalendar.AfterGuild) }
-            };
-            await page.OnGetAsync();
-
-            var titles = page.TimelineEntries.Select(e => e.Title).ToList();
-            Assert.Contains("Dune: The Butlerian Jihad", titles);
-            Assert.Contains("Dune: House Atreides", titles);
-            Assert.Contains("Hunters of Dune", titles);
-            Assert.Contains("Dune: Prophecy season 1", titles);
-            Assert.DoesNotContain("Star Trek: First Contact", titles);
-            Assert.DoesNotContain("Vulcan First Contact", titles);
-        }
-
-        [Fact]
-        public async Task YearsPage_IncludesLotRWhenMiddleEarthSelected()
-        {
-            var page = new ASP_site.Pages.Years.IndexModel(_context)
-            {
-                SelectedCalendars = new List<string> { nameof(SettingCalendar.MiddleEarth) }
-            };
-            await page.OnGetAsync();
-
-            var titles = page.TimelineEntries.Select(e => e.Title).ToList();
-            Assert.Contains("The Fellowship of the Ring", titles);
-            Assert.Contains("The Lord of the Rings: The Rings of Power season 1", titles);
-            Assert.Contains("The Hobbit", titles);
-            Assert.DoesNotContain("Halo: Combat Evolved", titles);
-            Assert.DoesNotContain("Star Trek: First Contact", titles);
-            Assert.DoesNotContain("Dune", titles);
+            Assert.Equal(SettingCalendar.Gregorian, page.Calendar);
+            Assert.DoesNotContain(page.TimelineEntries, e => e.SettingCalendar != SettingCalendar.Gregorian);
         }
 
         [Fact]
@@ -494,13 +460,34 @@ namespace ASP_site.Tests
         }
 
         [Fact]
-        public void GetEra_UsesDuneLabelForAfterGuild()
+        public void GetEra_UsesCalendarLabels()
         {
-            Assert.Equal("Dune", ASP_site.Pages.Years.IndexModel.GetEra(43, SettingCalendar.AfterGuild));
-            Assert.Equal("Dune", ASP_site.Pages.Years.IndexModel.GetEra(-200, SettingCalendar.AfterGuild));
+            Assert.Equal("After Guild", ASP_site.Pages.Years.IndexModel.GetEra(43, SettingCalendar.AfterGuild));
+            Assert.Equal("Before Guild", ASP_site.Pages.Years.IndexModel.GetEra(-200, SettingCalendar.AfterGuild));
             Assert.Equal("Latter Classical", ASP_site.Pages.Years.IndexModel.GetEra(43, SettingCalendar.Gregorian));
             Assert.Equal("Third Age", ASP_site.Pages.Years.IndexModel.GetEra(3018, SettingCalendar.MiddleEarth));
             Assert.Equal("Second Age", ASP_site.Pages.Years.IndexModel.GetEra(-1600, SettingCalendar.MiddleEarth));
+        }
+
+        [Fact]
+        public async Task ReleasesPage_ListsPublicationDatesMissingFromSettingTimeline()
+        {
+            var releases = new ASP_site.Pages.Releases.IndexModel(_context);
+            await releases.OnGetAsync();
+
+            Assert.Contains(releases.Events, e => e.Kind == ReleaseKind.Game && e.Title == "Halo: Combat Evolved");
+            Assert.Contains(releases.Events, e => e.Kind == ReleaseKind.Book && e.Title == "Dune");
+            Assert.Contains(releases.Events, e => e.Kind == ReleaseKind.Media && e.Title == "Dune (2021)");
+            Assert.DoesNotContain(releases.Events, e => e.Kind == ReleaseKind.ComicIssue);
+
+            var bathroom = await _context.Books.AsNoTracking().SingleAsync(b => b.Title == "A Bathroom of Her Own");
+            Assert.NotNull(bathroom.PublicationYear);
+            Assert.Null(bathroom.SettingYear);
+            Assert.Contains(releases.Events, e => e.Kind == ReleaseKind.Book && e.Title == bathroom.Title);
+
+            var years = new ASP_site.Pages.Years.IndexModel(_context);
+            await years.OnGetAsync();
+            Assert.DoesNotContain(years.TimelineEntries, e => e.Title == bathroom.Title);
         }
 
         [Fact]
