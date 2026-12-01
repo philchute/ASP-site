@@ -4,7 +4,17 @@ using System.ComponentModel.DataAnnotations;
 namespace ASP_site.Models
 {
     public enum ContentType  { Book, Play, Movie, Series, Episode, Game, GameMission }
-    public enum AgeAppropriateness { Early, Middle, Teen, Adult }
+    public enum AgeAppropriateness
+    {
+        [Display(Name = "Early childhood")]
+        Early,
+        [Display(Name = "Middle school")]
+        Middle,
+        [Display(Name = "Teen / Mature")]
+        Teen,
+        [Display(Name = "Adult Only")]
+        Adult
+    }
     public enum SettingCalendar
     {
         [Display(Name = "Gregorian Calendar")]
@@ -92,6 +102,7 @@ namespace ASP_site.Models
         {
             Title = book.Title,
             Type = book.Type == BookType.Play ? ContentType.Play : ContentType.Book,
+            Age = book.Age,
             Year = book.SettingYear ?? 0,
             Description = book.Description,
             BookTitle = book.Title,
@@ -103,6 +114,7 @@ namespace ASP_site.Models
         {
             Title = media.Title,
             Type = media.MediaType == MediaType.TVShow ? ContentType.Series : ContentType.Movie,
+            Age = media.Age,
             Year = media.SettingYear ?? 0,
             Description = media.Description,
             MediaID = media.MediaID,

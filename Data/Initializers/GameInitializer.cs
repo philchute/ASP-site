@@ -212,6 +212,7 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.Adventure,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 1, 2, 3 },
           ReleaseDates = [
             new ReleaseDate{Year = 1994}
@@ -228,6 +229,7 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = true,
           Genre = Genre.FPS,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 1 },
           ReleaseDates = [
             new ReleaseDate{Year = 1994, Month = 10, Day = 20}
@@ -245,6 +247,7 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = true,
           Genre = Genre.FPS,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 0, 1 },
           ReleaseDates = [
             new ReleaseDate{Year = 1999, Month = 5, Day = 13, Region = Region.NA},
@@ -263,6 +266,7 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.FPS,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 0, 1 },
           ReleaseDates = [
             new ReleaseDate{Year = 2010, Month = 2, Day = 16, Region = Region.NA},
@@ -282,6 +286,8 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.FPS,
+          SettingYear = 2179,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 0, 1 },
           ReleaseDates = [
             new ReleaseDate{Year = 2013, Month = 2, Day = 12}
@@ -299,6 +305,7 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.FPS,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 1 },
           ReleaseDates = [
             new ReleaseDate{Year = 2018}
@@ -315,6 +322,7 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.FPS,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 1 },
           ReleaseDates = [
             new ReleaseDate{Year = 2018}
@@ -332,6 +340,7 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.FPS,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 0, 1, 4, 5 },
           ReleaseDates = [
             new ReleaseDate{Year = 2020, Month = 4, Day = 24}
@@ -349,6 +358,7 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.FPS,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 1 },
           ReleaseDates = [
             new ReleaseDate{Year = 2024, Month = 12, Day = 19}
@@ -367,6 +377,8 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.RTS,
+          SettingYear = 2198,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 1 },
           ReleaseDates = [
             new ReleaseDate{Year = 2023, Month = 6, Day = 20}
@@ -384,6 +396,8 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.TPS,
+          SettingYear = 2202,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 0, 1, 4 },
           ReleaseDates = [
             new ReleaseDate{Year = 2021, Month = 8, Day = 24}
@@ -401,6 +415,7 @@ namespace ASP_site.Data.Initializers {
           IsDeveloperMaintained = false,
           IsCommunityMaintained = false,
           Genre = Genre.TPS,
+          Age = AgeAppropriateness.Teen,
           PlayWith = new List<int> { 0, 1, 4 },
           ReleaseDates = [
             new ReleaseDate{Year = 2026, Month = 8, Day = 25}

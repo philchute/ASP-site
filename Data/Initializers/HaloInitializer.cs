@@ -166,7 +166,8 @@ namespace ASP_site.Data.Initializers
             int month,
             int day,
             int settingYear,
-            string description) => new()
+            string description,
+            AgeAppropriateness age = AgeAppropriateness.Middle) => new()
         {
             MediaID = id,
             Title = title,
@@ -175,6 +176,7 @@ namespace ASP_site.Data.Initializers
             ReleaseMonth = month,
             ReleaseDay = day,
             SettingYear = settingYear,
+            Age = age,
             Description = description
         };
 
@@ -185,7 +187,8 @@ namespace ASP_site.Data.Initializers
             int month,
             int day,
             int settingYear,
-            string description) => new()
+            string description,
+            AgeAppropriateness age = AgeAppropriateness.Middle) => new()
         {
             MediaID = id,
             Title = title,
@@ -194,6 +197,7 @@ namespace ASP_site.Data.Initializers
             ReleaseMonth = month,
             ReleaseDay = day,
             SettingYear = settingYear,
+            Age = age,
             Description = description
         };
 

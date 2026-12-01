@@ -1929,21 +1929,6 @@ namespace ASP_site.Data.Initializers {
         new Media { MediaID = "media-fantastic-four-animated-series-2-12", Title = "Fantastic Four Animated Series: Season 2, Episode 12: The Sentry Sinister", MediaType = MediaType.TVShow, ReleaseYear = 1996, ReleaseMonth = 2, ReleaseDay = 17, AdaptedFromArcIDs = new List<string> { "arc-fantastic-four-the-sentry-sinister" } },
         new Media { MediaID = "media-fantastic-four-animated-series-2-13", Title = "Fantastic Four Animated Series: Season 2, Episode 13: Doomsday", MediaType = MediaType.TVShow, ReleaseYear = 1996, ReleaseMonth = 2, ReleaseDay = 24, AdaptedFromArcIDs = new List<string> { "arc-fantastic-four-doomsday" } },
 
-        new Media { MediaID = "media-alien-1979", Title = "Alien", MediaType = MediaType.Movie, ReleaseYear = 1979, ReleaseMonth = 5, ReleaseDay = 25, SettingYear = 2122, Description = "Ridley Scott's 1979 science-fiction horror film." },
-        new Media { MediaID = "media-aliens-1986", Title = "Aliens", MediaType = MediaType.Movie, ReleaseYear = 1986, ReleaseMonth = 7, ReleaseDay = 18, SettingYear = 2179, Description = "James Cameron's 1986 sequel to Alien." },
-        new Media { MediaID = "media-alien-3-1992", Title = "Alien 3", MediaType = MediaType.Movie, ReleaseYear = 1992, ReleaseMonth = 5, ReleaseDay = 22, SettingYear = 2179, Description = "David Fincher's 1992 sequel to Aliens." },
-        new Media { MediaID = "media-alien-resurrection-1997", Title = "Alien Resurrection", MediaType = MediaType.Movie, ReleaseYear = 1997, ReleaseMonth = 11, ReleaseDay = 26, SettingYear = 2381, Description = "Jean-Pierre Jeunet's 1997 sequel to Alien 3." },
-        new Media { MediaID = "media-prometheus-2012", Title = "Prometheus", MediaType = MediaType.Movie, ReleaseYear = 2012, ReleaseMonth = 6, ReleaseDay = 8, SettingYear = 2093, Description = "Ridley Scott's 2012 Alien prequel." },
-        new Media { MediaID = "media-alien-covenant-2017", Title = "Alien: Covenant", MediaType = MediaType.Movie, ReleaseYear = 2017, ReleaseMonth = 5, ReleaseDay = 19, SettingYear = 2104, Description = "Ridley Scott's 2017 sequel to Prometheus." },
-        new Media { MediaID = "media-alien-romulus-2024", Title = "Alien: Romulus", MediaType = MediaType.Movie, ReleaseYear = 2024, ReleaseMonth = 8, ReleaseDay = 16, SettingYear = 2142, Description = "Fede Álvarez's 2024 film set between Alien and Aliens." },
-        new Media { MediaID = "media-predator-1987", Title = "Predator", MediaType = MediaType.Movie, ReleaseYear = 1987, ReleaseMonth = 6, ReleaseDay = 12, SettingYear = 1987, Description = "John McTiernan's 1987 science-fiction action film." },
-        new Media { MediaID = "media-predator-2-1990", Title = "Predator 2", MediaType = MediaType.Movie, ReleaseYear = 1990, ReleaseMonth = 11, ReleaseDay = 21, SettingYear = 1997, Description = "Stephen Hopkins's 1990 sequel to Predator." },
-        new Media { MediaID = "media-predators-2010", Title = "Predators", MediaType = MediaType.Movie, ReleaseYear = 2010, ReleaseMonth = 7, ReleaseDay = 9, SettingYear = 2010, Description = "Nimród Antal's 2010 stand-alone sequel to Predator." },
-        new Media { MediaID = "media-the-predator-2018", Title = "The Predator", MediaType = MediaType.Movie, ReleaseYear = 2018, ReleaseMonth = 9, ReleaseDay = 14, SettingYear = 2018, Description = "Shane Black's 2018 sequel to Predator." },
-        new Media { MediaID = "media-prey-2022", Title = "Prey", MediaType = MediaType.Movie, ReleaseYear = 2022, ReleaseMonth = 8, ReleaseDay = 5, SettingYear = 1719, Description = "Dan Trachtenberg's 2022 Predator prequel." },
-        new Media { MediaID = "media-alien-vs-predator-2004", Title = "Alien vs. Predator", MediaType = MediaType.Movie, ReleaseYear = 2004, ReleaseMonth = 8, ReleaseDay = 13, SettingYear = 2004, Description = "Paul W. S. Anderson's 2004 crossover film." },
-        new Media { MediaID = "media-aliens-vs-predator-requiem-2007", Title = "Aliens vs. Predator: Requiem", MediaType = MediaType.Movie, ReleaseYear = 2007, ReleaseMonth = 12, ReleaseDay = 25, SettingYear = 2004, Description = "The Brothers Strause's 2007 sequel to Alien vs. Predator." },
-
       };
     }
   }

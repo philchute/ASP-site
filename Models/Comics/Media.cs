@@ -15,6 +15,7 @@ namespace ASP_site.Models
         public int? ReleaseDay { get; set; }
         public int? SettingYear { get; set; }
         public SettingCalendar SettingCalendar { get; set; } = SettingCalendar.Gregorian;
+        public AgeAppropriateness? Age { get; set; }
         
         // Used only for initialization, not saved to DB
         [System.ComponentModel.DataAnnotations.Schema.NotMapped]

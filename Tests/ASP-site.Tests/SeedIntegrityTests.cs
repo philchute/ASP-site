@@ -62,6 +62,7 @@ namespace ASP_site.Tests
                     .Concat(DuneInitializer.GetMedia())
                     .Concat(HaloInitializer.GetMedia())
                     .Concat(LordOfTheRingsInitializer.GetMedia())
+                    .Concat(AlienPredatorInitializer.GetMedia())
                     .Select(m => m.MediaID));
             Assert.True(dupes.Count == 0, FormatDupes("Media.MediaID", dupes));
         }
@@ -211,6 +212,26 @@ namespace ASP_site.Tests
                 .Select(g => g.GameID)
                 .ToList();
             Assert.True(missing.Count == 0, "Games with SettingYear but no Age:\n" + string.Join("\n", missing));
+        }
+
+        [Fact]
+        public void Books_WithSettingYear_HaveAge()
+        {
+            var missing = _context.Books
+                .Where(b => b.SettingYear.HasValue && b.Age == null)
+                .Select(b => b.Title)
+                .ToList();
+            Assert.True(missing.Count == 0, "Books with SettingYear but no Age:\n" + string.Join("\n", missing));
+        }
+
+        [Fact]
+        public void Media_WithSettingYear_HaveAge()
+        {
+            var missing = _context.Media
+                .Where(m => m.SettingYear.HasValue && m.Age == null)
+                .Select(m => m.MediaID)
+                .ToList();
+            Assert.True(missing.Count == 0, "Media with SettingYear but no Age:\n" + string.Join("\n", missing));
         }
 
         [Fact]

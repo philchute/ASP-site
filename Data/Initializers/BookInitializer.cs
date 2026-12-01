@@ -4646,6 +4646,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Robbie",
                     Author = "Isaac Asimov",
                     SettingYear = 1998,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1940,
                     PublicationMonth = 9,
                     Type = BookType.ShortStory,
@@ -4728,6 +4729,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Reason",
                     Author = "Isaac Asimov",
                     SettingYear = 2015,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1941,
                     PublicationMonth = 4,
                     Type = BookType.ShortStory,
@@ -4744,6 +4746,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Liar!",
                     Author = "Isaac Asimov",
                     SettingYear = 2021,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1941,
                     PublicationMonth = 4,
                     Type = BookType.ShortStory,
@@ -4833,6 +4836,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Runaround",
                     Author = "Isaac Asimov",
                     SettingYear = 2015,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1942,
                     PublicationMonth = 2,
                     Type = BookType.ShortStory,
@@ -4877,6 +4881,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Foundation",
                     Author = "Isaac Asimov",
                     SettingYear = 23703,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1942,
                     PublicationMonth = 5,
                     Type = BookType.ShortStory,
@@ -4907,6 +4912,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Bridle and Saddle",
                     Author = "Isaac Asimov",
                     SettingYear = 23733,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1942,
                     PublicationMonth = 6,
                     Type = BookType.ShortStory,
@@ -4978,6 +4984,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Catch That Rabbit",
                     Author = "Isaac Asimov",
                     SettingYear = 2015,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1944,
                     PublicationMonth = 2,
                     Type = BookType.ShortStory,
@@ -4994,6 +5001,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Big and the Little",
                     Author = "Isaac Asimov",
                     SettingYear = 23808,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1944,
                     PublicationMonth = 8,
                     Type = BookType.ShortStory,
@@ -5009,6 +5017,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Wedge",
                     Author = "Isaac Asimov",
                     SettingYear = 23788,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1944,
                     PublicationMonth = 10,
                     Type = BookType.ShortStory,
@@ -5024,6 +5033,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Blind Alley",
                     Author = "Isaac Asimov",
                     SettingYear = 12561,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1945,
                     PublicationMonth = 3,
                     Type = BookType.ShortStory,
@@ -5040,6 +5050,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Dead Hand",
                     Author = "Isaac Asimov",
                     SettingYear = 23848,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1945,
                     PublicationMonth = 4,
                     Type = BookType.ShortStory,
@@ -5054,6 +5065,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Escape!",
                     Author = "Isaac Asimov",
                     SettingYear = 2030,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1945,
                     PublicationMonth = 8,
                     Type = BookType.ShortStory,
@@ -5069,6 +5081,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Mule",
                     Author = "Isaac Asimov",
                     SettingYear = 23953,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1945,
                     PublicationMonth = 11,
                     Type = BookType.ShortStory,
@@ -5083,6 +5096,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Evidence",
                     Author = "Isaac Asimov",
                     SettingYear = 2032,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1946,
                     PublicationMonth = 9,
                     Type = BookType.ShortStory,
@@ -5101,6 +5115,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Little Lost Robot",
                     Author = "Isaac Asimov",
                     SettingYear = 2029,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1947,
                     PublicationMonth = 3,
                     Type = BookType.ShortStory,
@@ -5121,6 +5136,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Now You See It—",
                     Author = "Isaac Asimov",
                     SettingYear = 23963,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1948,
                     PublicationMonth = 1,
                     Type = BookType.ShortStory,
@@ -5179,6 +5195,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Mother Earth",
                     Author = "Isaac Asimov",
                     SettingYear = 2421,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1949,
                     PublicationMonth = 5,
                     Type = BookType.ShortStory,
@@ -5193,6 +5210,7 @@ namespace ASP_site.Data.Initializers
                     Title = "—And Now You Don't",
                     Author = "Isaac Asimov",
                     SettingYear = 24029,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1949,
                     PublicationMonth = 11,
                     Type = BookType.ShortStory,
@@ -5220,6 +5238,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Evitable Conflict",
                     Author = "Isaac Asimov",
                     SettingYear = 2052,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1950,
                     PublicationMonth = 6,
                     Type = BookType.ShortStory,
@@ -5341,6 +5360,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Psychohistorians",
                     Author = "Isaac Asimov",
                     SettingYear = 23651,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1951,
                     Type = BookType.ShortStory,
                     Description = "First published in the Foundation novel (Gnome Press, 1951).",
@@ -6807,6 +6827,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Mirror Image",
                     Author = "Isaac Asimov",
                     SettingYear = 3423,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1972,
                     PublicationMonth = 5,
                     Type = BookType.ShortStory,
@@ -9857,6 +9878,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Pebble in the Sky",
                     Author = "Isaac Asimov",
                     SettingYear = 12411,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1950,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1950.",
@@ -9870,6 +9892,7 @@ namespace ASP_site.Data.Initializers
                     Title = "I, Robot",
                     Author = "Isaac Asimov",
                     SettingYear = 2052,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1950,
                     PublicationMonth = 12,
                     Type = BookType.Novel,
@@ -9884,6 +9907,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Stars, Like Dust",
                     Author = "Isaac Asimov",
                     SettingYear = 4850,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1951,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1951.",
@@ -9905,6 +9929,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Foundation and Empire",
                     Author = "Isaac Asimov",
                     SettingYear = 23847,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1952,
                     Type = BookType.Novel,
                     Description = "First published by Gnome Press in 1952."
@@ -9914,6 +9939,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Currents of Space",
                     Author = "Isaac Asimov",
                     SettingYear = 11129,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1952,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1952.",
@@ -9931,6 +9957,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Second Foundation",
                     Author = "Isaac Asimov",
                     SettingYear = 23968,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1953,
                     Type = BookType.Novel,
                     Description = "First published by Gnome Press in 1953."
@@ -9952,6 +9979,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Caves of Steel",
                     Author = "Isaac Asimov",
                     SettingYear = 3421,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1954,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1954.",
@@ -10037,6 +10065,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Naked Sun",
                     Author = "Isaac Asimov",
                     SettingYear = 3422,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1957,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1957.",
@@ -11695,6 +11724,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Foundation's Edge",
                     Author = "Isaac Asimov",
                     SettingYear = 24150,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1982,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1982.",
@@ -11760,6 +11790,7 @@ namespace ASP_site.Data.Initializers
                     Title = "The Robots of Dawn",
                     Author = "Isaac Asimov",
                     SettingYear = 3424,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1983,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1983.",
@@ -11929,6 +11960,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Robots and Empire",
                     Author = "Isaac Asimov",
                     SettingYear = 3624,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1985,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1985.",
@@ -12022,6 +12054,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Foundation and Earth",
                     Author = "Isaac Asimov",
                     SettingYear = 24150,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1986,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1986.",
@@ -12167,6 +12200,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Prelude to Foundation",
                     Author = "Isaac Asimov",
                     SettingYear = 23604,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1988,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1988.",
@@ -13024,6 +13058,7 @@ namespace ASP_site.Data.Initializers
                     Title = "Forward the Foundation",
                     Author = "Isaac Asimov",
                     SettingYear = 23612,
+                    Age = AgeAppropriateness.Middle,
                     PublicationYear = 1992,
                     Type = BookType.Novel,
                     Description = "First published by Doubleday in 1992.",
@@ -14062,7 +14097,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 8,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Novelization of the 2012 film Prometheus. Published by Earth Star Entertainment. 255 pages"
                 },
                 new Book
@@ -14074,7 +14109,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 9,
                     PublicationDay = 26,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Prequel to the 2017 film Alien: Covenant. Published by Titan Books. 346 pages"
                 },
                 new Book
@@ -14086,7 +14121,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 5,
                     PublicationDay = 23,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Novelization of the 2017 film Alien: Covenant. Published by Titan Publishing Group. 348 pages"
                 },
                 new Book
@@ -14098,7 +14133,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 3,
                     PublicationDay = 29,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Novelization of the 1979 film Alien. Published by Warner Books. 270 pages"
                 },
                 new Book
@@ -14110,7 +14145,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 7,
                     PublicationDay = 30,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Novelization of the 2014 video game Alien: Isolation. Published by Titan Books. 336 pages"
                 },
                 new Book
@@ -14122,7 +14157,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 10,
                     PublicationDay = 29,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Sequel to Alien: Isolation. Published by Titan Books. 352 pages"
                 },
                 new Book
@@ -14134,7 +14169,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 7,
                     PublicationDay = 26,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Starring recurring protagonist Zula Hendricks, the novel is set on Shānmén, a mining colony run by the Union of Progressive Peoples which comes under attack by an Engineer starship that unleashes various Xenomorph-like mutations upon that planet. Published by Titan Books. 464 pages"
                 },
                 new Book
@@ -14146,7 +14181,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 1,
                     PublicationDay = 7,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Following the events of Alien: Inferno's Fall, a family of scavengers who recover an amnesiac Mae Hendricks from the wreckage of an unidentified ship bring a world of pain on themselves and the residents of Guelph Station as a result. Published by Titan Books. 416 pages"
                 },
                 new Book
@@ -14158,7 +14193,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 1,
                     PublicationDay = 28,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Set between the events of Alien and Aliens, the novel tells the story of a group of miners harvesting trimonite, the hardest material known to man, on the planet LV-178. Deep within the mines, they uncover the ruins of an ancient civilization infested with Xenomorphs, which infiltrate the miners' spaceship, the Marion. Ellen Ripley's shuttle, the Narcissus, picks up a distress call from the Marion and docks with it, and she is left to help the miners survive the Xenomorphs as well as uncover why the shuttle seemed to dock on its own accord. Published by Titan Books. 344 pages",
                     Tags = new List<Tag>
                     {
@@ -14174,7 +14209,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 10,
                     PublicationDay = 25,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "The novel tells the life story of Jenette Vasquez long before the doomed mission to Hadley's Hope, from joining a street gang, followed by prison, joining the Colonial Marines, and giving up her twin children Leticia and Ramón to be raised by her sister, leading into the events of Aliens, before cutting decades later to the Vasquez twins respectively joining the military and Weyland-Yutani, their independent investigations into their mother's death leading the two to a world soon-to-be-ravaged by Xenomorphs. Published by Titan Books. 432 pages",
                     Tags = new List<Tag>
                     {
@@ -14190,7 +14225,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 4,
                     PublicationDay = 9,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "The first young adult novel in the Alien franchise, Echo is set on the planet Zegreus, home to a human agricultural colony that becomes the site of a Xenomorph outbreak. The protagonist, a young woman named Olivia Shipp, relies on knowledge of xenobiology taught to her by her parents to get her and her twin sister Viola offworld alive. Published by Titan Books. 304 pages"
                 },
                 new Book
@@ -14202,7 +14237,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 11,
                     PublicationDay = 25,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "In this novel, the Xenomorph infestation of Hadley's Hope on Acheron (LV-426), which occurred off-screen in Aliens, is depicted. It notably incorporates several sequences previously seen in the comic Aliens: Newt's Tale and also references the events of the Fire and Stone comic. Published by Titan Books. 341 pages",
                     Tags = new List<Tag>
                     {
@@ -14218,7 +14253,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 6,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Novelization of the 1986 film Aliens. Published by Warner Books. 247 pages"
                 },
                 new Book
@@ -14230,7 +14265,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 6,
                     PublicationDay = 11,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Novelization of the 1992 film Alien 3. Published by Warner Books. 218 pages"
                 },
                 new Book
@@ -14243,7 +14278,7 @@ namespace ASP_site.Data.Initializers
                     PublicationDay = 31,
                     Type = BookType.Novel,
                     Description = "Based on the earliest screenplay concept by William Gibson for the film Alien 3, The Unproduced Screenplay is an original story and sequel to Aliens that ignores the events of Alien 3 and Alien Resurrection. The Sulaco, after leaving LV-426, drifts into the territory of the Union of Progressive Peoples, a socialist human polity operating outside of the primary human sphere of influence. The four survivors are brought to the space station Anchorpoint where scientists for both the UPP and Weyland-Yutani begin experimenting with cloned Xenomorphs grown from genetic material left behind by the queen on the Sulaco. This is the third adaptation of Gibson's script, as the novel was preceded by a comic book adaptation and audio drama. Published by Titan Books. 340 pages",
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                 },
                 new Book
                 {
@@ -14254,7 +14289,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 12,
                     PublicationDay = 12,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Following the events of Alien 3, Bishop is reawakened and repaired by his creator Michael Bishop Weyland, seeking to 'advance medical research for the benefit of humanity'. Bishop finds himself pursued by Colonial Marines, 'Dog Catchers' commandos employed by Weyland-Yutani, and others seeking Bishop's knowledge on the Xenomorph. Published by Titan Books. 496 pages"
                 },
                 new Book
@@ -14266,7 +14301,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 4,
                     PublicationDay = 24,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "The Weyland-Yutani Corporation breeds Xenomorphs from eggs acquired through unknown means aboard the Cold Forge, a secret deep space research station on which the company is hoping to develop the creatures as biological weapons. Dr. Blue Marsalis, the physically handicapped scientist heading the experiments, secretly seeks to harvest a sample of a virulent mutagen produced by the Xenomorphs to cure her terminal degenerative illness. Her research is put in jeopardy when Dorian Sudler, a malicious auditor from Weyland-Yutani, is sent to review the station's work. Things are only further complicated when an unknown saboteur unleashes the Xenomorph specimens from containment, setting them loose aboard the station. Published by Titan Books. 332 pages",
                     Tags = new List<Tag>
                     {
@@ -14282,7 +14317,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 2,
                     PublicationDay = 23,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "A follow-up to The Cold Forge, Into Charybdis follows the crew of the science vessel USS Gardenia, which is working for the technology supplier company McAllen Integrations. Under the company's instructions, the ship travels to Charybdis, an Iranian colony set up on the planet LV-991, to design and install vital systems to the colony's infrastructure. They instead find a Xenomorph running lose in the facility, and the chaos brewed from the creature's rampage threatens to cause a diplomatic crisis between the Americans and the Iranians, prompting the Colonial Marines to respond. Published by Titan Books. 560 pages",
                     Tags = new List<Tag>
                     {
@@ -14298,7 +14333,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 4,
                     PublicationDay = 20,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "A prequel to the video game Aliens: Fireteam Elite, Infiltrator stars Weyland-Yutani scientist Dr. Timothy Hoenikker. Hired by the company under the presumption that he is needed to study extraterrestrial artifacts, Hoenikker instead ends up on Pala Station, a facility run by a warped bureaucracy where Xenomorphs are being bred and the species' bio-materials are being used on other life forms. Due to the actions of an unknown saboteur, the operation predictably falls out of control. Published by Titan Books. 344 pages",
                     Tags = new List<Tag>
                     {
@@ -14314,7 +14349,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 11,
                     PublicationDay = 27,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Novelization of the 1997 film Alien: Resurrection. Published by Aspect Books. 276 pages",
                 },
                 new Book
@@ -14325,7 +14360,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 10,
                     PublicationDay = 26,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Although this book is based on the second film of the franchise, it is the sequel to the 1997 film Alien Resurrection. It brings back characters like Ripley 8, the clone of Lt. Ellen Ripley, and android Call. It also sorts out unanswered questions from the movies and raises entirely new ones. Was it just coincidence that the Nostromo happened to pass by the desolate planet? Why was the Alien on the crashed ship in the first place? Published by DH Press. 252 pages",
                     Tags = new List<Tag>
                     {
@@ -14340,7 +14375,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 5,
                     PublicationDay = 17,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "It follows detective Rory Malvaux and the crew of the Vinza as they attempt to extract a group of scientists — including Rory's mother Jocasta — who have unexpectedly encountered Xenomorphs on the planet Rosamond 6. However, upon arriving, the Vinza's crew discover the scientists are not only unwilling to leave, but may be engaging in foul play to preserve the very creatures that stalk them. Published by DH Press. 269 pages",
                     Tags = new List<Tag>
                     {
@@ -14355,7 +14390,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 6,
                     PublicationDay = 13,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "It follows the crews of two cargo starships, the Virginia and the Umiak, as an attempt to illicitly smuggle live Xenomorphs unleashes the deadly creatures upon them. Published by DH Press. 284 pages",
                     Tags = new List<Tag>
                     {
@@ -14370,7 +14405,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 10,
                     PublicationDay = 3,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Set several decades before the events of the original Alien, the story concerns the crew of the UNIC Hornblower, who are dispatched on a routine survey mission to Saturn where they discover an ancient extraterrestrial spacecraft in orbit around Iapetus, one of the planet's moons. Upon boarding the mysterious vessel, the unprepared crew soon find themselves trapped in a fight for survival against the Xenomorphs that they accidentally awaken on board. Published by DH Press. 270 pages",
                     Tags = new List<Tag>
                     {
@@ -14385,7 +14420,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 1,
                     PublicationDay = 16,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "When his brother falls into debt with ruthless drug dealers, Tommy Chase is forced to take a one-time assignment piloting one of the organization's transport ships to wipe the slate clean. The journey takes him to the remote planet called Fantasia, where the dealers operate a secret drug lab kept safe by the horde of frenetic Xenomorphs that swarm Fantasia's surface. However, when the facility comes under attack from rival forces, the creatures intended to keep the operation safe become an unstoppable threat to everyone on the planet. Published by DH Press. 222 pages",
                     Tags = new List<Tag>
                     {
@@ -14400,7 +14435,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 10,
                     PublicationDay = 8,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "The story follows a group of scientists who are sent to a remote planet to study the Xenomorphs. However, upon arriving, they discover that the Xenomorphs are not alone and are being used by a group of scientists to create a new weapon. Published by DH Press. 283 pages",
                     Tags = new List<Tag>
                     {
@@ -14416,7 +14451,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 7,
                     PublicationDay = 25,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Set several decades before the events of the original Alien, the story concerns the crew of the UNIC Hornblower, who are dispatched on a routine survey mission to Saturn where they discover an ancient extraterrestrial spacecraft in orbit around Iapetus, one of the planet's moons. Upon boarding the mysterious vessel, the unprepared crew soon find themselves trapped in a fight for survival against the Xenomorphs that they accidentally awaken on board. Published by DH Press. 270 pages"
                 },
                 new Book
@@ -14427,7 +14462,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 4,
                     PublicationDay = 26,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Tells the story of a rogue human faction known as the Rage, who launch an invasion against the primary human sphere of influence using an army of Xenomorph shock troopers, with the Yautja caught in the crossfire."
                 },
                 new Book
@@ -14438,7 +14473,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 4,
                     PublicationDay = 26,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Tells the story of a rogue human faction known as the Rage, who launch an invasion against the primary human sphere of influence using an army of Xenomorph shock troopers, with the Yautja caught in the crossfire. Titan Books. 313 pages"
                 },
                 new Book
@@ -14449,7 +14484,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 4,
                     PublicationDay = 26,
                     Type = BookType.Novel,  
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Tells the story of a rogue human faction known as the Rage, who launch an invasion against the primary human sphere of influence using an army of Xenomorph shock troopers, with the Yautja caught in the crossfire"
                 },
                 new Book
@@ -14460,7 +14495,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 2,
                     PublicationDay = 25,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "A follow-up to Out of the Shadows, set many years after Alien Resurrection. LV-178 is now colonized and renamed New Galveston, with Alan Decker, a deputy commissioner for the ICC, charged with making sure the settlements on the planet follow all the rules. While investigating region of the planet with incredibly toxic sands, dubbed the Sea of Sorrows, Decker's previously latent empathic abilities cause him to briefly connect with the Xenomorphs still lying dormant beneath the planet. The Weyland-Yutani Corporation sees this as another opportunity to capture one of the creatures, forcibly recruiting Decker onto a team of mercenaries to accomplish this. Decker is unable to refuse, as centuries ago, his ancestor fought the Xenomorphs, launching a bloody vendetta that was never satisfied. That was when the creatures swore revenge on the Destroyer… Ellen Ripley. Published by Titan Books. 351 pages",
                     Tags = new List<Tag>
                     {
@@ -14475,7 +14510,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 4,
                     PublicationDay = 26,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "The story deals with rampant political discontent between the nations of Earth after the events of Into Charybdis, and introduces Chad McLaren, the husband of Amanda Ripley, who is caught in the middle of both the interhuman conflicts and efforts by the conflicting sides to weaponize the Xenomorph. The novel also contains an exclusive tie-in game scenario based on Alien: The Roleplaying Game titled Fallout."
                 },
                 new Book
@@ -14486,7 +14521,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 2,
                     PublicationDay = 21,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "All across the galaxy, the mysterious black substance 'Prometheus fire' is rained down on Earth settlements, creating hideous monsters from indigenous creatures and human beings, sent by a secret society worshipping the Xenomorph, seeking to set off a civil war between the human colonies of the known universe."
                 },
                 new Book
@@ -14497,7 +14532,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 7,
                     PublicationDay = 30,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "After leaving a ruined Earth and escaping a Xenomorph attack, Chris Temple and his daughters crash-land on a planet on the verge of civil war. A former military man, Chris must call on the skills he never wanted to use again to protect his daughters, deal with violent marines, and battle the Xenomorph killing people regardless of which side of the civil war they are on."
                 },
                 new Book
@@ -14508,7 +14543,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 11,
                     PublicationDay = 4,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "In this murder mystery, FBI agent Tyler Matterton and his synthetic partner Serena investigate Xenomorph-related deaths circling around a Xenomorph-worshipping religion in service of their goddess."
                 },
                 new Book
@@ -14519,7 +14554,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 11,
                     PublicationDay = 15,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = ""
                 },
                 new Book
@@ -14530,7 +14565,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 4,
                     PublicationDay = 18,
                     Type = BookType.ShortStory,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "A collection of short stories from the Alien franchise."
                 },
                 new Book
@@ -14541,7 +14576,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 9,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Adapted from the Dark Horse Comics series Aliens vol. 1 (Also known as Aliens: Outbreak) (1988–1989). Wilks was a space marine with a near-fatal flaw: he had a heart. Billie was a child, the only survivor of a far-flung colony outpost. Thrown together in the last hellish night of an Alien invasion, Billie and Wilks helped each other get out alive. Thirteen years later Wilks is in prison, and Billie lives in a mental institution, the nightmare memories of the massacre at Rim seared into her mind. Now the government has tapped Wilks to lead an expedition to the Aliens' home planet to bring back a live Alien. But the competition on Earth to develop the Aliens as a new weapons system is brutal. When Wilks's team departs on their mission, a trained assassin trails them. And what follows is no less than guerrilla warfare on the Aliens' planet — and Alien conquest on Earth! Published by Bantam Books. 278 pages",
                     Tags = new List<Tag>
                     {
@@ -14556,7 +14591,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 4,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Adapted from the Dark Horse Comics series Aliens vol. 2 (Also known as Aliens: Nightmare Asylum) (1989–1990). Wilks, Billie, and Bueller were the last survivors of a devastating assault on the Aliens' home planet. But once their return to the Solar System made them refugees once more, fleeing Earth and its Alien infestation in a desperate attempt to stay alive. Now, in an otherwise unmanned military transport, they hurtle through space. Destination: unknown. Little do they know that the cargo they carry with them is a legacy of death that they will ultimately have to face. Nor do they know that they head toward a remote colony and military outpost. This pocket of humanity at the very edges of space is at the mercy of a general named Spears with an agenda all his own. Now Billie, Wilks, and Bueller face a new nightmare, and it is nothing they could ever have imagined: a gift of madness from an Alien world, unbalanced mind, and the experiences of a mysterious pilot named Lieutenant Ellen Ripley. Published by Bantam Books. 277 pages",
                     Tags = new List<Tag>
                     {
@@ -14571,7 +14606,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 7,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Adapted from the Dark Horse Comics series Aliens: Earth War (also known as Aliens: Female War) (1990). Lieutenant Ellen Ripley awoke from her long journey in space with a hole in her memory and an overwhelming drive to survive. When she meets Wilks and Billie, two battered veterans in the war against the Aliens she realizes she's found two comrades in arms — and she's ready to take up the fight. Only then does she discover the devastating secret that lurks behind her long sleep. When she, Wilks, and Billie prepare to meet the Aliens head-on to turn a powerful Alien queen against her spawn in a battle intended to save Earth, that secret becomes her greatest weapon — and her greatest liability. As the fate of Earth hangs in the balance, Ripley and Billie must come to terms with what it means to be Alien… and what it means to be human. Published by Bantam Books. 293 pages",
                     Tags = new List<Tag>
                     {
@@ -14586,7 +14621,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 12,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Adapted from the Dark Horse Comics series Aliens: Genocide (1991-1992). Published by Bantam Books. 181 pages",
                     Tags = new List<Tag>
                     {
@@ -14601,7 +14636,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 8,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Adapted from the Dark Horse Comics series Aliens: Hive (also known as Aliens: Harvest) (1992). A dying man becomes involved in a plot to steal royal jelly from an Alien hive, believing it to be a cure for his cancer. Published by Bantam Spectra. 296 pages",
                     Tags = new List<Tag>
                     {
@@ -14616,7 +14651,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 11,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Adapted from the Dark Horse Comics series Aliens: Rogue (1993). Welcome to the former penal colony of Charon, where a labyrinth of tunnels offer shelter to an Alien hive. Professor Ernst Kleist rules—a paranoid tyrant whose speciality is making humans disappear. Captain Joyce Palmer is bound for Charon. Only she and a few hand-picked Marines can stop Kleist in his tracks. Only they can stop the professor’s most insane creation—the Rogue. Published by Bantam Spectra. 288 pages",   
                     Tags = new List<Tag>
                     {
@@ -14631,7 +14666,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 3,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Adapted from the Dark Horse Comics series Aliens: Labyrinth (1993-1994). On the space station Innominata the infamous Dr. Paul Church has built a maze of tunnels. Church is hiding the results of his latest experiments. His aim: to bring human and Alien together as one being. Colonel Dr. Tony Crespi has one ambition — to work with Church. But one by one the men on Innominata have been dying in the attempt to meld Alien and man. When Crespi finds his way to the heart of the labyrinth he discovers a chamber of horrors—will he ever be able to find a way out? Published by Bantam Spectra. 243 pages",
                     Tags = new List<Tag>
                     {
@@ -14646,7 +14681,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 9,
                     PublicationDay = 1,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Adapted from the Dark Horse Comics series Aliens: Music of the Spears (1994). Published by Bantam Spectra. 275 pages",
                     Tags = new List<Tag>
                     {
@@ -14661,7 +14696,7 @@ namespace ASP_site.Data.Initializers
                     PublicationMonth = 8,
                     PublicationDay = 28,
                     Type = BookType.Novel,
-                    Age = AgeAppropriateness.Middle,
+                    Age = AgeAppropriateness.Teen,
                     Description = "Adapted from the Dark Horse Comics series Aliens: Berserker (1995).",
                     Tags = new List<Tag>
                     {

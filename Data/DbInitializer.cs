@@ -1,10 +1,14 @@
+using System.Data;
 using ASP_site.Models;
 using ASP_site.Data.Initializers;
 using ASP_site.Helpers;
+using Microsoft.EntityFrameworkCore;
 
 namespace ASP_site.Data {
   public static class DbInitializer {
     public static void Initialize(GameContext context) {
+      EnsureMediaAgeColumn(context);
+
       // Clear all tables
       context.Maps.RemoveRange(context.Maps);
       context.Links.RemoveRange(context.Links);
@@ -291,6 +295,7 @@ namespace ASP_site.Data {
         .Concat(DuneInitializer.GetMedia())
         .Concat(HaloInitializer.GetMedia())
         .Concat(LordOfTheRingsInitializer.GetMedia())
+        .Concat(AlienPredatorInitializer.GetMedia())
         .ToArray();
       ThrowIfDuplicateIds(adaptedMedia, m => m.MediaID, "Media.MediaID");
       foreach (var media in adaptedMedia) {
@@ -310,6 +315,41 @@ namespace ASP_site.Data {
 
       CatalogLinker.LinkYearEntries(context);
       context.SaveChanges();
+    }
+
+    private static void EnsureMediaAgeColumn(GameContext context)
+    {
+      if (context.Database.ProviderName?.Contains("Sqlite", StringComparison.OrdinalIgnoreCase) != true)
+      {
+        return;
+      }
+
+      var connection = context.Database.GetDbConnection();
+      var openedHere = connection.State != ConnectionState.Open;
+      if (openedHere)
+      {
+        connection.Open();
+      }
+
+      try
+      {
+        using var check = connection.CreateCommand();
+        check.CommandText = "SELECT COUNT(*) FROM pragma_table_info('Media') WHERE name = 'Age'";
+        var count = Convert.ToInt64(check.ExecuteScalar());
+        if (count == 0)
+        {
+          using var alter = connection.CreateCommand();
+          alter.CommandText = "ALTER TABLE \"Media\" ADD COLUMN \"Age\" INTEGER NULL";
+          alter.ExecuteNonQuery();
+        }
+      }
+      finally
+      {
+        if (openedHere)
+        {
+          connection.Close();
+        }
+      }
     }
 
     private static void ThrowIfDuplicateIds<T>(IEnumerable<T> items, Func<T, string> idSelector, string label)
