@@ -2334,8 +2334,8 @@ namespace ASP_site.Data.Initializers {
         },
         new Game {
           GameID = "cscz",
-          Name = "Counter-Strike: Condition Zero",
-          Description = "A spin-off of Counter-Strike featuring single-player missions and additional multiplayer content.",
+          Name = "Counter-Strike: CZ",
+          Description = "Counter-Strike: Condition Zero is a spin-off of goldsrc Counter-Strike, featuring single-player missions and additional multiplayer content.",
           ModForGameID = "halflife",
           EngineID = "goldsrc",
           Developer = "Valve Software",
@@ -2378,7 +2378,7 @@ namespace ASP_site.Data.Initializers {
         },
         new Game {
           GameID = "csgo",
-          Name = "Counter-Strike: Global Offensive",
+          Name = "Counter-Strike: GO",
           Description = "Counter-Strike: Global Offensive was released in 2012 as a paid title and converted to free to play, then replaced by CS2.", 
           EngineID = "source",
           Developer = "Valve Software",

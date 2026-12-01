@@ -1,0 +1,88 @@
+@page "/Releases"
+@model ASP_site.Pages.Releases.IndexModel
+@using ASP_site.Models
+
+@{
+    ViewData["Title"] = "Release Timeline";
+}
+
+<div class="container mt-4">
+    <form method="get" class="mb-4">
+        <div class="row align-items-end">
+            <div class="col-md-7">
+                <h1 class="display-3">Releases</h1>
+                <p class="lead">Publication and release dates from the catalog. For in-universe setting years, see <a asp-page="/Years/Index">Years</a>.</p>
+            </div>
+            <div class="col-md-5">
+                <div class="d-flex justify-content-end align-items-end flex-wrap gap-2">
+                    <div class="form-group flex-grow-1">
+                        <label class="form-label" for="SortField">Sort:</label>
+                        <select class="form-control" asp-for="SortField" asp-items="Model.SortOptions" onchange="this.form.submit();"></select>
+                    </div>
+                    <div class="form-group flex-grow-1">
+                        <label class="form-label" for="SearchString">Search:</label>
+                        <div class="d-flex">
+                            <input id="SearchString" type="text" asp-for="SearchString" class="form-control" placeholder="Search title..." />
+                            <button type="submit" class="btn btn-secondary ms-1">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="row mt-3">
+            <div class="col-md-12">
+                <label class="form-label fw-bold text-light">Include:</label>
+                <div class="d-flex flex-wrap gap-3">
+                    @foreach (var kind in Model.AllKinds)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="SelectedKinds" value="@kind.Key" id="kind_@kind.Key" checked="@(Model.SelectedKinds.Contains(kind.Key))" onchange="this.form.submit();" />
+                            <label class="form-check-label text-muted" for="kind_@kind.Key">@kind.Value</label>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <p>
+        This list is derived from games, books, movies/TV, and collected editions already in the database.
+        Individual comic issues are off by default because there are many of them.
+    </p>
+
+    <section class="grid mt-3">
+        <div class="row g-0 bg-dark text-white fw-bold">
+            <div class="p-1 text-center col-sm-2">Date</div>
+            <div class="p-1 text-center col-sm-2">Kind</div>
+            <div class="p-1 text-start col-sm-5">Title <i>(@(Model.Events.Count) shown)</i></div>
+            <div class="p-1 text-start col-sm-3">Detail</div>
+        </div>
+
+        @if (Model.Events.Any())
+        {
+            foreach (var entry in Model.Events)
+            {
+                <div class="row g-0 border-bottom table-row-hover">
+                    <div class="p-1 text-center col-sm-2 text-muted">@ASP_site.Pages.Releases.IndexModel.FormatDate(entry)</div>
+                    <div class="p-1 text-center col-sm-2">@ASP_site.Pages.Releases.IndexModel.FormatKind(entry.Kind)</div>
+                    <div class="p-1 text-start col-sm-5 fw-bold">
+                        @if (!string.IsNullOrEmpty(entry.Href))
+                        {
+                            <a href="@entry.Href">@entry.Title</a>
+                        }
+                        else
+                        {
+                            @entry.Title
+                        }
+                    </div>
+                    <div class="p-1 text-start col-sm-3 text-muted">@(entry.Detail ?? "-")</div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="p-2">No release events found matching your criteria.</p>
+        }
+    </section>
+</div>
