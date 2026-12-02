@@ -445,17 +445,18 @@ namespace ASP_site.Data.Initializers
           Description = "canalzone - Command Point map - Industrial setting",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "tfc", FileName = "canalzone", Author = "Valve Corporation", Description = "TFC" }
+            new MapGameInfo { GameID = "tfc", FileName = "canalzone", Author = "Valve Corporation", Description = "Control Point map 8v8 with 2 - 3 MIRV grenades and 2 HW limit" }
           }
         },
         new Map
         {
           MapID = "cannon",
           IsCompetitive = false,
-          Description = "cannon - Uncategorized map",
+          Description = "cannon",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "ff", FileName = "ff_cannon", Author = "", Description = "FF" }
+            new MapGameInfo { GameID = "ff", FileName = "ff_cannon", Author = "", Description = "FF" },
+            new MapGameInfo { GameID = "tfc", FileName = "cannon", Author = "", Description = "Competitive 5v5 - 8v8 CTF map with 1 MIRV grenade" }
           }
         },
         new Map
@@ -472,11 +473,21 @@ namespace ASP_site.Data.Initializers
         {
           MapID = "catharsis",
           IsCompetitive = true,
-          Description = "catharsis - Fortress Forever map",
+          Description = "catharsis",
           GameInfo = new List<MapGameInfo>
           {
             new MapGameInfo { GameID = "ff", FileName = "ff_catharsis_b4", Author = "", Description = "FF" },
             new MapGameInfo { GameID = "tfc", FileName = "catharsis_b1", Author = "", Description = "Competitive TFC map with 1 MIRV grenade" }
+          }
+        },
+        new Map
+        {
+          MapID = "ceasefire",
+          IsCompetitive = true,
+          Description = "ceasefire",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "tfc", FileName = "ceasefire", Author = "", Description = "Competitive 4v4 - 8v8 CTF map with 2 MIRV grenades" }
           }
         },
         new Map
@@ -491,12 +502,53 @@ namespace ASP_site.Data.Initializers
         },
         new Map
         {
-          MapID = "chimkeyz",
+          MapID = "chaos",
           IsCompetitive = true,
-          Description = "chimkeyz - Fortress Forever map",
+          Description = "chaos",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "ff", FileName = "ff_chimkeyz_b5", Author = "", Description = "FF" }
+            new MapGameInfo { GameID = "tfc", FileName = "chaos", Author = "", Description = "Competitive 2v2, 3v3, 6v6 CTF map with 1 MIRV grenade for 3v3 and 6v6" }
+          }
+        },
+        new Map
+        {
+          MapID = "chaos2_b2",
+          IsCompetitive = true,
+          Description = "chaos2_b2",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "tfc", FileName = "chaos2_b2", Author = "", Description = "Competitive 3v3, 4v4, 6v6 CTF map with 1 - 2 MIRV grenades" }
+          }
+        },
+        new Map
+        {
+          MapID = "chemfort_l",
+          IsCompetitive = true,
+          Description = "chemfort_l",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "tfc", FileName = "chemfort_l", Author = "", Description = "Competitive 3v3 - 8v8 CTF map with 1 - 2 MIRV grenades" }
+          }
+        },
+        new Map
+        {
+          MapID = "chemflow",
+          IsCompetitive = true,
+          Description = "chemflow",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "tfc", FileName = "chemflow", Author = "", Description = "Competitive 3v3 - 8v8 CTF map with 1 - 2 MIRV grenades" }
+          }
+        },
+        new Map
+        {
+          MapID = "chimkeyz",
+          IsCompetitive = true,
+          Description = "chimkeyz",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "ff", FileName = "ff_chimkeyz_b5", Author = "", Description = "FF" },
+            new MapGameInfo { GameID = "tfc", FileName = "chimkey_l", Author = "", Description = "Competitive 3v3 - 8v8 CTF map with 0 MIRV grenades" }
           }
         },
         new Map
@@ -511,6 +563,36 @@ namespace ASP_site.Data.Initializers
         },
         new Map
         {
+          MapID = "cmhf",
+          IsCompetitive = true,
+          Description = "cmhf",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "tfc", FileName = "cmhf", Author = "", Description = "AvD 7v7 - 8v8 TFC map with 3 MIRV grenades and 2 HW limit" }
+          }
+        },
+        new Map
+        {
+          MapID = "coast_l",
+          IsCompetitive = true,
+          Description = "coast_l",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "tfc", FileName = "coast_l", Author = "", Description = "Competitive 2v2 - 6v6 CTF map with 0 - 1 MIRV grenades" }
+          }
+        },
+        new Map
+        {
+          MapID = "coast2",
+          IsCompetitive = true,
+          Description = "coast2",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "tfc", FileName = "coast2", Author = "", Description = "Competitive 2v2 - 6v6 CTF map with 0 - 1 MIRV grenades" }
+          }
+        },
+        new Map
+        {
           MapID = "complex",
           IsCompetitive = false,
           Description = "complex - 3v3 map",
@@ -519,6 +601,27 @@ namespace ASP_site.Data.Initializers
             new MapGameInfo { GameID = "ff", FileName = "ff_complex_b2", Author = "", Description = "FF" }
           }
         },
+        new Map
+        {
+          MapID = "congestus_lg",
+          IsCompetitive = true,
+          Description = "congestus_lg",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "tfc", FileName = "congestus_lg", Author = "", Description = "Competitive 2v2 - 8v8 CTF map with 0 - 2 MIRV grenades" }
+          }
+        },
+        new Map
+        {
+          MapID = "cornfield",
+          IsCompetitive = true,
+          Description = "cornfield",
+          GameInfo = new List<MapGameInfo>
+          {
+            new MapGameInfo { GameID = "tfc", FileName = "cornfield", Author = "", Description = "AvD 5v5 - 8v8 CTF map with 2 - 3 MIRV grenades and 1 HW limit (5v5 - 6v6) and 2 HW limit (7v7 - 8v8)" }
+          }
+        },
+
         new Map
         {
           MapID = "crossfaded2",
@@ -557,7 +660,7 @@ namespace ASP_site.Data.Initializers
           Description = "crossover2 - Capture the Flag map - Industrial setting",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "tfc", FileName = "crossover2", Author = "Valve Corporation", Description = "TFC" }
+            new MapGameInfo { GameID = "tfc", FileName = "crossover2", Author = "Valve Corporation", Description = "Competitive 4v4 - 8v8 CTF map with 2 MIRV grenades" }
           }
         },
         new Map
@@ -577,7 +680,7 @@ namespace ASP_site.Data.Initializers
           Description = "cz2 - Command Point map - Sewers setting",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "tfc", Author = "", Description = "TFC" },
+            new MapGameInfo { GameID = "tfc", FileName = "cz2", Author = "", Description = "Competitive 8v8 CP map with 2 - 3 MIRV grenades and 2 HW limit" },
             new MapGameInfo { GameID = "ff", FileName = "ff_cz2", Author = "", Description = "FF" }
           }
         },
