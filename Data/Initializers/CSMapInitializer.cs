@@ -1,3 +1,4 @@
+using ASP_site.Helpers;
 using ASP_site.Models;
 
 namespace ASP_site.Data.Initializers
@@ -6,7 +7,7 @@ namespace ASP_site.Data.Initializers
   {
     public static Map[] GetMaps()
     {
-      return new Map[]
+      var maps = new Map[]
       {
         // Assassination Maps
         new Map
@@ -532,6 +533,13 @@ namespace ASP_site.Data.Initializers
           }
         }
       };
+
+      foreach (var map in maps)
+      {
+        map.Type ??= MapDisplay.InferCounterStrikeType(map) ?? MapType.Uncategorized;
+      }
+
+      return maps;
     }
   }
 }

@@ -5,95 +5,167 @@
     ViewData["Title"] = "Maps";
 }
 
-<div class="jumbotron p-2 d-flex justify-content-between">
-    <h2 class="mr-auto display-3">Maps List</h2>
-    <form class="d-flex">
-        <div class="form-group ps-2">
-            <label class="col-form-label" asp-for="GameType" class="control-label">Game:</label>
-            <select class="form-control" asp-for="GameType" onchange="this.form.submit();">
-                <option value="All">All</option>
-                <option value="Counterstrike">Counter-Strike</option>
-                <option value="Team Fortress">Team Fortress</option>
-            </select>
+<form method="get" class="mb-4">
+    <div class="row align-items-end">
+        <div class="col-md-5">
+            <h2 class="display-3">Maps List</h2>
         </div>
-        <div class="form-group ps-2">
-            <label class="col-form-label" asp-for="Competitive" class="control-label">Competitive:</label>
-            <select class="form-control" asp-for="Competitive" onchange="this.form.submit();">
-                <option value="All">All</option>
-                <option value="Yes">Yes</option>
-                <option value="No">No</option>
-            </select>
+        <div class="col-md-7">
+            <div class="d-flex justify-content-end align-items-end flex-wrap gap-2">
+                <div class="form-group">
+                    <label class="form-label" asp-for="SearchString">Name:</label>
+                    <div class="d-flex">
+                        <input class="form-control" type="text" asp-for="SearchString" />
+                        <button class="btn btn-secondary ms-1" type="submit">Search</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" asp-for="SortField">Sort by:</label>
+                    <select class="form-control" asp-for="SortField" onchange="this.form.submit();">
+                        <option value="Name">Name</option>
+                        <option value="Type">Type</option>
+                        <option value="TeamSize">Team size</option>
+                        <option value="Competitive">Competitive</option>
+                        <option value="Description">Description</option>
+                    </select>
+                </div>
+            </div>
         </div>
-        <div class="form-group ps-2">
-            <label class="col-form-label" asp-for="SearchString" class="control-label">Name:</label>
-            <input class="form-control" type="text" asp-for="SearchString" />
-            <input class="form-control" type="submit" value="Search" class="btn btn-primary btn-sm mr-auto" />
+    </div>
+    <hr />
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Game:</label>
+            <div class="row">
+                <div class="col-6">
+                    <div class="text-muted small mb-1">Counter-Strike</div>
+                    @foreach (var game in Model.Games.Where(g => g.IsCounterStrike))
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="SelectedGames" value="@game.Id" id="game_@game.Id" checked="@(Model.SelectedGames.Contains(game.Id))" onchange="this.form.submit();" />
+                            <label class="form-check-label" for="game_@game.Id" title="@game.Title">
+                                <img src="/image/@(game.Id).svg" alt="" class="game-icon" /> @game.Label
+                            </label>
+                        </div>
+                    }
+                </div>
+                <div class="col-6">
+                    <div class="text-muted small mb-1">Team Fortress</div>
+                    @foreach (var game in Model.Games.Where(g => !g.IsCounterStrike))
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="SelectedGames" value="@game.Id" id="game_@game.Id" checked="@(Model.SelectedGames.Contains(game.Id))" onchange="this.form.submit();" />
+                            <label class="form-check-label" for="game_@game.Id" title="@game.Title">
+                                <img src="/image/@(game.Id).svg" alt="" class="game-icon" /> @game.Label
+                            </label>
+                        </div>
+                    }
+                </div>
+            </div>
         </div>
-        <div class="form-group ps-2">
-            <label class="col-form-label" asp-for="SortField" class="control-label">Sort by:</label>
-            <select class="form-control" asp-for="SortField" onchange="this.form.submit();">
-                <option value="Name">Name</option>
-                <option value="Competitive">Competitive</option>
-                <option value="Description">Description</option>
-            </select>
+        <div class="col-md-2">
+            <label class="form-label fw-bold">Competitive:</label>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="SelectedCompetitive" value="Yes" id="comp_yes" checked="@(Model.SelectedCompetitive.Contains("Yes"))" onchange="this.form.submit();" />
+                <label class="form-check-label" for="comp_yes">Competitive</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="SelectedCompetitive" value="No" id="comp_no" checked="@(Model.SelectedCompetitive.Contains("No"))" onchange="this.form.submit();" />
+                <label class="form-check-label" for="comp_no">Not competitive</label>
+            </div>
         </div>
-    </form>
-</div>
+        <div class="col-md-3">
+            <label class="form-label fw-bold">Type:</label>
+            @foreach (var type in Model.MapTypes)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="SelectedMapTypes" value="@type" id="type_@type" checked="@(Model.SelectedMapTypes.Contains(type.ToString()))" onchange="this.form.submit();" />
+                    <label class="form-check-label" for="type_@type">@MapDisplay.TypeLabel(type)</label>
+                </div>
+            }
+        </div>
+        <div class="col-md-3">
+            <label class="form-label fw-bold">Team size:</label>
+            @foreach (var size in Model.TeamSizeOptions)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="SelectedTeamSizes" value="@size" id="size_@size" checked="@(Model.SelectedTeamSizes.Contains(size.ToString()))" onchange="this.form.submit();" />
+                    <label class="form-check-label" for="size_@size">@(size)v@(size)</label>
+                </div>
+            }
+        </div>
+    </div>
+</form>
 
 <p class="mt-3">
     This page lists maps from Counter-Strike and Team Fortress. Competitive maps are <span class="text-primary fw-bold">highlighted</span>. Click the row for more details and links for the map.
 </p>
 
-@if (Model.CSMaps.Count > 0) {
-    <h3 class="mt-4">Counter-Strike Maps</h3>
-    <section class="grid">
+@if (Model.Maps.Count == 0)
+{
+    <p>No maps match these filters.</p>
+}
+else
+{
+    <section class="grid mt-4">
         <div class="row bg-dark text-white fw-bold g-0">
-            <div class="p-1 col-sm-1">Map Name</div>
-            <div class="py-1 px-0 text-center col-sm-2">Game Versions</div>
+            <div class="p-1 col-sm-2">Map Name</div>
+            <div class="p-1 col-sm-2">Type</div>
+            <div class="p-1 col-sm-2">Team Size</div>
+            <div class="p-1 col-sm-2">Game Versions</div>
             <div class="p-1 col-sm">Description</div>
         </div>
 
-        @foreach (var map in Model.CSMaps) {
+        @foreach (var map in Model.Maps)
+        {
+            var hasCounterStrike = Model.CounterStrikeRows.Any(row => row.Any(game => map.GameInfo.Any(g => g.GameID == game.Id)));
+            var hasTeamFortress = Model.TeamFortressRows.Any(row => row.Any(game => map.GameInfo.Any(g => g.GameID == game.Id)));
             <a class="row g-0 text-decoration-none text-reset border-bottom" asp-page="./Map" asp-route-id="@map.MapID">
-                <div class="p-1 col-sm-1 @(map.IsCompetitive ? "text-primary fw-bold" : "text-white")">@map.MapID</div>
-                <div class="py-1 px-0 text-center col-sm-1 d-flex justify-content-around align-items-center">
-                    @(map.GameInfo.Any(g => g.GameID == "cs16") ? Html.Raw("<img src=\"/image/cs16.svg\" alt=\"CS 1.6\" class=\"game-icon\" title=\"Counter-Strike 1.6\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
-                    @(map.GameInfo.Any(g => g.GameID == "csx") ? Html.Raw("<img src=\"/image/csx.svg\" alt=\"CSX\" class=\"game-icon\" title=\"Counter-Strike Xbox Edition (CSX)\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
-                    @(map.GameInfo.Any(g => g.GameID == "cscz") ? Html.Raw("<img src=\"/image/cscz.svg\" alt=\"CS:CZ\" class=\"game-icon\" title=\"Counter-Strike: Condition Zero\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
-                </div>
-                <div class="py-1 px-0 text-center col-sm-1 d-flex justify-content-around align-items-center">
-                    @(map.GameInfo.Any(g => g.GameID == "css") ? Html.Raw("<img src=\"/image/css.svg\" alt=\"CSS\" class=\"game-icon\" title=\"Counter-Strike: Source\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
-                    @(map.GameInfo.Any(g => g.GameID == "csgo") ? Html.Raw("<img src=\"/image/csgo.svg\" alt=\"CS:GO\" class=\"game-icon\" title=\"Counter-Strike: Global Offensive\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
-                    @(map.GameInfo.Any(g => g.GameID == "cs2") ? Html.Raw("<img src=\"/image/cs2.svg\" alt=\"CS2\" class=\"game-icon\" title=\"Counter-Strike 2\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
+                <div class="p-1 col-sm-2 @(map.IsCompetitive ? "text-primary fw-bold" : "text-white")">@map.MapID</div>
+                <div class="p-1 col-sm-2">@(map.Type is MapType mapType ? MapDisplay.TypeLabel(mapType) : "")</div>
+                <div class="p-1 col-sm-2">@MapDisplay.TeamSizeLabel(map)</div>
+                <div class="p-1 col-sm-2">
+                    @if (hasCounterStrike)
+                    {
+                        foreach (var row in Model.CounterStrikeRows)
+                        {
+                            <div class="d-flex gap-1">
+                                @foreach (var game in row)
+                                {
+                                    if (map.GameInfo.Any(g => g.GameID == game.Id))
+                                    {
+                                        <img src="/image/@(game.Id).svg" alt="@game.Label" class="game-icon" title="@game.Title" />
+                                    }
+                                    else
+                                    {
+                                        <span class="game-icon"></span>
+                                    }
+                                }
+                            </div>
+                        }
+                    }
+                    @if (hasTeamFortress)
+                    {
+                        foreach (var row in Model.TeamFortressRows)
+                        {
+                            <div class="d-flex gap-1">
+                                @foreach (var game in row)
+                                {
+                                    if (map.GameInfo.Any(g => g.GameID == game.Id))
+                                    {
+                                        <img src="/image/@(game.Id).svg" alt="@game.Label" class="game-icon" title="@game.Title" />
+                                    }
+                                    else
+                                    {
+                                        <span class="game-icon"></span>
+                                    }
+                                }
+                            </div>
+                        }
+                    }
                 </div>
                 <div class="p-1 col-sm">@map.Description</div>
             </a>
         }
     </section>
-}
-
-@if (Model.TFMaps.Count > 0) {
-    <h3 class="mt-4">Team Fortress Maps</h3>
-    <section class="grid">
-        <div class="row bg-dark text-white fw-bold g-0">
-            <div class="p-1 col-sm-1">Map Name</div>
-            <div class="py-1 px-0 text-center col-sm-2">Game Versions</div>
-            <div class="p-1 col-sm">Description</div>
-        </div>
-
-        @foreach (var map in Model.TFMaps) {
-            <a class="row g-0 text-decoration-none text-reset border-bottom" asp-page="./Map" asp-route-id="@map.MapID">
-                <div class="p-1 col-sm-1 @(map.IsCompetitive ? "text-primary fw-bold" : "text-white")">@map.MapID</div>
-                <div class="py-1 px-0 text-center col-sm-1 d-flex justify-content-around align-items-center">
-                    @(map.GameInfo.Any(g => g.GameID == "qwtf") ? Html.Raw("<img src=\"/image/qwtf.svg\" alt=\"QWTF\" class=\"game-icon\" title=\"QuakeWorld Team Fortress\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
-                    @(map.GameInfo.Any(g => g.GameID == "tfc") ? Html.Raw("<img src=\"/image/tfc.svg\" alt=\"TFC\" class=\"game-icon\" title=\"Team Fortress Classic\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
-                </div>
-                <div class="py-1 px-0 text-center col-sm-1 d-flex justify-content-around align-items-center">
-                    @(map.GameInfo.Any(g => g.GameID == "ff") ? Html.Raw("<img src=\"/image/ff.svg\" alt=\"FF\" class=\"game-icon\" title=\"Fortress Forever\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
-                    @(map.GameInfo.Any(g => g.GameID == "tf2") ? Html.Raw("<img src=\"/image/tf2.svg\" alt=\"TF2\" class=\"game-icon\" title=\"Team Fortress 2\" />") : Html.Raw("<span class=\"game-icon\"></span>"))
-                </div>
-                <div class="p-1 col-sm">@map.Description</div>
-            </a>
-        }
-    </section> 
 }

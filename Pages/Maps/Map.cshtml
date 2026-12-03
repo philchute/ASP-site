@@ -8,6 +8,10 @@
 <div class="container">
     <h1>
         @Model.Map?.MapID
+        @if (Model.Map?.Type is MapType mapType)
+        {
+            <span class="text-muted small">@MapDisplay.TypeLabel(mapType)</span>
+        }
         @if (Model.Map?.IsCompetitive == true)
         {
             <span class="text-muted small">(Competitive Map)</span>
@@ -17,6 +21,12 @@
     <div class="row">
         <div class="col-md-8">
             <p>@Model.Map?.Description</p>
+            @if (Model.Map != null
+                && !Model.Map.GameInfo.Any(g => g.SuggestedTeamSizes.Count > 0)
+                && MapDisplay.IsCounterStrikeMap(Model.Map))
+            {
+                <p>Suggested team size: 5v5</p>
+            }
         </div>
     </div>
 
@@ -73,6 +83,14 @@
                         @if (!string.IsNullOrEmpty(gameInfo?.Author))
                         {
                             <p>Author: @gameInfo.Author</p>
+                        }
+                        @if (gameInfo?.SuggestedTeamSizes is { Count: > 0 })
+                        {
+                            <p>Suggested team size: @MapDisplay.FormatTeamSizes(gameInfo.SuggestedTeamSizes)</p>
+                        }
+                        @if (!string.IsNullOrEmpty(gameInfo?.Description) && gameInfo.Description.Contains(' '))
+                        {
+                            <p>@gameInfo.Description</p>
                         }
                         @if (gameLinks.Any())
                         {
