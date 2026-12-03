@@ -3,6 +3,26 @@
 
 @{
     ViewData["Title"] = Model.Map?.MapID ?? "Map";
+    var gameOrder = Model.Games
+        .Select((game, index) => (game.GameID, index))
+        .ToDictionary(x => x.GameID, x => x.index, StringComparer.OrdinalIgnoreCase);
+    var versions = (Model.Map?.GameInfo ?? new List<MapGameInfo>())
+        .Select((info, index) => (info, index))
+        .OrderBy(x => x.info.GameID != null && gameOrder.TryGetValue(x.info.GameID, out var order) ? order : int.MaxValue)
+        .ThenBy(x => x.index)
+        .Select(x => x.info)
+        .ToList();
+    var mapSpecificLinks = Model.MapLinks
+        .Where(l => string.IsNullOrEmpty(l.GameID))
+        .OrderBy(l => l.LinkType)
+        .ThenBy(l => l.Label)
+        .ToList();
+    var gamesWithLinks = versions
+        .Select(info => info.GameID)
+        .Where(id => !string.IsNullOrEmpty(id))
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .Where(id => Model.MapLinks.Any(l => l.GameID == id))
+        .ToList();
 }
 
 <div class="container">
@@ -17,93 +37,85 @@
             <span class="text-muted small">(Competitive Map)</span>
         }
     </h1>
-    
-    <div class="row">
-        <div class="col-md-8">
-            <p>@Model.Map?.Description</p>
-            @if (Model.Map != null
-                && !Model.Map.GameInfo.Any(g => g.SuggestedTeamSizes.Count > 0)
-                && MapDisplay.IsCounterStrikeMap(Model.Map))
+
+    @if (!string.IsNullOrEmpty(Model.Map?.Description))
+    {
+        <p>@Model.Map.Description</p>
+    }
+
+    @if (mapSpecificLinks.Count > 0)
+    {
+        <div class="mt-4">
+            <h2>Map information</h2>
+            @foreach (var group in mapSpecificLinks.GroupBy(l => l.LinkType))
             {
-                <p>Suggested team size: 5v5</p>
+                <h3 class="h6 mt-3">@group.Key</h3>
+                <ul>
+                    @foreach (var link in group)
+                    {
+                        <li><a href="@link.Url">@link.Label</a>@if (!string.IsNullOrEmpty(link.Description)) { <text> - @link.Description</text> }</li>
+                    }
+                </ul>
             }
         </div>
-    </div>
+    }
 
-    @{
-        // Show map-specific links (no GameID) at the top
-        var mapSpecificLinks = Model.MapLinks
-            .Where(l => string.IsNullOrEmpty(l.GameID))
+    @if (Model.Map != null && versions.Count > 0)
+    {
+        <div class="table-responsive mt-4">
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>Game</th>
+                        <th>File</th>
+                        <th>Author</th>
+                        <th>Team size</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var info in versions)
+                    {
+                        var game = Model.Games.FirstOrDefault(g => g.GameID == info.GameID);
+                        var gameName = game?.Name ?? info.GameID;
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(info.GameID))
+                                {
+                                    <a asp-page="/Games/Game" asp-route-GameID="@info.GameID">@gameName</a>
+                                }
+                            </td>
+                            <td>@info.FileName</td>
+                            <td>@info.Author</td>
+                            <td>@MapDisplay.VersionTeamSize(info)</td>
+                            <td>@(MapDisplay.HasVersionNotes(info) ? info.Description : "")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @foreach (var gameID in gamesWithLinks)
+    {
+        var game = Model.Games.FirstOrDefault(g => g.GameID == gameID);
+        var gameLinks = Model.MapLinks
+            .Where(l => l.GameID == gameID)
             .OrderBy(l => l.LinkType)
             .ThenBy(l => l.Label)
             .ToList();
-        if (mapSpecificLinks.Any())
-        {
-            <div class="row mt-4">
-                <div class="col-md-8">
-                    <h2>Map Information</h2>
-                    <ul class="list-unstyled">
-                        @foreach (var link in mapSpecificLinks)
-                        {
-                            <li>@link.LinkType: <a href="@link.Url">@link.Label</a> - @link.Description</li>
-                        }
-                    </ul>
-                </div>
-            </div>
-        }
-
-        // Get all unique GameIDs from links and game info, ordered by year
-        var allGameIDs = Model.Games
-            .Where(g => Model.MapLinks.Any(l => l.GameID == g.GameID) || 
-                       Model.Map?.GameInfo.Any(gi => gi.GameID == g.GameID) == true)
-            .Select(g => g.GameID)
-            .ToList();
-
-        // Show all game versions
-        foreach (var gameID in allGameIDs)
-        {
-            var gameInfo = Model.Map?.GameInfo.FirstOrDefault(g => g.GameID == gameID);
-            var gameLinks = Model.MapLinks
-                .Where(l => l.GameID == gameID && l.MapID == Model.Map?.MapID)
-                .OrderBy(l => l.LinkType)
-                .ThenBy(l => l.Label)
-                .ToList();
-
-            if (gameLinks.Any() || gameInfo != null)
+        <div class="mt-4">
+            <h2><a asp-page="/Games/Game" asp-route-GameID="@gameID">@(game?.Name ?? gameID)</a></h2>
+            @foreach (var group in gameLinks.GroupBy(l => l.LinkType))
             {
-                <div class="row mt-4">
-                    <div class="col-md-8">
-                        <h2>
-                            @Model.Games.FirstOrDefault(g => g.GameID == gameID)?.Name
-                            @if (!string.IsNullOrEmpty(gameInfo?.FileName))
-                            {
-                                <span class="text-muted small">(@gameInfo.FileName)</span>
-                            }
-                        </h2>
-                        @if (!string.IsNullOrEmpty(gameInfo?.Author))
-                        {
-                            <p>Author: @gameInfo.Author</p>
-                        }
-                        @if (gameInfo?.SuggestedTeamSizes is { Count: > 0 })
-                        {
-                            <p>Suggested team size: @MapDisplay.FormatTeamSizes(gameInfo.SuggestedTeamSizes)</p>
-                        }
-                        @if (!string.IsNullOrEmpty(gameInfo?.Description) && gameInfo.Description.Contains(' '))
-                        {
-                            <p>@gameInfo.Description</p>
-                        }
-                        @if (gameLinks.Any())
-                        {
-                            <ul class="list-unstyled">
-                                @foreach (var link in gameLinks)
-                                {
-                                    <li>@link.LinkType: <a href="@link.Url">@link.Label</a> - @link.Description</li>
-                                }
-                            </ul>
-                        }
-                    </div>
-                </div>
+                <h3 class="h6 mt-3">@group.Key</h3>
+                <ul>
+                    @foreach (var link in group)
+                    {
+                        <li><a href="@link.Url">@link.Label</a>@if (!string.IsNullOrEmpty(link.Description)) { <text> - @link.Description</text> }</li>
+                    }
+                </ul>
             }
-        }
+        </div>
     }
-</div> 
+</div>

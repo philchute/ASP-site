@@ -42,7 +42,7 @@ namespace ASP_site.Data.Initializers
           GameInfo = new List<MapGameInfo>
           {
             new MapGameInfo { GameID = "csgo", Author = "Chris Ashton", Description = "CS:GO", FileName = "cs_agency" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "cs_agency" }
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "cs_agency" }
           }
         },
         new Map
@@ -72,43 +72,43 @@ namespace ASP_site.Data.Initializers
         {
           MapID = "compound",
           IsCompetitive = false,
-          Description = "Compound themed map",
+          Description = "Hostage rescue map set in a walled compound, introduced in Counter-Strike: Source.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "cs_compound" }
+            new MapGameInfo { GameID = "css", Author = "Dave \"Driller\" Riller", Description = "CSS", FileName = "cs_compound" }
           }
         },
         new Map
         {
           MapID = "downed",
           IsCompetitive = false,
-          Description = "Downed themed map",
+          Description = "Hostage rescue map released for Counter-Strike: Condition Zero.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "cs_downed_cz" }
+            new MapGameInfo { GameID = "cscz", Author = "Nick \"Crinity\" Coombe", Description = "CSCZ", FileName = "cs_downed_cz" }
           }
         },
         new Map
         {
           MapID = "estate",
           IsCompetitive = false,
-          Description = "Estate themed map",
+          Description = "Hostage rescue map set on a country estate, added in Counter-Strike beta 6.5.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "cs_estate" }
+            new MapGameInfo { GameID = "cs16", Author = "David \"Zaphod Beeblebrox\" Marsh", Description = "1.6", FileName = "cs_estate" }
           }
         },
         new Map
         {
           MapID = "havana",
           IsCompetitive = false,
-          Description = "Cuban themed hostage rescue map",
+          Description = "Hostage rescue map set in Havana, from the original Counter-Strike.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "cs_havana" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "cs_havana" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "cs_havana_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "cs_havana" }
+            new MapGameInfo { GameID = "cs16", Author = "Chris \"MacMan\" Ashton", Description = "1.6", FileName = "cs_havana" },
+            new MapGameInfo { GameID = "csx", Author = "Chris \"MacMan\" Ashton", Description = "Xbox", FileName = "cs_havana" },
+            new MapGameInfo { GameID = "cscz", Author = "Chris \"MacMan\" Ashton", Description = "CSCZ", FileName = "cs_havana_cz" },
+            new MapGameInfo { GameID = "css", Author = "Chris \"MacMan\" Ashton", Description = "CSS", FileName = "cs_havana" }
           }
         },
         new Map
@@ -118,19 +118,19 @@ namespace ASP_site.Data.Initializers
           Description = "Classic hostage rescue map set in an Italian town",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "cs_italy" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "cs_italy" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "cs_italy_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "cs_italy" },
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "cs_italy" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "cs_italy" }
+            new MapGameInfo { GameID = "cs16", Author = "Glen \"glenC\" Cooper, Jaison \"DigiChaos\" Green", Description = "1.6", FileName = "cs_italy" },
+            new MapGameInfo { GameID = "csx", Author = "Glen \"glenC\" Cooper, Jaison \"DigiChaos\" Green", Description = "Xbox", FileName = "cs_italy" },
+            new MapGameInfo { GameID = "cscz", Author = "Glen \"glenC\" Cooper, Jaison \"DigiChaos\" Green", Description = "CSCZ", FileName = "cs_italy_cz" },
+            new MapGameInfo { GameID = "css", Author = "Valve Corporation", Description = "CSS", FileName = "cs_italy" },
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "cs_italy" },
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "cs_italy" }
           }
         },
         new Map
         {
           MapID = "miami",
           IsCompetitive = false,
-          Description = "Miami themed hostage rescue map",
+          Description = "Hostage rescue map set in Miami, released for Counter-Strike Xbox.",
           GameInfo = new List<MapGameInfo>
           {
             new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "cs_miami" }
@@ -140,14 +140,14 @@ namespace ASP_site.Data.Initializers
         {
           MapID = "militia",
           IsCompetitive = false,
-          Description = "Militia themed hostage rescue map",
+          Description = "Hostage rescue map set at a rural militia compound, from the original Counter-Strike.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "cs_militia" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "cs_militia" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "cs_militia_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "cs_militia" },
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "cs_militia" }
+            new MapGameInfo { GameID = "cs16", Author = "Andrew Aumann", Description = "1.6", FileName = "cs_militia" },
+            new MapGameInfo { GameID = "csx", Author = "Andrew Aumann", Description = "Xbox", FileName = "cs_militia" },
+            new MapGameInfo { GameID = "cscz", Author = "Andrew Aumann", Description = "CSCZ", FileName = "cs_militia_cz" },
+            new MapGameInfo { GameID = "css", Author = "Valve Corporation", Description = "CSS", FileName = "cs_militia" },
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "cs_militia" }
           }
         },
         new Map
@@ -157,22 +157,22 @@ namespace ASP_site.Data.Initializers
           Description = "Classic hostage rescue map set in an office building",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "cs_office" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "cs_office" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "cs_office_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "cs_office" },
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "cs_office" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "cs_office" }
+            new MapGameInfo { GameID = "cs16", Author = "Alex \"Hobbit\" Manilov", Description = "1.6", FileName = "cs_office" },
+            new MapGameInfo { GameID = "csx", Author = "Alex \"Hobbit\" Manilov", Description = "Xbox", FileName = "cs_office" },
+            new MapGameInfo { GameID = "cscz", Author = "Alex \"Hobbit\" Manilov", Description = "CSCZ", FileName = "cs_office_cz" },
+            new MapGameInfo { GameID = "css", Author = "Valve Corporation", Description = "CSS", FileName = "cs_office" },
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "cs_office" },
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "cs_office" }
           }
         },
         new Map
         {
           MapID = "siege",
           IsCompetitive = false,
-          Description = "Siege themed hostage rescue map",
+          Description = "Hostage rescue map from the original Counter-Strike.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "cs_siege" }
+            new MapGameInfo { GameID = "cs16", Author = "Justin \"N0TH1NG\" DeJong", Description = "1.6", FileName = "cs_siege" }
           }
         },
 
@@ -181,12 +181,12 @@ namespace ASP_site.Data.Initializers
         {
           MapID = "airstrip",
           IsCompetitive = false,
-          Description = "Airport themed map",
+          Description = "Bomb defusal map set at an airstrip, released for Counter-Strike and Condition Zero.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_airstrip" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_airstrip" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_airstrip_cz" }
+            new MapGameInfo { GameID = "cs16", Author = "Christopher \"Barney\" Auty", Description = "1.6", FileName = "de_airstrip" },
+            new MapGameInfo { GameID = "csx", Author = "Christopher \"Barney\" Auty", Description = "Xbox", FileName = "de_airstrip" },
+            new MapGameInfo { GameID = "cscz", Author = "Christopher \"Barney\" Auty", Description = "CSCZ", FileName = "de_airstrip_cz" }
           }
         },
         new Map
@@ -196,87 +196,88 @@ namespace ASP_site.Data.Initializers
           Description = "Map set in a Mayan temple complex",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_ancient" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "de_ancient" }
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "de_ancient" },
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "de_ancient" }
           }
         },
         new Map
         {
           MapID = "anubis",
           IsCompetitive = true,
-          Description = "Egyptian themed map",
+          Description = "Bomb defusal map set in an Egyptian museum, added to Counter-Strike: Global Offensive in 2020.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_anubis" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "de_anubis" }
+            new MapGameInfo { GameID = "csgo", Author = "Roald, jakuza, jd40", Description = "CS:GO", FileName = "de_anubis" },
+            new MapGameInfo { GameID = "cs2", Author = "Roald, jakuza, jd40", Description = "CS2", FileName = "de_anubis" }
           }
         },
         new Map
         {
           MapID = "aztec",
           IsCompetitive = false,
-          Description = "Ancient Aztec temple themed map",
+          Description = "Aztec temple bomb defusal map, added in Counter-Strike beta 6.5.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_aztec" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_aztec" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_aztec_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_aztec" }
+            new MapGameInfo { GameID = "cs16", Author = "Christopher \"Barney\" Auty", Description = "1.6", FileName = "de_aztec" },
+            new MapGameInfo { GameID = "csx", Author = "Christopher \"Barney\" Auty", Description = "Xbox", FileName = "de_aztec" },
+            new MapGameInfo { GameID = "cscz", Author = "Christopher \"Barney\" Auty", Description = "CSCZ", FileName = "de_aztec_cz" },
+            new MapGameInfo { GameID = "css", Author = "Christopher \"Barney\" Auty", Description = "CSS", FileName = "de_aztec" }
           }
         },
         new Map
         {
           MapID = "cache",
           IsCompetitive = true,
-          Description = "Modern map set in a warehouse district",
+          Description = "Industrial bomb defusal map set in Chernobyl, added to Counter-Strike: Global Offensive in Operation Bravo.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_cache" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "de_cache" }
+            new MapGameInfo { GameID = "csgo", Author = "FMPONE, Salvatore \"Volcano\" Garozzo, penE", Description = "CS:GO", FileName = "de_cache" },
+            new MapGameInfo { GameID = "cs2", Author = "FMPONE, Salvatore \"Volcano\" Garozzo, penE", Description = "CS2", FileName = "de_cache" }
           }
         },
         new Map
         {
           MapID = "canals",
           IsCompetitive = false,
-          Description = "Venetian canals themed map",
+          Description = "Bomb defusal map set in Venice, added to Counter-Strike: Global Offensive in 2017.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_canals" }
+            new MapGameInfo { GameID = "csgo", Author = "Iikka \"Fingers\" Keränen", Description = "CS:GO", FileName = "de_canals" }
           }
         },
         new Map
         {
           MapID = "cbble",
           IsCompetitive = false,
-          Description = "Cobblestone castle themed map",
+          Description = "Castle bomb defusal map from the original Counter-Strike, later remade for Global Offensive.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_cbble" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_cbble" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_cbble_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_cbble" },
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_cbble" }
+            new MapGameInfo { GameID = "cs16", Author = "David Johnston", Description = "1.6", FileName = "de_cbble" },
+            new MapGameInfo { GameID = "csx", Author = "David Johnston", Description = "Xbox", FileName = "de_cbble" },
+            new MapGameInfo { GameID = "cscz", Author = "David Johnston", Description = "CSCZ", FileName = "de_cbble_cz" },
+            new MapGameInfo { GameID = "css", Author = "David Johnston", Description = "CSS", FileName = "de_cbble" },
+            new MapGameInfo { GameID = "csgo", Author = "Iikka \"Fingers\" Keränen", Description = "CS:GO", FileName = "de_cbble" },
+            new MapGameInfo { GameID = "cs2", Author = "Iikka \"Fingers\" Keränen", Description = "CS2", FileName = "de_cbble" }
           }
         },
         new Map
         {
           MapID = "chateau",
           IsCompetitive = false,
-          Description = "French chateau themed map",
+          Description = "French chateau bomb defusal map, added in Counter-Strike 1.4.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_chateau" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_chateau" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_chateau_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_chateau" }
+            new MapGameInfo { GameID = "cs16", Author = "Chris \"MacMan\" Ashton, Ido Magal", Description = "1.6", FileName = "de_chateau" },
+            new MapGameInfo { GameID = "csx", Author = "Chris \"MacMan\" Ashton, Ido Magal", Description = "Xbox", FileName = "de_chateau" },
+            new MapGameInfo { GameID = "cscz", Author = "Chris \"MacMan\" Ashton, Ido Magal", Description = "CSCZ", FileName = "de_chateau_cz" },
+            new MapGameInfo { GameID = "css", Author = "Chris \"MacMan\" Ashton, Ido Magal", Description = "CSS", FileName = "de_chateau" }
           }
         },
         new Map
         {
           MapID = "corruption",
           IsCompetitive = false,
-          Description = "Industrial themed map",
+          Description = "Bomb defusal map released for Counter-Strike Xbox and Condition Zero.",
           GameInfo = new List<MapGameInfo>
           {
             new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_corruption" },
@@ -287,13 +288,13 @@ namespace ASP_site.Data.Initializers
         {
           MapID = "dust",
           IsCompetitive = false,
-          Description = "Classic desert themed map",
+          Description = "Classic desert bomb defusal map from the original Counter-Strike.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_dust" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_dust" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_dust_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_dust" }
+            new MapGameInfo { GameID = "cs16", Author = "David Johnston", Description = "1.6", FileName = "de_dust" },
+            new MapGameInfo { GameID = "csx", Author = "David Johnston", Description = "Xbox", FileName = "de_dust" },
+            new MapGameInfo { GameID = "cscz", Author = "David Johnston", Description = "CSCZ", FileName = "de_dust_cz" },
+            new MapGameInfo { GameID = "css", Author = "Valve Corporation", Description = "CSS", FileName = "de_dust" }
           }
         },
         new Map
@@ -315,7 +316,7 @@ namespace ASP_site.Data.Initializers
         {
           MapID = "fastline",
           IsCompetitive = false,
-          Description = "Highway themed map",
+          Description = "Bomb defusal map set along a highway, released for Counter-Strike Xbox and Condition Zero.",
           GameInfo = new List<MapGameInfo>
           {
             new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_fastline" },
@@ -329,12 +330,12 @@ namespace ASP_site.Data.Initializers
           Description = "Classic map set in an Italian village",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_inferno" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_inferno" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_inferno_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_inferno" },
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_inferno" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "de_inferno" }
+            new MapGameInfo { GameID = "cs16", Author = "Christopher \"Barney\" Auty", Description = "1.6", FileName = "de_inferno" },
+            new MapGameInfo { GameID = "csx", Author = "Christopher \"Barney\" Auty", Description = "Xbox", FileName = "de_inferno" },
+            new MapGameInfo { GameID = "cscz", Author = "Christopher \"Barney\" Auty", Description = "CSCZ", FileName = "de_inferno_cz" },
+            new MapGameInfo { GameID = "css", Author = "Valve Corporation", Description = "CSS", FileName = "de_inferno" },
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "de_inferno" },
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "de_inferno" }
           }
         },
         new Map
@@ -344,8 +345,8 @@ namespace ASP_site.Data.Initializers
           Description = "Popular map set in a Middle Eastern city",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_mirage" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "de_mirage" }
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "de_mirage" },
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "de_mirage" }
           }
         },
         new Map
@@ -355,11 +356,11 @@ namespace ASP_site.Data.Initializers
           Description = "One of the original defusal maps, has been continuously updated and is one of the most challenging maps to play.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_nuke" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_nuke_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_nuke" },
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_nuke" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "de_nuke" }
+            new MapGameInfo { GameID = "cs16", Author = "Jo \"MEEEEDIC\" Bieg", Description = "1.6", FileName = "de_nuke" },
+            new MapGameInfo { GameID = "cscz", Author = "Jo \"MEEEEDIC\" Bieg", Description = "CSCZ", FileName = "de_nuke_cz" },
+            new MapGameInfo { GameID = "css", Author = "Valve Corporation", Description = "CSS", FileName = "de_nuke" },
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "de_nuke" },
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "de_nuke" }
           }
         },
         new Map
@@ -369,129 +370,129 @@ namespace ASP_site.Data.Initializers
           Description = "Modern map set in Berlin",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_overpass" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "de_overpass" }
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "de_overpass" },
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "de_overpass" }
           }
         },
         new Map
         {
           MapID = "piranesi",
           IsCompetitive = false,
-          Description = "Italian themed map",
+          Description = "Italian bomb defusal map from Counter-Strike 1.6 and Source.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_piranesi" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_piranesi" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_piranesi_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_piranesi" }
+            new MapGameInfo { GameID = "cs16", Author = "Iikka \"Fingers\" Keränen", Description = "1.6", FileName = "de_piranesi" },
+            new MapGameInfo { GameID = "csx", Author = "Iikka \"Fingers\" Keränen", Description = "Xbox", FileName = "de_piranesi" },
+            new MapGameInfo { GameID = "cscz", Author = "Iikka \"Fingers\" Keränen", Description = "CSCZ", FileName = "de_piranesi_cz" },
+            new MapGameInfo { GameID = "css", Author = "Iikka \"Fingers\" Keränen", Description = "CSS", FileName = "de_piranesi" }
           }
         },
         new Map
         {
           MapID = "port",
           IsCompetitive = false,
-          Description = "Port themed map",
+          Description = "Bomb defusal map set at a seaport, introduced in Counter-Strike: Source.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_port" }
+            new MapGameInfo { GameID = "css", Author = "Dave \"Driller\" Riller", Description = "CSS", FileName = "de_port" }
           }
         },
         new Map
         {
           MapID = "prodigy",
           IsCompetitive = false,
-          Description = "Industrial themed map",
+          Description = "Industrial bomb defusal map added in Counter-Strike beta 4.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_prodigy" },
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_prodigy" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_prodigy_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_prodigy" }
+            new MapGameInfo { GameID = "cs16", Author = "Alex \"Hobbit\" Manilov", Description = "1.6", FileName = "de_prodigy" },
+            new MapGameInfo { GameID = "csx", Author = "Alex \"Hobbit\" Manilov", Description = "Xbox", FileName = "de_prodigy" },
+            new MapGameInfo { GameID = "cscz", Author = "Alex \"Hobbit\" Manilov", Description = "CSCZ", FileName = "de_prodigy_cz" },
+            new MapGameInfo { GameID = "css", Author = "Alex \"Hobbit\" Manilov", Description = "CSS", FileName = "de_prodigy" }
           }
         },
         new Map
         {
           MapID = "sienna",
           IsCompetitive = false,
-          Description = "Italian themed map",
+          Description = "Italian bomb defusal map released for Counter-Strike: Condition Zero.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_sienna_cz" }
+            new MapGameInfo { GameID = "cscz", Author = "David Johnston", Description = "CSCZ", FileName = "de_sienna_cz" }
           }
         },
         new Map
         {
           MapID = "stadium",
           IsCompetitive = false,
-          Description = "Stadium themed map",
+          Description = "Bomb defusal map set in a stadium, released for Counter-Strike Xbox and Condition Zero.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_stadium" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_stadium_cz" }
+            new MapGameInfo { GameID = "csx", Author = "Christopher \"Barney\" Auty", Description = "Xbox", FileName = "de_stadium" },
+            new MapGameInfo { GameID = "cscz", Author = "Christopher \"Barney\" Auty", Description = "CSCZ", FileName = "de_stadium_cz" }
           }
         },
         new Map
         {
           MapID = "storm",
           IsCompetitive = false,
-          Description = "Storm themed map",
+          Description = "Bomb defusal map from Counter-Strike 1.6.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_storm" }
+            new MapGameInfo { GameID = "cs16", Author = "Daank", Description = "1.6", FileName = "de_storm" }
           }
         },
         new Map
         {
           MapID = "survivor",
           IsCompetitive = false,
-          Description = "Survival themed map",
+          Description = "Bomb defusal map from Counter-Strike 1.6.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_survivor" }
+            new MapGameInfo { GameID = "cs16", Author = "3d_Mike", Description = "1.6", FileName = "de_survivor" }
           }
         },
         new Map
         {
           MapID = "tides",
           IsCompetitive = false,
-          Description = "Tides themed map",
+          Description = "Coastal bomb defusal map released for Counter-Strike Xbox and Condition Zero.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_tides" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_tides_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_tides" }
+            new MapGameInfo { GameID = "csx", Author = "David Johnston", Description = "Xbox", FileName = "de_tides" },
+            new MapGameInfo { GameID = "cscz", Author = "David Johnston", Description = "CSCZ", FileName = "de_tides_cz" },
+            new MapGameInfo { GameID = "css", Author = "David Johnston", Description = "CSS", FileName = "de_tides" }
           }
         },
         new Map
         {
           MapID = "torn",
           IsCompetitive = false,
-          Description = "Torn themed map",
+          Description = "Bomb defusal map from Counter-Strike 1.6.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_torn" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_torn_cz" }
+            new MapGameInfo { GameID = "cs16", Author = "Nick \"Crinity\" Coombe, Matt \"Madcross\" Coombe", Description = "1.6", FileName = "de_torn" },
+            new MapGameInfo { GameID = "cscz", Author = "Nick \"Crinity\" Coombe, Matt \"Madcross\" Coombe", Description = "CSCZ", FileName = "de_torn_cz" }
           }
         },
         new Map
         {
           MapID = "train",
           IsCompetitive = false,
-          Description = "Train yard themed map",
+          Description = "Bomb defusal map set in a train yard, from the original Counter-Strike.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_train" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_train_cz" },
-            new MapGameInfo { GameID = "css", Author = "", Description = "CSS", FileName = "de_train" },
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_train" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "de_train" }
+            new MapGameInfo { GameID = "cs16", Author = "Christopher Mair", Description = "1.6", FileName = "de_train" },
+            new MapGameInfo { GameID = "cscz", Author = "Christopher Mair", Description = "CSCZ", FileName = "de_train_cz" },
+            new MapGameInfo { GameID = "css", Author = "Valve Corporation", Description = "CSS", FileName = "de_train" },
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "de_train" },
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "de_train" }
           }
         },
         new Map
         {
           MapID = "truth",
           IsCompetitive = false,
-          Description = "Truth themed map",
+          Description = "Bomb defusal map released for Counter-Strike Xbox and Condition Zero.",
           GameInfo = new List<MapGameInfo>
           {
             new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_truth" },
@@ -502,10 +503,10 @@ namespace ASP_site.Data.Initializers
         {
           MapID = "tuscan",
           IsCompetitive = false,
-          Description = "Italian themed map",
+          Description = "Italian town bomb defusal map from competitive Counter-Strike 1.6, later added to Global Offensive.",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_tuscan" }
+            new MapGameInfo { GameID = "csgo", Author = "Colin \"brute\" Volrath, CatFood", Description = "CS:GO", FileName = "de_tuscan" }
           }
         },
         new Map
@@ -515,17 +516,17 @@ namespace ASP_site.Data.Initializers
           Description = "Skyscraper construction site map",
           GameInfo = new List<MapGameInfo>
           {
-            new MapGameInfo { GameID = "cs16", Author = "", Description = "1.6", FileName = "de_vertigo" },
-            new MapGameInfo { GameID = "cscz", Author = "", Description = "CSCZ", FileName = "de_vertigo" },
-            new MapGameInfo { GameID = "csgo", Author = "", Description = "CS:GO", FileName = "de_vertigo" },
-            new MapGameInfo { GameID = "cs2", Author = "", Description = "CS2", FileName = "de_vertigo" }
+            new MapGameInfo { GameID = "cs16", Author = "Christopher \"Barney\" Auty", Description = "1.6", FileName = "de_vertigo" },
+            new MapGameInfo { GameID = "cscz", Author = "Christopher \"Barney\" Auty", Description = "CSCZ", FileName = "de_vertigo" },
+            new MapGameInfo { GameID = "csgo", Author = "Valve Corporation", Description = "CS:GO", FileName = "de_vertigo" },
+            new MapGameInfo { GameID = "cs2", Author = "Valve Corporation", Description = "CS2", FileName = "de_vertigo" }
           }
         },
         new Map
         {
           MapID = "vostok",
           IsCompetitive = false,
-          Description = "Russian themed map",
+          Description = "Russian bomb defusal map released for Counter-Strike Xbox and Condition Zero.",
           GameInfo = new List<MapGameInfo>
           {
             new MapGameInfo { GameID = "csx", Author = "", Description = "Xbox", FileName = "de_vostok" },

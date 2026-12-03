@@ -22,7 +22,7 @@
     <div class="form-group flex-grow-1">
         <label class="form-label" for="SearchString">Search:</label>
         <div class="d-flex">
-            <input id="SearchString" class="form-control" type="text" asp-for="SearchString" placeholder="Name..." />
+            <input id="SearchString" class="form-control" type="text" asp-for="SearchString" placeholder="Name or developer..." />
             <button class="btn btn-secondary ms-1" type="submit">Search</button>
             @if (!string.IsNullOrWhiteSpace(Model.SearchString))
             {

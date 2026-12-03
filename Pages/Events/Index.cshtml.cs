@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ASP_site.Models;
 using ASP_site.Data;
+using ASP_site.Helpers;
 using System.ComponentModel.DataAnnotations;
 using System;
 using System.Reflection;
@@ -213,6 +214,7 @@ namespace ASP_site.Pages.Events
 
         private void EnsureFilterDefaults()
         {
+            SearchString = SearchText.Normalize(SearchString);
             var allCategoryNames = AllCategories.Keys.ToList();
             var allPlatformNames = AllPlatforms.Keys.ToList();
 

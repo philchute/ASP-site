@@ -1,4 +1,5 @@
 using ASP_site.Data;
+using ASP_site.Helpers;
 using ASP_site.Models.Chess;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -50,6 +51,7 @@ namespace ASP_site.Pages.Chess
 
         public async Task OnGetAsync(string sortOrder)
         {
+            SearchString = SearchText.Normalize(SearchString);
             CurrentSort = sortOrder;
             NameSort = string.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
             SymbolSort = sortOrder == "Symbol" ? "symbol_desc" : "Symbol";

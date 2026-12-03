@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using ASP_site.Models;
 using ASP_site.Data;
+using ASP_site.Helpers;
 
 namespace ASP_site.Pages.Engines
 {
@@ -26,6 +27,7 @@ namespace ASP_site.Pages.Engines
 
         public async Task OnGetAsync(string? engineID)
         {
+            SearchString = SearchText.Normalize(SearchString);
             ViewData["ActivePage"] = "Engines";
             EngineID = engineID;
 
@@ -57,7 +59,7 @@ namespace ASP_site.Pages.Engines
                 Ancestry = Models.Engine.GetAncestry(selected, engineDict);
             }
 
-            if (!string.IsNullOrWhiteSpace(SearchString))
+            if (!string.IsNullOrEmpty(SearchString))
             {
                 Engines = allEngines.Where(e =>
                     e.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase)

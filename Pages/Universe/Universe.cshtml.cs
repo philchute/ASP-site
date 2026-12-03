@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ASP_site.Data;
+using ASP_site.Helpers;
 using ASP_site.Models;
 
 namespace ASP_site.Pages.Universe
@@ -57,6 +58,7 @@ namespace ASP_site.Pages.Universe
 
         public async Task OnGetAsync(string id)
         {
+            SearchString = SearchText.Normalize(SearchString) ?? string.Empty;
             Universe = await _context.Franchises
                 .AsNoTracking()
                 .FirstOrDefaultAsync(f => f.FranchiseID == id);

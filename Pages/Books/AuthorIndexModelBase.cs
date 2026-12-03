@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ASP_site.Data;
+using ASP_site.Helpers;
 using ASP_site.Models;
 
 namespace ASP_site.Pages.Books
@@ -54,6 +55,7 @@ namespace ASP_site.Pages.Books
 
         public async Task OnGetAsync()
         {
+            SearchString = SearchText.Normalize(SearchString) ?? string.Empty;
             var booksIQ = _context.Books
                 .Where(b => b.Author == AuthorName)
                 .Include(b => b.Tags)

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ASP_site.Models;
 using ASP_site.Data;
+using ASP_site.Helpers;
 
 namespace ASP_site.Pages.Games
 {
@@ -29,6 +30,7 @@ namespace ASP_site.Pages.Games
 
     public async Task OnGetAsync()
     {
+      SearchString = SearchText.Normalize(SearchString);
       ViewData["ActivePage"] = "Games";
       // make select lists for the filter dropdowns
       IQueryable<string> gameQuery = from g in _context.Games
@@ -50,7 +52,7 @@ namespace ASP_site.Pages.Games
       // create a base query that retrieves all players
       var games = from g in _context.Games select g;
       // modify the query if the user is searching or filtering
-      if (!string.IsNullOrEmpty(SearchString)) { games = games.Where(g => g.Name.ToUpper().Contains(SearchString.ToUpper())); }
+      if (!string.IsNullOrEmpty(SearchString)) { games = games.Where(g => g.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase)); }
       if (!string.IsNullOrEmpty(SelectedEngine)) { games = games.Where(g => g.EngineID == SelectedEngine); }
       if (!string.IsNullOrEmpty(SelectedGenre)) { games = games.Where(g => g.Genre.ToString() == SelectedGenre); }
 

@@ -1,4 +1,5 @@
 using ASP_site.Data;
+using ASP_site.Helpers;
 using ASP_site.Models.Chess;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -45,12 +46,13 @@ namespace ASP_site.Pages.Chess.Variants
 
         public async Task OnGetAsync()
         {
+            SearchString = SearchText.Normalize(SearchString);
             if (!string.IsNullOrEmpty(SearchString))
             {
                 // Search Mode
                 SearchResults = await _context.Variants
                     .AsNoTracking()
-                    .Where(v => !v.IsArmy && v.Name.Contains(SearchString))
+                    .Where(v => !v.IsArmy && v.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
                     .OrderBy(v => v.Year).ThenBy(v => v.Name)
                     .ToListAsync();
                 return; // Skip graph generation

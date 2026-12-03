@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using ASP_site.Data;
+using ASP_site.Helpers;
 using ASP_site.Models.Chess;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,6 +27,7 @@ namespace ASP_site.Pages.Chess.Armies
 
         public async Task OnGetAsync(string sortOrder)
         {
+            SearchString = SearchText.Normalize(SearchString);
             CurrentSort = sortOrder;
             NameSort = string.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
             AuthorSort = sortOrder == "Author" ? "author_desc" : "Author";
@@ -40,9 +42,9 @@ namespace ASP_site.Pages.Chess.Armies
 
                 if (!string.IsNullOrEmpty(SearchString))
                 {
-                    armiesIQ = armiesIQ.Where(a => a.Name.Contains(SearchString) || 
-                                                 (a.Description != null && a.Description.Contains(SearchString)) ||
-                                                 (a.Author != null && a.Author.Contains(SearchString)));
+                    armiesIQ = armiesIQ.Where(a => a.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase) || 
+                                                 (a.Description != null && a.Description.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) ||
+                                                 (a.Author != null && a.Author.Contains(SearchString, StringComparison.OrdinalIgnoreCase)));
                 }
 
                 switch (sortOrder)

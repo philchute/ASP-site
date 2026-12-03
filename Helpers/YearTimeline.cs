@@ -18,6 +18,7 @@ namespace ASP_site.Helpers
             string? searchString,
             string? sortField)
         {
+            searchString = SearchText.Normalize(searchString);
             var catalogGames = await context.Games.AsNoTracking()
                 .Where(g => g.SettingYear.HasValue)
                 .ToListAsync();

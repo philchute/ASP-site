@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ASP_site.Models;
 using ASP_site.Data;
+using ASP_site.Helpers;
 using System.Linq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -42,6 +43,7 @@ namespace ASP_site.Pages.Links
 
         public async Task OnGetAsync()
         {
+            SearchString = SearchText.Normalize(SearchString);
             ViewData["ActivePage"] = "Links";
 
             // 1. Base query for links
@@ -118,12 +120,12 @@ namespace ASP_site.Pages.Links
             if (!string.IsNullOrEmpty(SearchString))
             {
                 linksQuery = linksQuery.Where(l => 
-                    (l.Label != null && l.Label.Contains(SearchString)) || 
-                    (l.Description != null && l.Description.Contains(SearchString)) ||
-                    (l.GameID != null && l.GameID.Contains(SearchString)) ||
-                    (l.BookTitle != null && l.BookTitle.Contains(SearchString)) ||
-                    (l.ArmyID != null && l.ArmyID.Contains(SearchString)) ||
-                    (l.VariantID != null && l.VariantID.Contains(SearchString)));
+                    (l.Label != null && l.Label.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) || 
+                    (l.Description != null && l.Description.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) ||
+                    (l.GameID != null && l.GameID.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) ||
+                    (l.BookTitle != null && l.BookTitle.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) ||
+                    (l.ArmyID != null && l.ArmyID.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) ||
+                    (l.VariantID != null && l.VariantID.Contains(SearchString, StringComparison.OrdinalIgnoreCase)));
             }
             
             if (!string.IsNullOrEmpty(SelectedTopic))

@@ -27,9 +27,30 @@ namespace ASP_site.Helpers
             "cs16", "csx", "cscz", "css", "csgo", "cs2"
         };
 
+        public static bool IsCounterStrikeGame(string? gameId)
+        {
+            return gameId != null && CounterStrikeGameIds.Contains(gameId);
+        }
+
         public static bool IsCounterStrikeMap(Map map)
         {
-            return map.GameInfo.Any(g => g.GameID != null && CounterStrikeGameIds.Contains(g.GameID));
+            return map.GameInfo.Any(g => IsCounterStrikeGame(g.GameID));
+        }
+
+        public static string VersionTeamSize(MapGameInfo info)
+        {
+            var label = FormatTeamSizes(info.SuggestedTeamSizes);
+            if (label.Length > 0)
+            {
+                return label;
+            }
+
+            return IsCounterStrikeGame(info.GameID) ? "5v5" : "";
+        }
+
+        public static bool HasVersionNotes(MapGameInfo info)
+        {
+            return !string.IsNullOrEmpty(info.Description) && info.Description.Contains(' ');
         }
 
         public static List<int> TeamSizes(Map map)

@@ -59,6 +59,7 @@ namespace ASP_site.Pages.Gundam
 
         public async Task OnGetAsync()
         {
+            SearchString = SearchText.Normalize(SearchString) ?? string.Empty;
             var scales = new ScaleConverterService().GetCommonScales();
             AllScales = scales
                 .Where(s => s.Category.Contains("Gundam"))

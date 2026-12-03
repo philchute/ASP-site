@@ -39,6 +39,7 @@ namespace ASP_site.Pages.Releases
 
         public async Task OnGetAsync()
         {
+            SearchString = SearchText.Normalize(SearchString);
             var defaultKinds = new[] { nameof(ReleaseKind.Game), nameof(ReleaseKind.Book), nameof(ReleaseKind.Media), nameof(ReleaseKind.CollectedEdition) };
             if (SelectedKinds == null || !SelectedKinds.Any())
             {
@@ -155,7 +156,7 @@ namespace ASP_site.Pages.Releases
                 }
             }
 
-            if (!string.IsNullOrWhiteSpace(SearchString))
+            if (!string.IsNullOrEmpty(SearchString))
             {
                 events = events.Where(e =>
                     e.Title.Contains(SearchString, StringComparison.OrdinalIgnoreCase)

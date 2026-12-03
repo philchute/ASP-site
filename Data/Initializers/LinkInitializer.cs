@@ -1131,6 +1131,10 @@ namespace ASP_site.Data.Initializers {
         new Link { GameID = "ut", Label = "History of Unreal Tournament maps: Deck16", Description = "History of Unreal Tournament maps: Deck16",
           LinkType = LinkType.Documentary, Url = "https://www.youtube.com/watch?v=6ltG1aoMXdI" },
 
+        // Unreal Fortress
+        new Link { GameID = "uunrealfortress", Label = "Unreal Fortress Trailer", Description = "Unreal Fortress Trailer",
+          LinkType = LinkType.Highlights, Url = "https://www.youtube.com/watch?v=55mC7oXN0aI" },
+
         // UT 2k4
         new Link { GameID = "ut2004", Label = "UT2004 Fragmovie: EDGE by F51", Description = "UT2004 Fragmovie: EDGE by F51",
           LinkType = LinkType.Highlights, Url = "https://www.youtube.com/watch?v=6Idg-3txsfk" },

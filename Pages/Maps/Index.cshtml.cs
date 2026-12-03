@@ -42,6 +42,7 @@ namespace ASP_site.Pages.Maps
 
         public async Task OnGetAsync()
         {
+            SearchString = SearchText.Normalize(SearchString);
             ViewData["ActivePage"] = "Maps";
 
             if (SelectedGames.Count == 0)
@@ -69,8 +70,13 @@ namespace ASP_site.Pages.Maps
 
             if (!string.IsNullOrEmpty(SearchString))
             {
-                maps = maps.Where(m => m.MapID.Contains(SearchString, StringComparison.OrdinalIgnoreCase) ||
-                                     (m.Description != null && m.Description.Contains(SearchString, StringComparison.OrdinalIgnoreCase))).ToList();
+                maps = maps.Where(m =>
+                    m.MapID.Contains(SearchString, StringComparison.OrdinalIgnoreCase) ||
+                    (m.Description != null && m.Description.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) ||
+                    m.GameInfo.Any(g =>
+                        (g.FileName != null && g.FileName.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) ||
+                        (g.Author != null && g.Author.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) ||
+                        (g.Description != null && g.Description.Contains(SearchString, StringComparison.OrdinalIgnoreCase)))).ToList();
             }
 
             var selectedGameIds = SelectedGames.ToHashSet(StringComparer.OrdinalIgnoreCase);

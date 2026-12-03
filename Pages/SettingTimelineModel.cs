@@ -54,6 +54,7 @@ namespace ASP_site.Pages
 
         protected async Task LoadAsync()
         {
+            SearchString = SearchText.Normalize(SearchString);
             if (SelectedContentTypes == null || !SelectedContentTypes.Any())
             {
                 SelectedContentTypes = AllContentTypes.Keys.ToList();
