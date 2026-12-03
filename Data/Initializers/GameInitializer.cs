@@ -3029,6 +3029,32 @@ namespace ASP_site.Data.Initializers {
           ]
         },
         new Game {
+            GameID = "ee",
+            Name = "Empire Earth",
+            Description = "Real-time strategy game whose campaigns run from the Stone Age to a fictional future. The Art of Conquest expansion adds the Roman and Pacific campaigns. Dated scenarios are on the years timeline.",
+            Developer = "Stainless Steel Studios",
+            Genre = Genre.RTS,
+            Age = AgeAppropriateness.Middle,
+            IsFree = false,
+            IsPaid = true,
+            IsOpenSource = false,
+            PlayWith = new List<int> { 1 },
+            ReleaseDates = [ new ReleaseDate { Year = 2001, Month = 11, Day = 12 } ]
+        },
+        new Game {
+            GameID = "ee2",
+            Name = "Empire Earth II",
+            Description = "Real-time strategy sequel. Campaigns cover Korea, Germany, and the United States, with Egyptian, Russian, and Maasai campaigns in The Art of Supremacy. Dated scenarios are on the years timeline.",
+            Developer = "Mad Doc Software",
+            Genre = Genre.RTS,
+            Age = AgeAppropriateness.Middle,
+            IsFree = false,
+            IsPaid = true,
+            IsOpenSource = false,
+            PlayWith = new List<int> { 1 },
+            ReleaseDates = [ new ReleaseDate { Year = 2005, Month = 4, Day = 26 } ]
+        },
+        new Game {
           GameID = "empires",
           Name = "Empires",
           Description = "FPS and RTS hybrid source mod.",

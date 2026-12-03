@@ -7,6 +7,17 @@ namespace ASP_site.Data.Initializers
         public static Game[] GetGames() =>
         [
             // Other historical / setting-year games
+            // Impressions city builders. Caesar and Caesar II stay with the old series year of 100 BC.
+            // The later two are imperial, and Pharaoh, Cleopatra, Zeus, and Emperor are each placed at one
+            // historical anchor; their descriptions say when a campaign actually spans more than that year.
+            Timeline("caesar", "Caesar", "City builder in the Roman Republic. The game is not pinned to one year; placed in 100 BC with Caesar II.", "Impressions Games", Genre.TBS, -100, AgeAppropriateness.Middle, 1992),
+            Timeline("caesar2", "Caesar II", "Sequel city builder in the Roman Republic. The game is not pinned to one year; placed in 100 BC with Caesar.", "Impressions Games", Genre.TBS, -100, AgeAppropriateness.Middle, 1995),
+            Timeline("caesar3", "Caesar III", "City builder in the high Roman Empire. The game is not pinned to one year; placed in 117, at the end of Trajan's reign.", "Impressions Games", Genre.TBS, 117, AgeAppropriateness.Middle, 1998),
+            Timeline("caesar4", "Caesar IV", "City builder in the later Roman Empire. The game is not pinned to one year; placed in 180, at the end of the Antonine years.", "Tilted Mill Entertainment", Genre.TBS, 180, AgeAppropriateness.Middle, 2006),
+            Timeline("pharaoh", "Pharaoh", "City builder whose campaign runs from predynastic Egypt through the New Kingdom. Placed at the start of the New Kingdom, about 1550 BC.", "Impressions Games", Genre.TBS, -1550, AgeAppropriateness.Middle, 1999),
+            Timeline("cleopatra", "Cleopatra: Queen of the Nile", "Pharaoh expansion set in Ptolemaic Egypt. Placed at Cleopatra VII's accession in 51 BC.", "Impressions Games", Genre.TBS, -51, AgeAppropriateness.Middle, 2000),
+            Timeline("zeus", "Zeus: Master of Olympus", "City builder set in mythic Bronze Age Greece, in the age of the Trojan War.", "Impressions Games", Genre.TBS, -1200, AgeAppropriateness.Middle, 2000),
+            Timeline("emperor", "Emperor: Rise of the Middle Kingdom", "City builder set in ancient China. Placed at the founding of the Han in 206 BC; the campaign also visits other dynasties.", "Impressions Games", Genre.TBS, -206, AgeAppropriateness.Middle, 2002),
             Timeline("agkit", "American Girl: Kit Mystery Challenge!", "Nintendo DS game based on the American Girl Kit Kittredge books.", "THQ", Genre.Adventure, 1934, AgeAppropriateness.Early, 2008, 6, 25),
             Timeline("dow", "Warhammer 40,000: Dawn of War", "Real-time strategy game set in the Warhammer 40,000 universe.", "Relic Entertainment", Genre.RTS, 41901, AgeAppropriateness.Teen, 2004, 9, 20),
             Timeline("dow2", "Warhammer 40,000: Dawn of War II", "Real-time strategy sequel set in the Warhammer 40,000 universe.", "Relic Entertainment", Genre.RTS, 41902, AgeAppropriateness.Teen, 2009, 2, 19),
