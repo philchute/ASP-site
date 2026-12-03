@@ -2,6 +2,12 @@
 @{
     var selectedId = ViewData["SelectedGameID"] as string;
     var hostSelected = string.Equals(Model.Host.GameID, selectedId, StringComparison.OrdinalIgnoreCase);
+    var developerNames = ViewData["DeveloperNames"] as IReadOnlyDictionary<string, string>;
+    var developerName = !string.IsNullOrEmpty(Model.Host.DeveloperID)
+        && developerNames != null
+        && developerNames.TryGetValue(Model.Host.DeveloperID, out var resolvedName)
+        ? resolvedName
+        : Model.Host.DeveloperID;
     var mods = Model.Mods;
     string? previewHtml = null;
     if (mods.Count > 0)
@@ -28,13 +34,12 @@
     }
 }
 <div class="engine-node@(hostSelected ? " is-selected" : "")" id="engine-@Model.Host.GameID">
-    <a class="node-card card shadow-sm text-decoration-none"
-       asp-page="/Games/TeamFortress"
-       asp-route-gameID="@Model.Host.GameID"
-       data-bs-toggle="@(previewHtml != null ? "popover" : null)"
-       data-bs-html="true"
-       data-bs-title="@Model.Host.Name"
-       data-bs-content="@previewHtml">
+    <div class="node-card card shadow-sm position-relative"
+         data-bs-toggle="@(previewHtml != null ? "popover" : null)"
+         data-bs-html="true"
+         data-bs-title="@Model.Host.Name"
+         data-bs-content="@previewHtml">
+        <a class="stretched-link" asp-page="/Games/TeamFortress" asp-route-gameID="@Model.Host.GameID"></a>
         <div class="card-body p-2">
             <div class="d-flex justify-content-between align-items-start gap-2">
                 <h5 class="card-title h6 mb-1">@Model.Host.Name</h5>
@@ -51,12 +56,12 @@
             {
                 <div class="text-muted small">Base game</div>
             }
-            else if (!string.IsNullOrEmpty(Model.Host.Developer))
+            else if (!string.IsNullOrEmpty(Model.Host.DeveloperID))
             {
-                <div class="text-muted small">@Model.Host.Developer</div>
+                <a class="text-muted small position-relative text-decoration-none" style="z-index: 1;" asp-page="/Developers/Index" asp-route-developerID="@Model.Host.DeveloperID">@developerName</a>
             }
         </div>
-    </a>
+    </div>
 
     @if (mods.Count > 0)
     {

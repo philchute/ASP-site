@@ -35,6 +35,11 @@
   </div>
   <hr/>
 }
+@if(Model.Game?.DeveloperID != null)
+{
+  <div>Developer: <a asp-page="/Developers/Index" asp-route-developerID="@Model.Game.DeveloperID">@(Model.DeveloperName ?? Model.Game.DeveloperID)</a></div>
+  <hr/>
+}
 @if(Model.Game?.EngineID != null)
 {
   <div>Engine: <a class="" asp-page="/Engines/Index" asp-route-engineID="@Model.Game.EngineID">@Model.Game.EngineID</a></div>

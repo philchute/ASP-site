@@ -34,14 +34,14 @@ namespace ASP_site.Data.Initializers
                 "The SPARTAN-III program on Onyx and the discovery of a Forerunner shield world.",
                 AgeAppropriateness.Middle, "Collection: The Original Series"),
 
-            // The Forerunner Saga (~97,445 BCE)
-            Novel("Halo: Cryptum", "Greg Bear", 2011, 1, -97445,
+            // The Forerunner Saga (~100,000 BCE)
+            Novel("Halo: Cryptum", "Greg Bear", 2011, 1, -100000,
                 "A young Forerunner awakens the Didact during the last age of the ecumene, about 100,000 years before Halo.",
                 AgeAppropriateness.Middle, "Collection: The Forerunner Saga"),
-            Novel("Halo: Primordium", "Greg Bear", 2012, 1, -97445,
+            Novel("Halo: Primordium", "Greg Bear", 2012, 1, -100000,
                 "The ancient human Chakas is stranded on Installation 07 as the Forerunner-Flood war reaches its end.",
                 AgeAppropriateness.Middle, "Collection: The Forerunner Saga"),
-            Novel("Halo: Silentium", "Greg Bear", 2013, 3, -97445,
+            Novel("Halo: Silentium", "Greg Bear", 2013, 3, -100000,
                 "The Forerunners' war with the Flood ends in the firing of the Halo Array.",
                 AgeAppropriateness.Middle, "Collection: The Forerunner Saga"),
 

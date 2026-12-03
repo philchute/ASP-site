@@ -15,6 +15,7 @@ namespace ASP_site.Data
     }
 
     public DbSet<Engine> Engines { get; set; }
+    public DbSet<Developer> Developers { get; set; }
     public DbSet<Game> Games { get; set; }
     public DbSet<Link> Links { get; set; }
     public DbSet<Server> Servers { get; set; }
@@ -106,6 +107,7 @@ namespace ASP_site.Data
         .WithOne(r => r.Kit)
         .HasForeignKey(r => r.KitId);
       modelBuilder.Entity<Engine>().ToTable("Engines");
+      modelBuilder.Entity<Developer>().ToTable("Developers");
       modelBuilder.Entity<Game>().ToTable("Games");
       modelBuilder.Entity<Link>().ToTable("Links");
       modelBuilder.Entity<Server>().ToTable("Servers");
@@ -161,6 +163,16 @@ namespace ASP_site.Data
         .HasMany(e => e.Games)
         .WithOne()
         .HasForeignKey(g => g.EngineID);
+
+      modelBuilder.Entity<Developer>()
+        .HasMany(d => d.Children)
+        .WithOne()
+        .HasForeignKey(d => d.AcquiredByID);
+
+      modelBuilder.Entity<Developer>()
+        .HasMany(d => d.Games)
+        .WithOne()
+        .HasForeignKey(g => g.DeveloperID);
 
       modelBuilder.Entity<Game>()
         .Property(g => g.ReleaseDates)

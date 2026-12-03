@@ -172,6 +172,36 @@ namespace ASP_site.Tests
         }
 
         [Fact]
+        public void DeveloperIds_AreUnique()
+        {
+            var dupes = DuplicateKeys(DeveloperInitializer.GetDevelopers().Select(d => d.DeveloperID));
+            Assert.True(dupes.Count == 0, FormatDupes("Developer.DeveloperID", dupes));
+        }
+
+        [Fact]
+        public void GameDeveloperIds_ResolveToDevelopers()
+        {
+            var developerIds = _context.Developers.Select(d => d.DeveloperID).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var missing = _context.Games
+                .Where(g => !string.IsNullOrEmpty(g.DeveloperID) && !developerIds.Contains(g.DeveloperID!))
+                .Select(g => $"{g.GameID}: {g.DeveloperID}")
+                .Distinct()
+                .ToList();
+            Assert.True(missing.Count == 0, "Game.DeveloperID values with no matching Developer:\n" + string.Join("\n", missing));
+        }
+
+        [Fact]
+        public void DeveloperAcquiredByIds_ResolveToDevelopers()
+        {
+            var developerIds = _context.Developers.Select(d => d.DeveloperID).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var missing = _context.Developers
+                .Where(d => !string.IsNullOrEmpty(d.AcquiredByID) && !developerIds.Contains(d.AcquiredByID))
+                .Select(d => $"{d.DeveloperID}: {d.AcquiredByID}")
+                .ToList();
+            Assert.True(missing.Count == 0, "Developer.AcquiredByID values with no matching Developer:\n" + string.Join("\n", missing));
+        }
+
+        [Fact]
         public void EngineDebutGameIds_ResolveToGames()
         {
             var gameIds = _context.Games.Select(g => g.GameID).ToHashSet(StringComparer.OrdinalIgnoreCase);

@@ -51,7 +51,16 @@
                                         <td>
                                             <a asp-page="/Games/Game" asp-route-GameID="@g.GameID">@g.Name</a>
                                         </td>
-                                        <td>@(g.Developer ?? "-")</td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(g.DeveloperID))
+                                            {
+                                                <a asp-page="/Developers/Index" asp-route-developerID="@g.DeveloperID">@(Model.DeveloperNames.GetValueOrDefault(g.DeveloperID, g.DeveloperID))</a>
+                                            }
+                                            else
+                                            {
+                                                @("-")
+                                            }
+                                        </td>
                                         <td>
                                             @if (g.EngineID != null)
                                             {

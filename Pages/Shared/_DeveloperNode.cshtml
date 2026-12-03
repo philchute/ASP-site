@@ -1,0 +1,69 @@
+@model ASP_site.Models.Developer
+@{
+    var selectedId = ViewData["SelectedDeveloperID"] as string;
+    var isSelected = string.Equals(Model.DeveloperID, selectedId, StringComparison.OrdinalIgnoreCase);
+    var games = Model.Games ?? new List<Game>();
+    var gameCount = games.Count;
+    string? previewHtml = null;
+    if (gameCount > 0)
+    {
+        const int maxPreview = 8;
+        var items = new System.Text.StringBuilder();
+        items.Append("<ul class='engine-popover-games mb-0 ps-3'>");
+        foreach (var game in games.Take(maxPreview))
+        {
+            items.Append("<li>");
+            items.Append(System.Net.WebUtility.HtmlEncode(game.Name));
+            if (game.Year.HasValue)
+            {
+                items.Append(" <span class='text-muted'>(").Append(game.Year).Append(")</span>");
+            }
+            items.Append("</li>");
+        }
+        items.Append("</ul>");
+        if (gameCount > maxPreview)
+        {
+            items.Append("<div class='text-muted mt-1'>and ").Append(gameCount - maxPreview).Append(" more</div>");
+        }
+        previewHtml = items.ToString();
+    }
+}
+<div class="engine-node@(isSelected ? " is-selected" : "")" id="developer-@Model.DeveloperID">
+    <a class="node-card card shadow-sm text-decoration-none"
+       asp-page="/Developers/Index"
+       asp-route-developerID="@Model.DeveloperID"
+       data-bs-toggle="@(previewHtml != null ? "popover" : null)"
+       data-bs-html="true"
+       data-bs-title="@Model.Name"
+       data-bs-content="@previewHtml">
+        <div class="card-body p-2">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+                <h5 class="card-title h6 mb-1">@Model.Name</h5>
+                @if (gameCount > 0)
+                {
+                    <span class="badge engine-game-count">@gameCount</span>
+                }
+            </div>
+            @if (Model.Year != null)
+            {
+                <div class="text-muted small">Founded @Model.Year</div>
+            }
+            @if (Model.AcquiredYear != null)
+            {
+                <div class="text-muted small">Acquired @Model.AcquiredYear</div>
+            }
+        </div>
+    </a>
+
+    @if (Model.Children != null && Model.Children.Any())
+    {
+        <ul class="engine-node-children">
+            @foreach (var child in Model.Children)
+            {
+                <li>
+                    <partial name="_DeveloperNode" model="child" />
+                </li>
+            }
+        </ul>
+    }
+</div>

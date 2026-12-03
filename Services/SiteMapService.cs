@@ -50,6 +50,7 @@ public class SiteMapService
                     {
                         new SiteNode { Id = "ccgs", Label = "Card Games", Url = "/CCGs/Index" },
                         new SiteNode { Id = "engines", Label = "Game Engines", Url = "/Engines/Index" },
+                        new SiteNode { Id = "developers", Label = "Developers", Url = "/Developers/Index" },
                         new SiteNode { Id = "games", Label = "Games List", Url = "/Games/Index" },
                         new SiteNode { Id = "teamfortress", Label = "Team Fortress", Url = "/Games/teamfortress" },
                         new SiteNode { Id = "maps", Label = "Map List", Url = "/Maps/Index" },

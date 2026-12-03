@@ -18,7 +18,7 @@ namespace ASP_site.Models {
     public string? Description { get; set; }
     public string? EngineID { get; set; }
     public string? ModForGameID { get; set; }
-    public string? Developer { get; set; }
+    public string? DeveloperID { get; set; }
     public Genre? Genre { get; set; }
     public int? SteamID { get; set; }
     public ServerBrowserConfig? ServerConfig { get; set; }

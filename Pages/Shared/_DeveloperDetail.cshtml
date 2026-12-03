@@ -1,0 +1,115 @@
+@model ASP_site.Pages.Developers.IndexModel
+
+<aside class="engine-inspector">
+    @if (Model.Developer != null)
+    {
+        var buyerName = string.IsNullOrEmpty(Model.Developer.AcquiredByID)
+            ? null
+            : Model.DeveloperNames.GetValueOrDefault(Model.Developer.AcquiredByID, Model.Developer.AcquiredByID);
+        <div class="card engine-inspector-card">
+            <div class="card-body">
+                <h3 class="h4 mb-1">@Model.Developer.Name</h3>
+                @if (Model.Developer.Year != null)
+                {
+                    <div class="text-muted mb-2">Founded @Model.Developer.Year</div>
+                }
+
+                @if (buyerName != null || Model.Developer.AcquiredYear != null)
+                {
+                    <dl class="engine-meta mb-3">
+                        @if (buyerName != null)
+                        {
+                            <div>
+                                <dt>@(Model.Developer.AcquiredYear != null ? "Acquired by" : "Part of")</dt>
+                                <dd>
+                                    <a asp-page="/Developers/Index" asp-route-developerID="@Model.Developer.AcquiredByID">@buyerName</a>
+                                    @if (Model.Developer.AcquiredYear != null)
+                                    {
+                                        <span class="text-muted">(@Model.Developer.AcquiredYear)</span>
+                                    }
+                                </dd>
+                            </div>
+                        }
+                    </dl>
+                }
+
+                @if (Model.Ancestry.Count > 0)
+                {
+                    <nav class="engine-lineage mb-3" aria-label="Acquisition ancestry">
+                        @for (var i = 0; i < Model.Ancestry.Count; i++)
+                        {
+                            var ancestor = Model.Ancestry[i];
+                            <a asp-page="/Developers/Index" asp-route-developerID="@ancestor.DeveloperID">@ancestor.Name</a>
+                            <span class="text-muted"> / </span>
+                        }
+                        <span class="text-white">@Model.Developer.Name</span>
+                    </nav>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Developer.Description))
+                {
+                    <p class="mb-3">@Model.Developer.Description</p>
+                }
+
+                @if (Model.Developer.Children.Count > 0)
+                {
+                    <div class="mb-3">
+                        <div class="text-muted small mb-1">Studios</div>
+                        <div class="d-flex flex-wrap gap-1">
+                            @foreach (var child in Model.Developer.Children)
+                            {
+                                <a class="badge engine-child-chip text-decoration-none" asp-page="/Developers/Index" asp-route-developerID="@child.DeveloperID">
+                                    @child.Name
+                                    @if (child.AcquiredYear != null)
+                                    {
+                                        <span>(@child.AcquiredYear)</span>
+                                    }
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <hr />
+
+                <h4 class="h6">Games (@Model.Developer.Games.Count)</h4>
+                @if (Model.Developer.Games.Count > 0)
+                {
+                    <div class="engine-game-list">
+                        @foreach (var game in Model.Developer.Games)
+                        {
+                            <div class="engine-game-row">
+                                <span class="engine-game-year text-muted">@(game.Year?.ToString() ?? "—")</span>
+                                <span>
+                                    <a asp-page="/Games/Game" asp-route-GameID="@game.GameID">@game.Name</a>
+                                </span>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No games listed for this developer.</p>
+                }
+            </div>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(Model.DeveloperID))
+    {
+        <div class="card engine-inspector-card">
+            <div class="card-body">
+                <h3 class="h5">Developer not found</h3>
+                <p class="text-muted mb-0">No developer matches <code>@Model.DeveloperID</code>. Pick a node from the tree.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card engine-inspector-card engine-inspector-empty">
+            <div class="card-body">
+                <h3 class="h5">Pick a developer</h3>
+                <p class="text-muted mb-0">Select a node in the tree to see who acquired them and which games they made.</p>
+            </div>
+        </div>
+    }
+</aside>

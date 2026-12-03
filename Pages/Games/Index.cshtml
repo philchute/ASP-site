@@ -161,7 +161,14 @@
           </div>
         </div>
         <div class="p-1 text-center col-sm-2">
-            @(g.Developer ?? "-")
+          @if (!string.IsNullOrEmpty(g.DeveloperID))
+          {
+            <a asp-page="/Developers/Index" asp-route-developerID="@g.DeveloperID" class="position-relative" style="z-index: 1;">@(Model.DeveloperNames.GetValueOrDefault(g.DeveloperID, g.DeveloperID))</a>
+          }
+          else
+          {
+            @("-")
+          }
         </div>
         <div class="p-1 text-center col-sm-2">
           @if (g.EngineID != null)

@@ -28,6 +28,7 @@ namespace ASP_site.Pages.Genres
         public string DisplayName { get; private set; } = "";
         public string? MarkdownHtml { get; private set; }
         public List<Game> Games { get; private set; } = [];
+        public Dictionary<string, string> DeveloperNames { get; private set; } = new();
 
         public async Task<IActionResult> OnGetAsync(string genre)
         {
@@ -53,6 +54,7 @@ namespace ASP_site.Pages.Genres
                 .OrderBy(g => g.Year)
                 .ThenBy(g => g.Name)
                 .ToListAsync();
+            DeveloperNames = await _context.Developers.ToDictionaryAsync(d => d.DeveloperID, d => d.Name);
 
             return Page();
         }

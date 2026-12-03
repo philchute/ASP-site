@@ -15,6 +15,7 @@ namespace ASP_site.Data {
       context.Links.RemoveRange(context.Links);
       context.Servers.RemoveRange(context.Servers);
       context.Games.RemoveRange(context.Games);
+      context.Developers.RemoveRange(context.Developers);
       context.Engines.RemoveRange(context.Engines);
       context.YearEntries.RemoveRange(context.YearEntries);
       context.Events.RemoveRange(context.Events);
@@ -67,6 +68,10 @@ namespace ASP_site.Data {
         }
       }
       
+      var developers = DeveloperInitializer.GetDevelopers();
+      ThrowIfDuplicateIds(developers, d => d.DeveloperID, "Developer.DeveloperID");
+      context.Developers.AddRange(developers);
+
       // Initialize games
       var games = GameInitializer.GetGames();
       ThrowIfDuplicateIds(games, g => g.GameID, "Game.GameID");

@@ -25,6 +25,7 @@ namespace ASP_site.Pages.Games
         public Game? Selected { get; set; }
         public string? GameID { get; set; }
         public Dictionary<string, string> EngineNames { get; set; } = new();
+        public Dictionary<string, string> DeveloperNames { get; set; } = new();
 
         public async Task OnGetAsync(string? gameID)
         {
@@ -82,6 +83,8 @@ namespace ASP_site.Pages.Games
             }
 
             EngineNames = await _context.Engines.ToDictionaryAsync(e => e.EngineID, e => e.Name);
+            DeveloperNames = await _context.Developers.ToDictionaryAsync(d => d.DeveloperID, d => d.Name);
+            ViewData["DeveloperNames"] = DeveloperNames;
             ViewData["SelectedGameID"] = Selected?.GameID;
         }
     }

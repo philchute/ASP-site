@@ -1,0 +1,73 @@
+@page "{developerID?}"
+@model ASP_site.Pages.Developers.IndexModel
+
+@{
+  ViewData["Title"] = Model.Developer?.Name ?? "Developers";
+  ViewData["SelectedDeveloperID"] = Model.Developer?.DeveloperID;
+}
+
+<div class="jumbotron p-2 d-flex justify-content-between align-items-end mb-4">
+  <div>
+    <h2 class="mr-auto display-3 mb-0">Developers</h2>
+    <p class="lead text-muted mb-0">Studios and the companies that acquired them. Click a node for the chain and its games.</p>
+  </div>
+  <form class="d-flex align-items-end flex-wrap gap-2" method="get" action="@(string.IsNullOrEmpty(Model.DeveloperID) ? "/Developers" : $"/Developers/{Model.DeveloperID}")">
+    <div class="form-group flex-grow-1">
+        <label class="form-label" for="SortField">Sort:</label>
+        <select class="form-control" asp-for="SortField" onchange="this.form.submit();">
+          <option value="Year">Year</option>
+          <option value="Name">Name</option>
+        </select>
+    </div>
+    <div class="form-group flex-grow-1">
+        <label class="form-label" for="SearchString">Search:</label>
+        <div class="d-flex">
+            <input id="SearchString" class="form-control" type="text" asp-for="SearchString" placeholder="Name..." />
+            <button class="btn btn-secondary ms-1" type="submit">Search</button>
+            @if (!string.IsNullOrWhiteSpace(Model.SearchString))
+            {
+                <a class="btn btn-outline-secondary ms-1" href="/Developers">Clear</a>
+            }
+        </div>
+    </div>
+  </form>
+</div>
+
+@if (Model.Developers != null)
+{
+    <section class="grid">
+      <div class="row bg-dark text-white fw-bold g-0">
+        <div class="p-1 col-sm-4 text-center">Founded</div>
+        <div class="p-1 col-sm">Name <i>(@Model.Developers.Count shown)</i></div>
+      </div>
+
+      @foreach (Developer d in Model.Developers) {
+          <a class="row g-0 text-decoration-none text-reset border-bottom d-flex table-row-hover" asp-page="./Index" asp-route-developerID="@d.DeveloperID" asp-route-SearchString="">
+            <div class="p-1 col-sm-4 text-center">@(d.Year?.ToString() ?? "-")</div>
+            <div class="p-1 col-sm text-white">@d.Name</div>
+          </a>
+        }
+    </section>
+}
+else
+{
+    <div class="row engine-explorer g-4">
+        <div class="col-lg-8">
+            <div class="evolution-tree">
+                @foreach (var root in Model.Roots)
+                {
+                    <div class="engine-family">
+                        <partial name="_DeveloperNode" model="root" />
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <partial name="_DeveloperDetail" model="Model" />
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/engine-tree.js" asp-append-version="true"></script>
+}

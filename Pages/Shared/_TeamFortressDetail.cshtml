@@ -22,11 +22,13 @@
                             <dd>Base game</dd>
                         </div>
                     }
-                    @if (!string.IsNullOrEmpty(game.Developer))
+                    @if (!string.IsNullOrEmpty(game.DeveloperID))
                     {
                         <div>
                             <dt>Developer</dt>
-                            <dd>@game.Developer</dd>
+                            <dd>
+                                <a asp-page="/Developers/Index" asp-route-developerID="@game.DeveloperID">@(Model.DeveloperNames.GetValueOrDefault(game.DeveloperID, game.DeveloperID))</a>
+                            </dd>
                         </div>
                     }
                     @if (!string.IsNullOrEmpty(game.EngineID))

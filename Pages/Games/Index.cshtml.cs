@@ -22,6 +22,7 @@ namespace ASP_site.Pages.Games
     public SelectList? SelectGames { get; set; }
     public SelectList? SelectGenres { get; set; }
     public SelectList? Engines { get; set; }
+    public Dictionary<string, string> DeveloperNames { get; set; } = new();
     [BindProperty(SupportsGet = true)] public string? SearchString { get; set; } = null;
     [BindProperty(SupportsGet = true)] public string? SelectedEngine { get; set; } = null;
     [BindProperty(SupportsGet = true)] public string? SelectedGenre { get; set; } = null;
@@ -48,6 +49,7 @@ namespace ASP_site.Pages.Games
                                      orderby e.EngineID
                                      select e.EngineID;
       Engines = new SelectList(await engineQuery.Distinct().ToListAsync());
+      DeveloperNames = await _context.Developers.ToDictionaryAsync(d => d.DeveloperID, d => d.Name);
 
       // create a base query that retrieves all players
       var games = from g in _context.Games select g;
