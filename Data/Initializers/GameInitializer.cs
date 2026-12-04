@@ -6660,7 +6660,7 @@ namespace ASP_site.Data.Initializers {
           GameID = "tannenberg",
           Name = "Tannenberg",
           Description = "A large scale WW1 squad based shooter allowing focusing on the Eastern Front.",
-          DeveloperID = "black-mill-games",
+          DeveloperID = "blackmill-games",
           EngineID = "unity",
           SteamID = 633460,
           IsFree = false,
