@@ -1132,7 +1132,7 @@ namespace ASP_site.Data.Initializers {
           LinkType = LinkType.Documentary, Url = "https://www.youtube.com/watch?v=6ltG1aoMXdI" },
 
         // Unreal Fortress
-        new Link { GameID = "uunrealfortress", Label = "Unreal Fortress Trailer", Description = "Unreal Fortress Trailer",
+        new Link { GameID = "unrealfortress", Label = "Unreal Fortress Trailer", Description = "Unreal Fortress Trailer",
           LinkType = LinkType.Highlights, Url = "https://www.youtube.com/watch?v=55mC7oXN0aI" },
 
         // UT 2k4

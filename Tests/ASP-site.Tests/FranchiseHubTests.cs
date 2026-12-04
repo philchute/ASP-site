@@ -334,8 +334,8 @@ namespace ASP_site.Tests
             Assert.Contains("Collection: The Master Chief Omnibus", page.AllCollections.Keys);
 
             var cryptum = Assert.Single(page.Works, w => w.Title == "Halo: Cryptum");
-            Assert.Equal(-97445, cryptum.SettingYear);
-            Assert.Equal("97445 BC", ViewHelper.FormatSettingYear(cryptum.SettingYear, cryptum.SettingCalendar));
+            Assert.Equal(-100000, cryptum.SettingYear);
+            Assert.Equal("100000 BC", ViewHelper.FormatSettingYear(cryptum.SettingYear, cryptum.SettingCalendar));
 
             var brokenCircle = Assert.Single(page.Works, w => w.Title == "Halo: Broken Circle");
             Assert.Equal(-852, brokenCircle.SettingYear);

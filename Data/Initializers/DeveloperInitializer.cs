@@ -86,12 +86,8 @@ namespace ASP_site.Data.Initializers {
           Name = "Black Matter"
         },
         new Developer {
-          DeveloperID = "black-mill-games",
-          Name = "Black Mill Games"
-        },
-        new Developer {
           DeveloperID = "blackmill-games",
-          Name = "BlackMill Games"
+          Name = "Blackmill Games"
         },
         new Developer {
           DeveloperID = "blizzard-entertainment",
