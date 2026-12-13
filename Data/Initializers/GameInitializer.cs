@@ -4261,6 +4261,42 @@ namespace ASP_site.Data.Initializers {
           ]
         },
         new Game {
+          GameID = "industria",
+          Name = "Industria",
+          Description = "Half-like set in Cold War era Berlin",
+          EngineID = "unreal4",
+          DeveloperID = "bleakmill",
+          IsFree = false,
+          IsPaid = true,
+          IsOpenSource = false,
+          IsDeveloperMaintained = false,
+          IsCommunityMaintained = false,
+          Genre = Genre.FPS,
+          PlayWith = new List<int> { 1 },
+          SteamID = 1172650,
+          ReleaseDates = [
+            new ReleaseDate{Year = 2021, Month = 9, Day = 30}
+          ]
+        },
+        new Game {
+          GameID = "industria2",
+          Name = "Industria 2",
+          Description = "Industria 2 is a sequel to Industria.",
+          EngineID = "unreal5",
+          DeveloperID = "bleakmill",
+          IsFree = false,
+          IsPaid = true,
+          IsOpenSource = false,
+          IsDeveloperMaintained = false,
+          IsCommunityMaintained = false,
+          Genre = Genre.FPS,
+          PlayWith = new List<int> { 1 },
+          SteamID = 2154070,
+          ReleaseDates = [
+            new ReleaseDate{Year = 2026, Month = 4, Day = 29}
+          ]
+        },
+        new Game {
           GameID = "infestus",
           Name = "Infestus",
           Description = "",
@@ -5457,6 +5493,23 @@ namespace ASP_site.Data.Initializers {
           }
         },
         new Game {
+          GameID = "projectastrid",
+          Name = "Project Astrid",
+          Description = "Project Astrid upcomging title from Splash Damage Studios.",
+          EngineID = "unreal5",
+          DeveloperID = "splash-damage-studios",
+          IsFree = false,
+          IsPaid = true,
+          IsOpenSource = false,
+          IsDeveloperMaintained = false,
+          IsCommunityMaintained = false,
+          Genre = Genre.FPS,
+          PlayWith = new List<int> { 0 },
+          ReleaseDates = [
+            new ReleaseDate{Year = 2027},
+          ]
+        },
+        new Game {
           GameID = "penemy",
           Name = "Public Enemy",
           Description = "",
@@ -5741,6 +5794,7 @@ namespace ASP_site.Data.Initializers {
           GameID = "rocketleague",
           Name = "Rocket League",
           Description = "Rocket League is a vehicular soccer game developed by Psyonix.",
+          DeveloperID = "psyonix",
           Genre = Genre.Sports,
           PlayWith = new List<int> { 3 },
           EngineID = "unreal3",

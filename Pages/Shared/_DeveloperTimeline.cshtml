@@ -1,0 +1,119 @@
+@model ASP_site.Pages.Developers.IndexModel
+@using System.Globalization
+@{
+    var timeline = Model.Timeline;
+    var searching = !string.IsNullOrEmpty(Model.SearchString);
+    var selectedId = Model.Developer?.DeveloperID;
+    var chain = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    foreach (var ancestor in Model.Ancestry)
+        chain.Add(ancestor.DeveloperID);
+    if (!string.IsNullOrEmpty(selectedId))
+        chain.Add(selectedId);
+
+    string N(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+    string DeveloperUrl(string id) => Url.Page("/Developers/Index", new { developerID = id, SearchString = Model.SearchString, SortField = Model.SortField }) ?? "#";
+    string GameUrl(string id) => Url.Page("/Games/Game", new { gameID = id }) ?? "#";
+}
+
+@if (!timeline.Families.Any() && !timeline.Undated.Any())
+{
+    <p class="text-muted mb-0">No studios match this search.</p>
+}
+else
+{
+    <div class="dev-timeline">
+        @foreach (var family in timeline.Families)
+        {
+            var lanesById = family.Lanes.ToDictionary(lane => lane.DeveloperId, StringComparer.OrdinalIgnoreCase);
+            <section class="dev-timeline-family">
+                <div class="dev-timeline-chart">
+                    <div class="dev-timeline-labels" style="padding-top: @(N(DeveloperTimelineLayout.AxisHeight))px">
+                        @foreach (var lane in family.Lanes)
+                        {
+                            var selected = string.Equals(lane.DeveloperId, selectedId, StringComparison.OrdinalIgnoreCase);
+                            var ancestor = !selected && chain.Contains(lane.DeveloperId);
+                            var dim = searching && !lane.IsMatch;
+                            var startX = lane.Spans.Count > 0 ? lane.Spans[0].X1 : 0;
+                            <a class="dev-timeline-label@(selected ? " is-selected" : "")@(ancestor ? " is-ancestor" : "")@(dim ? " is-dim" : "")"
+                               id="developer-@lane.DeveloperId"
+                               style="height: @(N(DeveloperTimelineLayout.LaneHeight))px"
+                               data-start-x="@N(startX)"
+                               asp-page="/Developers/Index"
+                               asp-route-developerID="@lane.DeveloperId"
+                               asp-route-SearchString="@Model.SearchString"
+                               asp-route-SortField="@Model.SortField"
+                               title="@lane.Name"
+                               aria-current="@(selected ? "true" : null)">
+                                @lane.Name
+                            </a>
+                        }
+                    </div>
+                    <div class="dev-timeline-svg-scroll" data-start-x="@N(family.Lanes.SelectMany(lane => lane.Spans).Select(span => span.X1).DefaultIfEmpty(0).Min())">
+                        <svg class="dev-timeline-svg" width="@N(timeline.Width)" height="@N(family.Height)" role="img" aria-label="@family.Name timeline">
+                            @foreach (var tick in timeline.Ticks)
+                            {
+                                <line class="dev-timeline-grid" x1="@N(tick.X)" x2="@N(tick.X)" y1="@N(DeveloperTimelineLayout.AxisHeight)" y2="@N(family.Height)" />
+                                @Html.Raw($"<text class=\"dev-timeline-tick\" x=\"{N(tick.X)}\" y=\"16\" text-anchor=\"middle\">{tick.Year}</text>")
+                            }
+                            <line class="dev-timeline-axis" x1="0" x2="@N(timeline.Width)" y1="@N(DeveloperTimelineLayout.AxisHeight - 1)" y2="@N(DeveloperTimelineLayout.AxisHeight - 1)" />
+                            @foreach (var curve in family.Curves)
+                            {
+                                var onPath = chain.Contains(curve.ChildId) && chain.Contains(curve.ParentId);
+                                var childDim = searching && lanesById.TryGetValue(curve.ChildId, out var childLane) && !childLane.IsMatch;
+                                var parentDim = searching && lanesById.TryGetValue(curve.ParentId, out var parentLane) && !parentLane.IsMatch;
+                                <path class="dev-timeline-curve@(onPath ? " is-ancestry" : "")@(childDim && parentDim ? " is-dim" : "")"
+                                      d="@curve.Path"
+                                      stroke-width="@N(curve.StrokeWidth)" />
+                            }
+                            @foreach (var lane in family.Lanes)
+                            {
+                                var selected = string.Equals(lane.DeveloperId, selectedId, StringComparison.OrdinalIgnoreCase);
+                                var ancestor = !selected && chain.Contains(lane.DeveloperId);
+                                var dim = searching && !lane.IsMatch;
+                                var studioUrl = DeveloperUrl(lane.DeveloperId);
+                                <g class="dev-timeline-lane@(selected ? " is-selected" : "")@(ancestor ? " is-ancestor" : "")@(dim ? " is-dim" : "")">
+                                    <a href="@studioUrl">
+                                        @foreach (var span in lane.Spans)
+                                        {
+                                            <line class="dev-timeline-hit" x1="@N(span.X1)" y1="@N(span.Y)" x2="@N(span.X2)" y2="@N(span.Y)" />
+                                            <line class="dev-timeline-stroke" x1="@N(span.X1)" y1="@N(span.Y)" x2="@N(span.X2)" y2="@N(span.Y)" stroke-width="@N(span.StrokeWidth)" />
+                                        }
+                                        <title>@lane.Name</title>
+                                    </a>
+                                    @foreach (var dot in lane.Dots)
+                                    {
+                                        <a href="@GameUrl(dot.GameId)">
+                                            <circle class="dev-timeline-dot@(dot.StudioName != null ? " is-hosted" : "")" cx="@N(dot.X)" cy="@N(dot.Y)" r="@N(DeveloperTimelineLayout.DotRadius)">
+                                                <title>@(dot.StudioName == null ? $"{dot.Name} ({dot.Year})" : $"{dot.Name} ({dot.Year}), {dot.StudioName}")</title>
+                                            </circle>
+                                        </a>
+                                    }
+                                </g>
+                            }
+                        </svg>
+                    </div>
+                </div>
+            </section>
+        }
+
+        @if (timeline.Undated.Any())
+        {
+            <section class="dev-timeline-undated">
+                <h3 class="h6 text-muted mb-2">No dates</h3>
+                <div class="d-flex flex-wrap gap-1">
+                    @foreach (var developer in timeline.Undated)
+                    {
+                        var selected = string.Equals(developer.DeveloperID, selectedId, StringComparison.OrdinalIgnoreCase);
+                        <a class="badge engine-child-chip text-decoration-none@(selected ? " dev-timeline-undated-selected" : "")"
+                           asp-page="/Developers/Index"
+                           asp-route-developerID="@developer.DeveloperID"
+                           asp-route-SearchString="@Model.SearchString"
+                           asp-route-SortField="@Model.SortField">
+                            @developer.Name
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+}

@@ -386,6 +386,151 @@ section.grid a:hover {
     border-bottom-color: #0a0a0a;
 }
 
+/* Developer timeline. Lane height matches DeveloperTimelineLayout.LaneHeight. */
+.dev-timeline-family + .dev-timeline-family {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dev-timeline-heading a {
+    text-decoration: none;
+}
+
+.dev-timeline-chart {
+    display: grid;
+    grid-template-columns: 12.5rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+}
+
+.dev-timeline-labels {
+    min-width: 0;
+}
+
+a.dev-timeline-label {
+    display: flex;
+    align-items: center;
+    color: #c8c8c8 !important;
+    text-shadow: none;
+    text-decoration: none;
+    font-size: 0.85rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-left: 0.45rem;
+}
+
+a.dev-timeline-label:hover {
+    color: #fff !important;
+    text-shadow: none;
+}
+
+a.dev-timeline-label.is-ancestor {
+    color: #8daeff !important;
+}
+
+a.dev-timeline-label.is-selected {
+    color: #fff !important;
+    font-weight: 600;
+    box-shadow: inset 2px 0 0 #648cff;
+}
+
+.dev-timeline-svg-scroll {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.dev-timeline-svg {
+    display: block;
+}
+
+.dev-timeline-tick {
+    fill: #888;
+    font-size: 11px;
+}
+
+.dev-timeline-grid {
+    stroke: rgba(255, 255, 255, 0.06);
+    stroke-width: 1;
+}
+
+.dev-timeline-axis {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 1;
+}
+
+.dev-timeline-lane line,
+.dev-timeline-curve {
+    fill: none;
+    stroke: rgba(100, 140, 255, 0.72);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dev-timeline-lane .dev-timeline-hit {
+    stroke: transparent;
+    stroke-width: 12;
+    pointer-events: stroke;
+}
+
+.dev-timeline-lane a,
+.dev-timeline-dot {
+    cursor: pointer;
+}
+
+.dev-timeline-lane.is-ancestor .dev-timeline-stroke {
+    stroke: rgba(141, 174, 255, 0.95);
+}
+
+.dev-timeline-lane.is-selected .dev-timeline-stroke {
+    stroke: #8daeff;
+    filter: drop-shadow(0 0 4px rgba(100, 140, 255, 0.7));
+}
+
+.dev-timeline-curve.is-ancestry {
+    stroke: #8daeff;
+}
+
+.dev-timeline-dot {
+    fill: #8daeff;
+    stroke: #0a0a0a;
+    stroke-width: 1;
+}
+
+.dev-timeline-dot.is-hosted {
+    fill: #fff;
+}
+
+.dev-timeline-dot:hover {
+    fill: #fff;
+}
+
+.dev-timeline-lane.is-dim,
+.dev-timeline-curve.is-dim,
+a.dev-timeline-label.is-dim {
+    opacity: 0.28;
+}
+
+.dev-timeline-undated {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+a.dev-timeline-undated-selected {
+    box-shadow: 0 0 0 1px #648cff;
+    color: #fff !important;
+}
+
+@media (max-width: 575.98px) {
+    .dev-timeline-chart {
+        grid-template-columns: 7.5rem 1fr;
+    }
+}
+
 /* 3. Chess Variants (Evolution Graph) */
 .evolution-graph-node {
     min-width: 150px;
