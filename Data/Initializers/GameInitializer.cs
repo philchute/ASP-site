@@ -5497,7 +5497,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Project Astrid",
           Description = "Project Astrid upcomging title from Splash Damage Studios.",
           EngineID = "unreal5",
-          DeveloperID = "splash-damage-studios",
+          DeveloperID = "splash-damage",
           IsFree = false,
           IsPaid = true,
           IsOpenSource = false,
