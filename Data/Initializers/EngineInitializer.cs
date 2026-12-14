@@ -345,7 +345,7 @@ namespace ASP_site.Data.Initializers {
           License = "Open Source",
           DebutGameID = "tribes2",
           Description = "Torque Engine is a game engine originally developed by Dynamix for Tribes 2, later licensed by GarageGames then released as Open Source.",
-          ParentID = "", Year = 2001
+          ParentID = "darkstar", Year = 2001
         },
         new Engine {
           EngineID = "CryEngine1",
@@ -455,7 +455,7 @@ namespace ASP_site.Data.Initializers {
           Developer = "Epic Games",
           License = "Proprietary",
           DebutGameID = "fortnite",
-          Description = "Unreal Engine 5 is a game engine developed by Epic Games, first used in in an engine update for Fortnite.",
+          Description = "Unreal Engine 5 is a game engine developed by Epic Games, first used in an engine update for Fortnite.",
           ParentID = "unreal4", Year = 2022
         }, 
         new Engine {
@@ -651,6 +651,87 @@ namespace ASP_site.Data.Initializers {
           DebutGameID = "acvalhalla",
           Description = "Ubisoft Anvil Engine is a game engine developed by Ubisoft, first used in 2020's Assassin's Creed Valhalla.",
           ParentID = "anvilnext2", Year = 2020
+        },
+        new Engine {
+          EngineID = "bang",
+          Name = "Bang Engine",
+          Developer = "Ensemble Studios",
+          License = "Proprietary",
+          DebutGameID = "aom",
+          Description = "Bang Engine is a game engine developed by Ensemble Studios, first used in 2002's Age of Mythology. Age of Empires III and Halo Wars use later versions.",
+          ParentID = "", Year = 2002
+        },
+        new Engine {
+          EngineID = "twengine1",
+          Name = "TW Engine 1",
+          Developer = "Creative Assembly",
+          License = "Proprietary",
+          DebutGameID = "shoguntw",
+          Description = "TW Engine 1 is the first Total War engine, developed by Creative Assembly for Shogun: Total War and reused for Medieval: Total War.",
+          ParentID = "", Year = 2000
+        },
+        new Engine {
+          EngineID = "twengine2",
+          Name = "TW Engine 2",
+          Developer = "Creative Assembly",
+          License = "Proprietary",
+          DebutGameID = "rometw",
+          Description = "TW Engine 2 is the Total War engine used for Rome: Total War. Medieval II: Total War is a rebuilt version of that engine.",
+          ParentID = "twengine1", Year = 2004
+        },
+        new Engine {
+          EngineID = "warscape",
+          Name = "Warscape",
+          Developer = "Creative Assembly",
+          License = "Proprietary",
+          DebutGameID = "empiretw",
+          Description = "Warscape is the graphics engine inside TW Engine 3, developed by Creative Assembly and first used in Empire: Total War.",
+          ParentID = "twengine2", Year = 2009
+        },
+        new Engine {
+          EngineID = "w3d",
+          Name = "W3D",
+          Developer = "Westwood Studios",
+          License = "Proprietary",
+          DebutGameID = "duneemperor",
+          Description = "W3D, or Westwood 3D, is a game engine developed by Westwood Studios, first used in Emperor: Battle for Dune and Command & Conquer: Renegade.",
+          ParentID = "", Year = 2001
+        },
+        new Engine {
+          EngineID = "sage",
+          Name = "SAGE",
+          Developer = "EA Pacific",
+          License = "Proprietary",
+          DebutGameID = "cncgenerals",
+          Description = "SAGE, the Strategy Action Game Engine, is EA's successor to Westwood's W3D engine, first used in Command & Conquer: Generals.",
+          ParentID = "w3d", Year = 2003
+        },
+        new Engine {
+          EngineID = "darkstar",
+          Name = "Darkstar",
+          Developer = "Dynamix",
+          License = "Proprietary",
+          DebutGameID = "tribes1",
+          Description = "Darkstar is the game engine Dynamix built for Starsiege: Tribes. The Tribes 2 engine, later licensed as Torque, follows it.",
+          ParentID = "", Year = 1998
+        },
+        new Engine {
+          EngineID = "cathode",
+          Name = "Cathode",
+          Developer = "Creative Assembly",
+          License = "Proprietary",
+          DebutGameID = "alienisolation",
+          Description = "Cathode is a game engine developed by Creative Assembly for Alien: Isolation, built from the Viking: Battle for Asgard technology.",
+          ParentID = "", Year = 2014
+        },
+        new Engine {
+          EngineID = "essence",
+          Name = "Essence Engine",
+          Developer = "Relic Entertainment",
+          License = "Proprietary",
+          DebutGameID = "dow2",
+          Description = "Essence Engine is a game engine developed by Relic Entertainment, first used in 2006's Company of Heroes.",
+          ParentID = "", Year = 2006
         },
       };
     }

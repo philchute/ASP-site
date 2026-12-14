@@ -13,6 +13,7 @@ namespace ASP_site.Data.Initializers {
           Name = "2K",
           Year = 2005,
           AcquiredByID = "take-two-interactive",
+          AcquiredYear = 2005,
           Description = "Take-Two's publishing label, opened in 2005. Firaxis, Visual Concepts, Hangar 13, and Gearbox sit under it."
         },
         new Developer {
@@ -20,6 +21,7 @@ namespace ASP_site.Data.Initializers {
           Name = "343 Industries",
           Year = 2007,
           AcquiredByID = "microsoft",
+          AcquiredYear = 2007,
           Description = "Microsoft opened the studio in 2007 to carry Halo after Bungie left."
         },
         new Developer {
@@ -103,6 +105,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Bethesda Game Studios",
           Year = 2001,
           AcquiredByID = "zenimax-media",
+          AcquiredYear = 2001,
           Description = "Internal Bethesda studio. Known for The Elder Scrolls, Fallout, and Starfield."
         },
         new Developer {
@@ -189,6 +192,7 @@ namespace ASP_site.Data.Initializers {
           Name = "CD Projekt Red",
           Year = 2002,
           AcquiredByID = "cd-projekt",
+          AcquiredYear = 2002,
           Description = "Internal studio. Known for The Witcher and Cyberpunk 2077."
         },
         new Developer {
@@ -276,6 +280,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Danger Close Games",
           Year = 2010,
           AcquiredByID = "electronic-arts",
+          AcquiredYear = 2010,
           Description = "2010 rename of EA Los Angeles. The studio closed in 2013."
         },
         new Developer {
@@ -325,6 +330,7 @@ namespace ASP_site.Data.Initializers {
           Name = "EA Los Angeles",
           Year = 2000,
           AcquiredByID = "electronic-arts",
+          AcquiredYear = 2000,
           Description = "Formed when Electronic Arts bought DreamWorks Interactive. Renamed Danger Close Games in 2010."
         },
         new Developer {
@@ -332,6 +338,7 @@ namespace ASP_site.Data.Initializers {
           Name = "EA Pacific",
           Year = 1998,
           AcquiredByID = "electronic-arts",
+          AcquiredYear = 1998,
           Description = "Westwood Pacific, renamed after the Westwood deal and later folded into EA Los Angeles."
         },
         new Developer {
@@ -379,6 +386,12 @@ namespace ASP_site.Data.Initializers {
           Description = "Licenses the Unreal Engine. Sold the Gears of War series to Microsoft in 2014. Minority stakes held by Tencent and Disney are not shown as acquisitions."
         },
         new Developer {
+          DeveloperID = "facepunch-studios",
+          Name = "Facepunch Studios",
+          Year = 2004,
+          Description = "Independent studio known for Garry's Mod and Rust."
+        },
+        new Developer {
           DeveloperID = "faucet-software",
           Name = "Faucet Software"
         },
@@ -423,10 +436,16 @@ namespace ASP_site.Data.Initializers {
           Description = "Take-Two bought the studio in 2024 and placed it under 2K. Embracer owned it from 2021 to 2024. Known for Borderlands and Brothers in Arms."
         },
         new Developer {
+          DeveloperID = "gears-for-breakfast",
+          Name = "Gears for Breakfast",
+          Description = "Independent studio known for Hat in Time."
+        },
+        new Developer {
           DeveloperID = "gog",
           Name = "GOG",
           Year = 2008,
           AcquiredByID = "cd-projekt",
+          AcquiredYear = 2008,
           Description = "Digital store CD Projekt opened in 2008."
         },
         new Developer {
@@ -450,6 +469,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Hangar 13",
           Year = 2014,
           AcquiredByID = "2k",
+          AcquiredYear = 2014,
           Description = "2K opened the studio in 2014. Known for Mafia III and the Mafia remake."
         },
         new Developer {
@@ -659,6 +679,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Motive Studio",
           Year = 2015,
           AcquiredByID = "electronic-arts",
+          AcquiredYear = 2015,
           Description = "Electronic Arts opened the Montreal studio in 2015. Known for the Dead Space remake and Star Wars: Squadrons."
         },
         new Developer {
@@ -682,6 +703,7 @@ namespace ASP_site.Data.Initializers {
           Name = "NetherRealm Studios",
           Year = 2010,
           AcquiredByID = "warner-bros-games",
+          AcquiredYear = 2010,
           Description = "Warner Bros. studio opened in 2010 from the former Midway Chicago team. Known for Mortal Kombat."
         },
         new Developer {
@@ -691,6 +713,12 @@ namespace ASP_site.Data.Initializers {
           AcquiredByID = "infinity-ward",
           AcquiredYear = 2014,
           Description = "Activision bought the Tony Hawk studio in 1999 and merged it into Infinity Ward in 2014."
+        },
+        new Developer {
+          DeveloperID = "new-world-interactive",
+          Name = "New World Interactive",
+          Year = 2010,
+          Description = "Develops the Insurgency series."
         },
         new Developer {
           DeveloperID = "next-level-games",
@@ -763,6 +791,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Polyphony Digital",
           Year = 1998,
           AcquiredByID = "sony-interactive-entertainment",
+          AcquiredYear = 1998,
           Description = "Sony studio opened in 1998. Known for Gran Turismo."
         },
         new Developer {
@@ -900,6 +929,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Rockstar Games",
           Year = 1998,
           AcquiredByID = "take-two-interactive",
+          AcquiredYear = 1998,
           Description = "Take-Two founded the label in 1998. Known for Grand Theft Auto and Red Dead Redemption."
         },
         new Developer {
@@ -939,6 +969,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Ryu Ga Gotoku Studio",
           Year = 2011,
           AcquiredByID = "sega",
+          AcquiredYear = 2011,
           Description = "Sega studio opened in 2011. Known for Yakuza and Like a Dragon."
         },
         new Developer {
@@ -946,6 +977,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Santa Monica Studio",
           Year = 1999,
           AcquiredByID = "sony-interactive-entertainment",
+          AcquiredYear = 1999,
           Description = "Sony studio opened in 1999. Known for God of War."
         },
         new Developer {
@@ -979,6 +1011,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Sonic Team",
           Year = 1991,
           AcquiredByID = "sega",
+          AcquiredYear = 1991,
           Description = "Sega studio opened in 1991. Known for Sonic the Hedgehog."
         },
         new Developer {
@@ -1056,6 +1089,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Team Asobi",
           Year = 2021,
           AcquiredByID = "sony-interactive-entertainment",
+          AcquiredYear = 2021,
           Description = "Sony made the Astro team its own studio in 2021, as Japan Studio wound down. Known for Astro Bot."
         },
         new Developer {
@@ -1069,6 +1103,7 @@ namespace ASP_site.Data.Initializers {
           Name = "The Coalition",
           Year = 2010,
           AcquiredByID = "microsoft",
+          AcquiredYear = 2010,
           Description = "Microsoft opened the studio in 2010 as Black Tusk Games and renamed it in 2015. It makes Gears of War, a series Microsoft bought from Epic."
         },
         new Developer {
@@ -1090,6 +1125,7 @@ namespace ASP_site.Data.Initializers {
           Name = "THQ Nordic",
           Year = 2014,
           AcquiredByID = "embracer-group",
+          AcquiredYear = 2014,
           Description = "Publishing label inside Embracer. Nordic Games took the THQ name in 2014, after THQ's 2013 bankruptcy."
         },
         new Developer {
@@ -1143,6 +1179,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Turn 10 Studios",
           Year = 2001,
           AcquiredByID = "microsoft",
+          AcquiredYear = 2001,
           Description = "Microsoft opened the studio in 2001. Known for Forza."
         },
         new Developer {
@@ -1172,6 +1209,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Ubisoft Montreal",
           Year = 1997,
           AcquiredByID = "ubisoft",
+          AcquiredYear = 1997,
           Description = "Ubisoft opened the studio in 1997. Known for Assassin's Creed, Far Cry, and Prince of Persia: The Sands of Time."
         },
         new Developer {
@@ -1179,6 +1217,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Ubisoft Quebec",
           Year = 2005,
           AcquiredByID = "ubisoft",
+          AcquiredYear = 2005,
           Description = "Ubisoft opened the studio in 2005. Known for later Assassin's Creed games, including Odyssey."
         },
         new Developer {
@@ -1186,6 +1225,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Ubisoft Singapore",
           Year = 2008,
           AcquiredByID = "ubisoft",
+          AcquiredYear = 2008,
           Description = "Ubisoft opened the studio in 2008."
         },
         new Developer {
@@ -1231,6 +1271,7 @@ namespace ASP_site.Data.Initializers {
           Name = "Visceral Games",
           Year = 1998,
           AcquiredByID = "electronic-arts",
+          AcquiredYear = 1998,
           Description = "Opened as EA Redwood Shores and renamed in 2009. Electronic Arts closed the studio in 2017. Known for Dead Space."
         },
         new Developer {
@@ -1276,10 +1317,16 @@ namespace ASP_site.Data.Initializers {
           Description = "Electronic Arts closed the studio in 2003. Known for Blade Runner and Lands of Lore."
         },
         new Developer {
+          DeveloperID = "wildfire-games",
+          Name = "Wildfire Games",
+          Description = "Develops the free real-time strategy game 0 A.D. and the Pyrogenesis engine."
+        },
+        new Developer {
           DeveloperID = "worlds-edge",
           Name = "World's Edge",
           Year = 2019,
           AcquiredByID = "microsoft",
+          AcquiredYear = 2019,
           Description = "Microsoft opened the studio in 2019 to carry Age of Empires after Ensemble closed."
         },
         new Developer {
