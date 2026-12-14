@@ -11,6 +11,7 @@ namespace ASP_site.Data {
       EnsureMapTypeColumn(context);
       EnsurePlatformsColumn(context);
       EnsureGameSeriesColumns(context);
+      EnsureEventWatchLinkColumn(context);
 
       // Clear all tables
       context.Maps.RemoveRange(context.Maps);
@@ -492,6 +493,49 @@ namespace ASP_site.Data {
       using var alter = connection.CreateCommand();
       alter.CommandText = $"ALTER TABLE \"Games\" ADD COLUMN \"{column}\" {definition}";
       alter.ExecuteNonQuery();
+    }
+
+    private static void EnsureEventWatchLinkColumn(GameContext context)
+    {
+      if (context.Database.ProviderName?.Contains("Sqlite", StringComparison.OrdinalIgnoreCase) != true)
+      {
+        return;
+      }
+
+      var connection = context.Database.GetDbConnection();
+      var openedHere = connection.State != ConnectionState.Open;
+      if (openedHere)
+      {
+        connection.Open();
+      }
+
+      try
+      {
+        using var table = connection.CreateCommand();
+        table.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'Events'";
+        if (Convert.ToInt64(table.ExecuteScalar()) == 0)
+        {
+          return;
+        }
+
+        using var check = connection.CreateCommand();
+        check.CommandText = "SELECT COUNT(*) FROM pragma_table_info('Events') WHERE name = 'WatchLink'";
+        if (Convert.ToInt64(check.ExecuteScalar()) > 0)
+        {
+          return;
+        }
+
+        using var alter = connection.CreateCommand();
+        alter.CommandText = "ALTER TABLE \"Events\" ADD COLUMN \"WatchLink\" TEXT NULL";
+        alter.ExecuteNonQuery();
+      }
+      finally
+      {
+        if (openedHere)
+        {
+          connection.Close();
+        }
+      }
     }
 
     private static void ThrowIfDuplicateIds<T>(IEnumerable<T> items, Func<T, string> idSelector, string label)

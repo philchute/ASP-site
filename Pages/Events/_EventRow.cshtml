@@ -1,0 +1,58 @@
+@model ASP_site.Pages.Events.IndexModel.EventView
+@{
+    var evt = Model.Event;
+    var hasSchedule = !string.IsNullOrEmpty(evt.Link);
+    var hasWatch = !string.IsNullOrEmpty(evt.WatchLink);
+    var hasNotes = !string.IsNullOrEmpty(evt.Description) || !string.IsNullOrEmpty(Model.EndText) || hasSchedule || hasWatch;
+}
+<div class="event-row table-row-hover border-bottom" tabindex="0" role="button" aria-expanded="false" data-event-id="@evt.ID">
+    <div class="row g-0 event-summary">
+        <div class="p-1 text-center col-sm-3 event-summary-when">
+            @Model.DateText
+            @if (!string.IsNullOrEmpty(Model.TimeText))
+            {
+                <span> @Model.TimeText</span>
+            }
+        </div>
+        <div class="p-1 text-center col-sm-2 text-muted event-summary-watch">@Model.WatchText</div>
+        <div class="p-1 text-center col-sm-2 text-muted event-summary-category">@Model.CategoryText</div>
+        <div class="p-1 text-start col-sm fw-bold event-summary-name">
+            @if (Model.IsLive || Model.IsUpcoming)
+            {
+                <span class="@Model.StatusClass me-1">@Model.Status</span>
+            }
+            @(evt.Name ?? "-")
+        </div>
+    </div>
+    <div class="event-detail px-2 pb-2 text-muted">
+        <div class="event-detail-compact">
+            <div>@Model.WatchText</div>
+            <div>@Model.CategoryText</div>
+        </div>
+        @if (!string.IsNullOrEmpty(evt.Description))
+        {
+            <div>@evt.Description</div>
+        }
+        @if (!string.IsNullOrEmpty(Model.EndText))
+        {
+            <div>@Model.EndText</div>
+        }
+        @if (hasSchedule || hasWatch)
+        {
+            <div class="mt-1">
+                @if (hasSchedule)
+                {
+                    <a class="me-3" href="@evt.Link" target="_blank" rel="noopener">Schedule</a>
+                }
+                @if (hasWatch)
+                {
+                    <a href="@evt.WatchLink" target="_blank" rel="noopener">Watch</a>
+                }
+            </div>
+        }
+        @if (!hasNotes)
+        {
+            <div>No additional notes.</div>
+        }
+    </div>
+</div>

@@ -2320,8 +2320,47 @@ namespace ASP_site.Data.Initializers
             }
 
             foreach (var evt in merged)
+            {
                 ApplyDuration(evt);
+                ApplyScheduleLink(evt);
+            }
             return merged;
+        }
+
+        private static readonly Dictionary<EventCategory, string> ScheduleLinks = new()
+        {
+            [EventCategory.IndyCar] = "https://www.indycar.com/schedule",
+            [EventCategory.Chess] = "https://calendar.fide.com/calendar.php",
+            [EventCategory.CallOfDuty] = "https://callofdutyleague.com/en-us/events",
+            [EventCategory.LeagueOfLegends] = "https://lolesports.com/en-US/schedule",
+            [EventCategory.Valorant] = "https://valorantesports.com/en-US/schedule",
+            [EventCategory.CounterStrike] = "https://www.hltv.org/events",
+            [EventCategory.Dota2] = "https://www.dota2.com/esports",
+            [EventCategory.RocketLeague] = "https://www.rocketleague.com/competitive/schedule",
+            [EventCategory.ApexLegends] = "https://www.ea.com/games/apex-legends/compete",
+            [EventCategory.Fortnite] = "https://www.fortnite.com/competitive",
+            [EventCategory.Overwatch2] = "https://overwatch.blizzard.com/en-us/esports",
+            [EventCategory.RainbowSixSiege] = "https://www.ubisoft.com/en-us/esports/rainbow-six-siege",
+            [EventCategory.PUBG] = "https://pubgesports.com/",
+            [EventCategory.Trackmania] = "https://www.trackmania.com/"
+        };
+
+        /// <summary>Fills <see cref="Event.Link"/> from the series schedule page when the event has none of its own.</summary>
+        private static void ApplyScheduleLink(Event evt)
+        {
+            if (!string.IsNullOrEmpty(evt.Link) || !evt.Category.HasValue) return;
+            if (evt.Category == EventCategory.NASCAR)
+            {
+                evt.Link = $"https://www.nascar.com/nascar-cup-series/{evt.Day.Year}/schedule/";
+                return;
+            }
+            if (evt.Category == EventCategory.F1)
+            {
+                evt.Link = $"https://www.formula1.com/en/racing/{evt.Day.Year}";
+                return;
+            }
+            if (ScheduleLinks.TryGetValue(evt.Category.Value, out var url))
+                evt.Link = url;
         }
 
         private static bool TryMergeRange(Event start, Event end)

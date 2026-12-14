@@ -201,12 +201,20 @@ namespace ASP_site.Data.Initializers
                     PostedDate = new DateTime(2026, 11, 30, 12, 0, 0, DateTimeKind.Utc), Author = "Phil",
                     Tags = new List<Tag> { tags.Single(t => t.Name == "Website Update"), tags.Single(t => t.Name == "Gaming Update") }
                 },
-                                new UpdatePost
+                new UpdatePost
                 {
                     Id = 24,
                     Title = "Sometimes I do things",
                     Content = "<p>Better maps page, which is accidentally turning into a framework for something only slightly bigger.</p>",
                     PostedDate = new DateTime(2026, 12, 2, 12, 0, 0, DateTimeKind.Utc), Author = "Phil",
+                    Tags = new List<Tag> { tags.Single(t => t.Name == "Website Update"), tags.Single(t => t.Name == "Gaming Update") }
+                },
+                new UpdatePost
+                {
+                    Id = 25,
+                    Title = "Sometimes I do things in threes",
+                    Content = "<p>Developer page up and looking good. Will continue to fill it out as I go, probably adding console games to effectively cover histories and genres in interesting ways. More fighting games added, minor updates to the events page and gundam info.</p>",
+                    PostedDate = new DateTime(2026, 12, 13, 12, 0, 0, DateTimeKind.Utc), Author = "Phil",
                     Tags = new List<Tag> { tags.Single(t => t.Name == "Website Update"), tags.Single(t => t.Name == "Gaming Update") }
                 }
             };

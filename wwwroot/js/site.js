@@ -2,7 +2,7 @@
 // for details on configuring this project to bundle and minify static web assets.
 
 document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.timeline-row').forEach(function (row) {
+    document.querySelectorAll('.timeline-row, .event-row').forEach(function (row) {
         function toggle() {
             var open = row.classList.toggle('is-open');
             row.setAttribute('aria-expanded', open ? 'true' : 'false');

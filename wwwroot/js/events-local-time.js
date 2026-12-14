@@ -14,7 +14,14 @@
         }
     }
 
-    function openDay(iso) {
+    function collapseEvents(panel) {
+        panel.querySelectorAll('.event-row').forEach(function (row) {
+            row.classList.remove('is-open');
+            row.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    function openDay(iso, eventId) {
         var panel = document.getElementById('event-day-panel');
         if (!panel) return;
         panel.hidden = false;
@@ -27,6 +34,15 @@
             body.hidden = !isMatch;
             if (isMatch) match = body;
         });
+        collapseEvents(panel);
+        var opened = null;
+        if (eventId && match) {
+            opened = match.querySelector('.event-row[data-event-id="' + eventId + '"]');
+            if (opened) {
+                opened.classList.add('is-open');
+                opened.setAttribute('aria-expanded', 'true');
+            }
+        }
         if (empty) empty.hidden = !!match;
         if (title) {
             var date = iso ? new Date(iso + 'T12:00:00') : null;
@@ -38,7 +54,7 @@
                 empty.textContent = 'No events on this day.';
             }
         }
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        (opened || panel).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         if (iso) {
             history.replaceState(null, '', '#' + iso);
         }
@@ -60,7 +76,7 @@
             var target = ev.target.closest('[data-day]');
             if (!target || !grid.contains(target)) return;
             var iso = target.getAttribute('data-day');
-            if (iso) openDay(iso);
+            if (iso) openDay(iso, target.getAttribute('data-event-id'));
         });
         var closeBtn = document.getElementById('event-day-panel-close');
         if (closeBtn) closeBtn.addEventListener('click', closePanel);

@@ -67,6 +67,10 @@ namespace ASP_site.Pages.Events
             SelectedCategoryGroups = new List<string>();
             SelectedCategories = new List<string>();
             SelectedPlatforms = new List<string>();
+            OfferedCategoryGroups = new List<string>();
+            OfferedCategories = new List<string>();
+            OfferedPlatforms = new List<string>();
+            LegendGroups = new List<EventCategoryGroup>();
         }
 
         public IList<Event> EventList { get; set; }
@@ -90,6 +94,17 @@ namespace ASP_site.Pages.Events
 
         [BindProperty(SupportsGet = true)]
         public List<string> SelectedPlatforms { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public List<string> OfferedCategoryGroups { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public List<string> OfferedCategories { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public List<string> OfferedPlatforms { get; set; }
+
+        public IReadOnlyList<EventCategoryGroup> LegendGroups { get; private set; }
 
         [BindProperty(SupportsGet = true)]
         public bool ShowPastEvents { get; set; }
@@ -204,32 +219,56 @@ namespace ASP_site.Pages.Events
             ResolveZones();
             EnsureCalendarMonth();
 
-            var bounds = forCalendar ? GetCalendarFetchBounds() : GetListFetchBounds();
-            var events = await QueryEventsAsync(bounds.Min, bounds.Max);
-            var views = events.Select(ToView).ToList();
-            views = ApplyDisplayDateFilter(views, forCalendar);
+            var postedOfferedGroups = OfferedCategoryGroups?.ToList() ?? new List<string>();
+            var postedOfferedCategories = OfferedCategories?.ToList() ?? new List<string>();
+            var postedOfferedPlatforms = OfferedPlatforms?.ToList() ?? new List<string>();
+            var postedGroups = SelectedCategoryGroups?.ToList() ?? new List<string>();
+            var postedCategories = SelectedCategories?.ToList() ?? new List<string>();
+            var postedPlatforms = SelectedPlatforms?.ToList() ?? new List<string>();
+
+            var facetBounds = GetListFetchBounds();
+            var facetEvents = await QueryEventsAsync(facetBounds.Min, facetBounds.Max, applySelection: false, applySearch: false);
+            var facetViews = ApplyDisplayDateFilter(facetEvents.Select(ToView).ToList(), forCalendar: false);
+
+            var visibleGroups = InEnumOrder(AllCategoryGroups.Keys, DistinctKeys(facetViews, e => e.CategoryGroup?.ToString()));
+            var visibleCategories = InEnumOrder(AllCategories.Keys, DistinctKeys(facetViews, e => e.Category?.ToString()));
+            var visiblePlatforms = InEnumOrder(AllPlatforms.Keys, DistinctKeys(facetViews, e => e.Platform?.ToString()));
+
+            SelectedCategoryGroups = MergeFacetSelection(postedOfferedGroups, postedGroups, visibleGroups, DefaultCategoryGroups);
+            SelectedCategories = MergeFacetSelection(postedOfferedCategories, postedCategories, visibleCategories);
+            SelectedPlatforms = MergeFacetSelection(postedOfferedPlatforms, postedPlatforms, visiblePlatforms);
+            OfferedCategoryGroups = visibleGroups;
+            OfferedCategories = visibleCategories;
+            OfferedPlatforms = visiblePlatforms;
+
+            List<EventView> views;
+            if (forCalendar)
+            {
+                var bounds = GetCalendarFetchBounds();
+                var events = await QueryEventsAsync(bounds.Min, bounds.Max, applySelection: true, applySearch: true);
+                views = ApplyDisplayDateFilter(events.Select(ToView).ToList(), forCalendar: true);
+            }
+            else
+            {
+                views = facetViews.Where(v => IncludeEvent(v.Event)).ToList();
+            }
+
             EventViews = SortViews(views);
             EventList = EventViews.Select(v => v.Event).ToList();
+            LegendGroups = Enum.GetValues<EventCategoryGroup>()
+                .Where(g => EventViews.Any(v => v.Event.CategoryGroup == g))
+                .ToList();
         }
 
         private void EnsureFilterDefaults()
         {
             SearchString = SearchText.Normalize(SearchString);
-            var allCategoryNames = AllCategories.Keys.ToList();
-            var allPlatformNames = AllPlatforms.Keys.ToList();
-
-            if (SelectedCategoryGroups == null || !SelectedCategoryGroups.Any())
-            {
-                SelectedCategoryGroups = DefaultCategoryGroups.ToList();
-            }
-            if (SelectedCategories == null || !SelectedCategories.Any())
-            {
-                SelectedCategories = allCategoryNames;
-            }
-            if (SelectedPlatforms == null || !SelectedPlatforms.Any())
-            {
-                SelectedPlatforms = allPlatformNames;
-            }
+            SelectedCategoryGroups ??= new List<string>();
+            SelectedCategories ??= new List<string>();
+            SelectedPlatforms ??= new List<string>();
+            OfferedCategoryGroups ??= new List<string>();
+            OfferedCategories ??= new List<string>();
+            OfferedPlatforms ??= new List<string>();
             if (string.IsNullOrWhiteSpace(View))
             {
                 View = "list";
@@ -329,12 +368,8 @@ namespace ASP_site.Pages.Events
             return (saturday, saturday.AddDays(1));
         }
 
-        private async Task<List<Event>> QueryEventsAsync(DateOnly? minDay, DateOnly? maxDay)
+        private async Task<List<Event>> QueryEventsAsync(DateOnly? minDay, DateOnly? maxDay, bool applySelection, bool applySearch)
         {
-            var allCategoryGroupNames = AllCategoryGroups.Keys.ToList();
-            var allCategoryNames = AllCategories.Keys.ToList();
-            var allPlatformNames = AllPlatforms.Keys.ToList();
-
             IQueryable<Event> query = _context.Events.AsQueryable();
 
             if (minDay.HasValue)
@@ -348,19 +383,31 @@ namespace ASP_site.Pages.Events
                 query = query.Where(e => e.Day <= max);
             }
 
-            if (SelectedCategoryGroups.Count < allCategoryGroupNames.Count)
+            if (applySelection)
             {
-                query = query.Where(e => e.CategoryGroup.HasValue && SelectedCategoryGroups.Contains(e.CategoryGroup.Value.ToString()));
+                if (IsEmptyNarrowing(SelectedCategoryGroups, OfferedCategoryGroups)
+                    || IsEmptyNarrowing(SelectedCategories, OfferedCategories)
+                    || IsEmptyNarrowing(SelectedPlatforms, OfferedPlatforms))
+                {
+                    query = query.Where(e => false);
+                }
+                else
+                {
+                    if (SelectionIsNarrowed(SelectedCategoryGroups, OfferedCategoryGroups))
+                    {
+                        query = query.Where(e => e.CategoryGroup.HasValue && SelectedCategoryGroups.Contains(e.CategoryGroup.Value.ToString()));
+                    }
+                    if (SelectionIsNarrowed(SelectedCategories, OfferedCategories))
+                    {
+                        query = query.Where(e => e.Category.HasValue && SelectedCategories.Contains(e.Category.Value.ToString()));
+                    }
+                    if (SelectionIsNarrowed(SelectedPlatforms, OfferedPlatforms))
+                    {
+                        query = query.Where(e => e.Platform.HasValue && SelectedPlatforms.Contains(e.Platform.Value.ToString()));
+                    }
+                }
             }
-            if (SelectedCategories.Count < allCategoryNames.Count)
-            {
-                query = query.Where(e => e.Category.HasValue && SelectedCategories.Contains(e.Category.Value.ToString()));
-            }
-            if (SelectedPlatforms.Count < allPlatformNames.Count)
-            {
-                query = query.Where(e => e.Platform.HasValue && SelectedPlatforms.Contains(e.Platform.Value.ToString()));
-            }
-            if (!string.IsNullOrEmpty(SearchString))
+            if (applySearch && !string.IsNullOrEmpty(SearchString))
             {
                 query = query.Where(e =>
                     (e.Name != null && e.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase)) ||
@@ -404,13 +451,139 @@ namespace ASP_site.Pages.Events
                     .ToList();
             }
 
+            views.Sort(CompareListEvents);
+            return views;
+        }
+
+        /// <summary>
+        /// Live events first, soonest ending time first. Other events stay in start order.
+        /// </summary>
+        public static int CompareListEvents(EventView a, EventView b)
+        {
+            var live = (a.IsLive ? 0 : 1).CompareTo(b.IsLive ? 0 : 1);
+            if (live != 0) return live;
+
+            if (a.IsLive && b.IsLive)
+            {
+                var endDay = a.DisplayEndDay.CompareTo(b.DisplayEndDay);
+                if (endDay != 0) return endDay;
+                var endTime = EndSortKey(a).CompareTo(EndSortKey(b));
+                if (endTime != 0) return endTime;
+                return string.Compare(a.Event.Name, b.Event.Name, StringComparison.OrdinalIgnoreCase);
+            }
+
+            var day = a.DisplayDay.CompareTo(b.DisplayDay);
+            if (day != 0) return day;
+            var missing = (a.DisplayTime == null ? 1 : 0).CompareTo(b.DisplayTime == null ? 1 : 0);
+            if (missing != 0) return missing;
+            if (a.DisplayTime.HasValue && b.DisplayTime.HasValue)
+            {
+                var time = a.DisplayTime.Value.CompareTo(b.DisplayTime.Value);
+                if (time != 0) return time;
+            }
+            return string.Compare(a.Event.Name, b.Event.Name, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static TimeOnly EndSortKey(EventView view) => view.DisplayEndTime ?? TimeOnly.MaxValue;
+
+        public static string FormatTimeRange(TimeOnly? start, TimeOnly? end, string? timeDisplay, string? suffix)
+        {
+            if (!string.IsNullOrEmpty(timeDisplay)) return timeDisplay;
+            if (!start.HasValue) return string.Empty;
+            var startText = start.Value.ToString("h:mm tt");
+            var body = end.HasValue && end.Value != start.Value
+                ? $"{startText} – {end.Value:h:mm tt}"
+                : startText;
+            return string.IsNullOrEmpty(suffix) ? body : $"{body} {suffix}";
+        }
+
+        public static string FormatEndText(DateOnly startDay, DateOnly endDay, TimeOnly? endTime, string? timeDisplay, string? suffix)
+        {
+            if (!string.IsNullOrEmpty(timeDisplay)) return string.Empty;
+            if (endDay == startDay && !endTime.HasValue) return string.Empty;
+            var parts = new List<string>();
+            if (endDay != startDay)
+                parts.Add(endDay.ToString("MMMM d, yyyy"));
+            if (endTime.HasValue)
+                parts.Add(Event.FormatTime(endTime, null, suffix));
+            return parts.Count == 0 ? string.Empty : "Ends " + string.Join(" ", parts);
+        }
+
+        /// <summary>
+        /// Keeps a checkbox off when it was offered and unchecked. A series that was not on the form starts checked.
+        /// An empty offer is a first visit: every visible value is checked, unless <paramref name="firstLoadAllowList"/> limits that set.
+        /// A posted selection with no offer is a bookmark and stays limited to what it named.
+        /// </summary>
+        public static List<string> MergeFacetSelection(
+            IReadOnlyCollection<string>? offered,
+            IReadOnlyCollection<string>? selected,
+            IReadOnlyCollection<string> nowVisible,
+            IReadOnlyCollection<string>? firstLoadAllowList = null)
+        {
+            var visible = nowVisible.Distinct(StringComparer.Ordinal).ToList();
+            var offeredSet = offered ?? Array.Empty<string>();
+            var selectedSet = selected ?? Array.Empty<string>();
+
+            if (offeredSet.Count == 0)
+            {
+                if (selectedSet.Count > 0)
+                    return visible.Where(v => selectedSet.Contains(v)).ToList();
+                if (firstLoadAllowList == null)
+                    return visible;
+                var preferred = visible.Where(firstLoadAllowList.Contains).ToList();
+                return preferred.Count > 0 ? preferred : visible;
+            }
+
+            var explicitlyOff = new HashSet<string>(offeredSet, StringComparer.Ordinal);
+            explicitlyOff.ExceptWith(selectedSet);
+            return visible.Where(v => !explicitlyOff.Contains(v)).ToList();
+        }
+
+        private static List<string> DistinctKeys(IEnumerable<EventView> views, Func<Event, string?> key)
+        {
             return views
-                .OrderBy(v => v.IsLive ? 0 : 1)
-                .ThenBy(v => v.DisplayDay)
-                .ThenBy(v => v.DisplayTime == null ? 1 : 0)
-                .ThenBy(v => v.DisplayTime)
-                .ThenBy(v => v.Event.Name)
+                .Select(v => key(v.Event))
+                .Where(k => !string.IsNullOrEmpty(k))
+                .Distinct(StringComparer.Ordinal)
+                .Cast<string>()
                 .ToList();
+        }
+
+        private static List<string> InEnumOrder(IEnumerable<string> enumOrder, IReadOnlyCollection<string> present)
+        {
+            var set = new HashSet<string>(present, StringComparer.Ordinal);
+            return enumOrder.Where(set.Contains).ToList();
+        }
+
+        private bool IncludeEvent(Event evt)
+        {
+            if (!string.IsNullOrEmpty(SearchString))
+            {
+                var nameHit = evt.Name != null && evt.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase);
+                var descriptionHit = evt.Description != null && evt.Description.Contains(SearchString, StringComparison.OrdinalIgnoreCase);
+                if (!nameHit && !descriptionHit) return false;
+            }
+            if (!IncludeKey(evt.CategoryGroup?.ToString(), SelectedCategoryGroups, OfferedCategoryGroups)) return false;
+            if (!IncludeKey(evt.Category?.ToString(), SelectedCategories, OfferedCategories)) return false;
+            if (!IncludeKey(evt.Platform?.ToString(), SelectedPlatforms, OfferedPlatforms)) return false;
+            return true;
+        }
+
+        private static bool IncludeKey(string? key, IReadOnlyList<string> selected, IReadOnlyList<string> offered)
+        {
+            if (!SelectionIsNarrowed(selected, offered)) return true;
+            return key != null && selected.Contains(key);
+        }
+
+        private static bool IsEmptyNarrowing(IReadOnlyList<string> selected, IReadOnlyList<string> offered)
+            => SelectionIsNarrowed(selected, offered) && selected.Count == 0;
+
+        private static bool SelectionIsNarrowed(IReadOnlyList<string> selected, IReadOnlyList<string> offered)
+        {
+            if (offered.Count == 0) return false;
+            if (selected.Count < offered.Count) return true;
+            var set = new HashSet<string>(selected, StringComparer.Ordinal);
+            return offered.Any(o => !set.Contains(o));
         }
 
         private void BuildCalendarDays()
@@ -464,14 +637,24 @@ namespace ASP_site.Pages.Events
         {
             var live = (a.IsLive ? 0 : 1).CompareTo(b.IsLive ? 0 : 1);
             if (live != 0) return live;
-            var aMissing = a.DisplayTime == null ? 1 : 0;
-            var bMissing = b.DisplayTime == null ? 1 : 0;
-            var missing = aMissing.CompareTo(bMissing);
-            if (missing != 0) return missing;
-            if (a.DisplayTime.HasValue && b.DisplayTime.HasValue)
+            if (a.IsLive && b.IsLive)
             {
-                var time = a.DisplayTime.Value.CompareTo(b.DisplayTime.Value);
-                if (time != 0) return time;
+                var endDay = a.DisplayEndDay.CompareTo(b.DisplayEndDay);
+                if (endDay != 0) return endDay;
+                var endTime = EndSortKey(a).CompareTo(EndSortKey(b));
+                if (endTime != 0) return endTime;
+            }
+            else
+            {
+                var aMissing = a.DisplayTime == null ? 1 : 0;
+                var bMissing = b.DisplayTime == null ? 1 : 0;
+                var missing = aMissing.CompareTo(bMissing);
+                if (missing != 0) return missing;
+                if (a.DisplayTime.HasValue && b.DisplayTime.HasValue)
+                {
+                    var time = a.DisplayTime.Value.CompareTo(b.DisplayTime.Value);
+                    if (time != 0) return time;
+                }
             }
             return string.Compare(a.Event.Name, b.Event.Name, StringComparison.OrdinalIgnoreCase);
         }
@@ -534,8 +717,9 @@ namespace ASP_site.Pages.Events
                 DisplayEndDay = displayEndDay,
                 DisplayTime = displayTime,
                 DisplayEndTime = displayEndTime,
-                TimeText = Event.FormatTime(displayTime, evt.TimeDisplay, TzSuffix),
+                TimeText = FormatTimeRange(displayTime, displayEndTime, evt.TimeDisplay, TzSuffix),
                 ChipTimeText = Event.FormatTime(displayTime, evt.TimeDisplay, suffix: null),
+                EndText = FormatEndText(displayDay, displayEndDay, displayEndTime, evt.TimeDisplay, TzSuffix),
                 DateText = Event.FormatDateRange(displayDay, displayEndDay),
                 CategoryText = categoryText,
                 WatchText = FormatWatch(evt),
@@ -690,7 +874,7 @@ namespace ASP_site.Pages.Events
         private string BuildCsv()
         {
             var sb = new StringBuilder();
-            sb.AppendLine($"Name,Date,End date,Time ({TzSuffix}),End time ({TzSuffix}),Status,Platform,Channel,Category,Description,Link");
+            sb.AppendLine($"Name,Date,End date,Time ({TzSuffix}),End time ({TzSuffix}),Status,Platform,Channel,Category,Description,Link,Watch link");
             foreach (var row in EventViews)
             {
                 var evt = row.Event;
@@ -698,7 +882,7 @@ namespace ASP_site.Pages.Events
                 var channelStr = evt.Channel ?? "";
                 var startTime = Event.FormatTime(row.DisplayTime, evt.TimeDisplay, TzSuffix);
                 var endTime = row.DisplayEndTime.HasValue ? Event.FormatTime(row.DisplayEndTime, null, TzSuffix) : "";
-                sb.AppendLine($"{EscapeCsv(evt.Name ?? "")},{row.DisplayDay:yyyy-MM-dd},{row.DisplayEndDay:yyyy-MM-dd},{EscapeCsv(startTime)},{EscapeCsv(endTime)},{row.Status},{platformStr},{EscapeCsv(channelStr)},{EscapeCsv(row.CategoryText)},{EscapeCsv(evt.Description ?? "")},{EscapeCsv(evt.Link ?? "")}");
+                sb.AppendLine($"{EscapeCsv(evt.Name ?? "")},{row.DisplayDay:yyyy-MM-dd},{row.DisplayEndDay:yyyy-MM-dd},{EscapeCsv(startTime)},{EscapeCsv(endTime)},{row.Status},{platformStr},{EscapeCsv(channelStr)},{EscapeCsv(row.CategoryText)},{EscapeCsv(evt.Description ?? "")},{EscapeCsv(evt.Link ?? "")},{EscapeCsv(evt.WatchLink ?? "")}");
             }
             return sb.ToString();
         }
@@ -753,6 +937,9 @@ namespace ASP_site.Pages.Events
             foreach (var g in SelectedCategoryGroups ?? Enumerable.Empty<string>()) q.Add($"SelectedCategoryGroups={Uri.EscapeDataString(g)}");
             foreach (var c in SelectedCategories ?? Enumerable.Empty<string>()) q.Add($"SelectedCategories={Uri.EscapeDataString(c)}");
             foreach (var p in SelectedPlatforms ?? Enumerable.Empty<string>()) q.Add($"SelectedPlatforms={Uri.EscapeDataString(p)}");
+            foreach (var g in OfferedCategoryGroups ?? Enumerable.Empty<string>()) q.Add($"OfferedCategoryGroups={Uri.EscapeDataString(g)}");
+            foreach (var c in OfferedCategories ?? Enumerable.Empty<string>()) q.Add($"OfferedCategories={Uri.EscapeDataString(c)}");
+            foreach (var p in OfferedPlatforms ?? Enumerable.Empty<string>()) q.Add($"OfferedPlatforms={Uri.EscapeDataString(p)}");
             return q.Any() ? "?" + string.Join("&", q) : "";
         }
 
@@ -815,6 +1002,7 @@ namespace ASP_site.Pages.Events
             public string CategoryText { get; set; } = string.Empty;
             public string WatchText { get; set; } = string.Empty;
             public string? UtcIso { get; set; }
+            public string EndText { get; set; } = string.Empty;
             public EventTiming Status { get; set; }
             public bool IsLive => Status == EventTiming.Live;
             public bool IsUpcoming => Status == EventTiming.Upcoming;

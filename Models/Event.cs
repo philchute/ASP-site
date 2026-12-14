@@ -46,7 +46,10 @@ namespace ASP_site.Models
         public TimeOnly? EndTime { get; set; }
         /// <summary>Custom display (e.g. "TBD", "sunset"). When set, overrides helper formatting.</summary>
         public string? TimeDisplay { get; set; }
+        /// <summary>Schedule or more-info page.</summary>
         public string? Link { get; set; }
+        /// <summary>Where to watch this broadcast, when a stable URL exists.</summary>
+        public string? WatchLink { get; set; }
         public WatchPlatform? Platform { get; set; }
         public string? Channel { get; set; }
         public EventCategoryGroup? CategoryGroup { get; set; }

@@ -73,6 +73,11 @@
                 <div>
                     @foreach (var group in Model.AllCategoryGroups)
                     {
+                        if (!Model.OfferedCategoryGroups.Contains(group.Key))
+                        {
+                            continue;
+                        }
+                        <input type="hidden" name="OfferedCategoryGroups" value="@group.Key" />
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="SelectedCategoryGroups" value="@group.Key" id="cat_@group.Key"
                                    checked="@(Model.SelectedCategoryGroups.Contains(group.Key))" onchange="this.form.submit();" />
@@ -90,6 +95,11 @@
                 <div style="column-count: 2; column-gap: 20px;">
                     @foreach (var cat in Model.AllCategories)
                     {
+                        if (!Model.OfferedCategories.Contains(cat.Key))
+                        {
+                            continue;
+                        }
+                        <input type="hidden" name="OfferedCategories" value="@cat.Key" />
                         <div class="form-check" style="break-inside: avoid-column;">
                             <input class="form-check-input" type="checkbox" name="SelectedCategories" value="@cat.Key" id="series_@cat.Key"
                                    checked="@(Model.SelectedCategories.Contains(cat.Key))" onchange="this.form.submit();" />
@@ -103,6 +113,11 @@
                 <div>
                     @foreach (var platform in Model.AllPlatforms)
                     {
+                        if (!Model.OfferedPlatforms.Contains(platform.Key))
+                        {
+                            continue;
+                        }
+                        <input type="hidden" name="OfferedPlatforms" value="@platform.Key" />
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="SelectedPlatforms" value="@platform.Key" id="platform_@platform.Key"
                                    checked="@(Model.SelectedPlatforms.Contains(platform.Key))" onchange="this.form.submit();" />
@@ -125,8 +140,10 @@
     </div>
 
     <p>
-        @(Model.IsCalendarView ? "Calendar of upcoming esports tournaments, races, and broadcasts." : "A list of upcoming esports tournaments, races, and broadcasts.")
-        Filter by category, series, or platform. Click a day for details.
+        @(Model.IsCalendarView
+            ? "Calendar of upcoming esports tournaments, races, and broadcasts. Click a day for that day's events, or a colored event to open it."
+            : "A list of upcoming esports tournaments, races, and broadcasts. Click a row for details.")
+        Filter by category, series, or platform.
     </p>
 
     @if (Model.IsCalendarView)
@@ -140,12 +157,15 @@
                 <a class="btn btn-outline-secondary" href="/Events@(Model.GetFilterQueryString(range: "all", year: next.Year, month: next.Month))" aria-label="Next month">&rsaquo;</a>
                 <a class="btn btn-secondary" href="/Events@(Model.GetFilterQueryString(range: "all", year: Model.TodayInZone.Year, month: Model.TodayInZone.Month))">Today</a>
             </div>
-            <div class="event-cal-legend">
-                <span class="event-chip event-chip-esports">Esports</span>
-                <span class="event-chip event-chip-racing">Racing</span>
-                <span class="event-chip event-chip-sports">Sports</span>
-                <span class="event-chip event-chip-local">Local</span>
-            </div>
+            @if (Model.LegendGroups.Count > 0)
+            {
+                <div class="event-cal-legend">
+                    @foreach (var group in Model.LegendGroups)
+                    {
+                        <span class="event-chip @ASP_site.Pages.Events.IndexModel.ChipClass(group)">@group</span>
+                    }
+                </div>
+            }
             <div class="event-cal-grid" role="grid" aria-label="Events calendar">
                 @{
                     var dows = new[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };
@@ -175,7 +195,7 @@
                             var chipClass = ASP_site.Pages.Events.IndexModel.ChipClass(row.Event.CategoryGroup)
                                 + (continued ? " is-continued" : "")
                                 + (row.IsLive ? " is-live" : "");
-                            <button type="button" class="event-chip @chipClass" data-day="@iso" title="@chipLabel">
+                            <button type="button" class="event-chip @chipClass" data-day="@iso" data-event-id="@row.Event.ID" title="@chipLabel">
                                 @chipLabel
                             </button>
                         }
@@ -200,38 +220,7 @@
                 <div class="event-day-panel-body" data-day="@iso" hidden>
                     @foreach (var row in group.Value)
                     {
-                        var evt = row.Event;
-                        <div class="row g-0 border-bottom table-row-hover">
-                            <div class="p-1 text-center col-sm-3">
-                                @row.DateText
-                                @if (!string.IsNullOrEmpty(row.TimeText))
-                                {
-                                    <span> @row.TimeText</span>
-                                }
-                            </div>
-                            <div class="p-1 text-center col-sm-2 text-muted">@row.WatchText</div>
-                            <div class="p-1 text-center col-sm-2 text-muted">@row.CategoryText</div>
-                            <div class="p-1 text-start col-sm">
-                                <div class="fw-bold">
-                                    @if (row.IsLive || row.IsUpcoming)
-                                    {
-                                        <span class="@row.StatusClass me-1">@row.Status</span>
-                                    }
-                                    @if (evt.Link != null)
-                                    {
-                                        <a href="@evt.Link" target="_blank" rel="noopener" class="text-decoration-none">@(evt.Name ?? "-")</a>
-                                    }
-                                    else
-                                    {
-                                        @(evt.Name ?? "-")
-                                    }
-                                </div>
-                                @if (!string.IsNullOrEmpty(evt.Description))
-                                {
-                                    <div class="text-muted small">@evt.Description</div>
-                                }
-                            </div>
-                        </div>
+                        <partial name="_EventRow" model="row" />
                     }
                 </div>
             }
@@ -239,8 +228,9 @@
     }
     else
     {
-        <section class="grid mt-3">
-            <div class="row g-0 bg-dark text-white fw-bold">
+        <section class="grid event-list mt-3">
+            <p class="text-muted d-sm-none mb-2">@(Model.EventViews?.Count ?? 0) shown</p>
+            <div class="row g-0 bg-dark text-white fw-bold event-list-header">
                 <div class="p-1 text-center col-sm-3">Date / Time <span class="tz-label-col small fw-normal">(@Model.TzSuffix)</span></div>
                 <div class="p-1 text-center col-sm-2">Platform / Channel</div>
                 <div class="p-1 text-center col-sm-2">Category</div>
@@ -251,33 +241,7 @@
             {
                 foreach (var row in Model.EventViews)
                 {
-                    var evt = row.Event;
-                    var titleAttr = evt.Description ?? "";
-                    if (evt.Link != null) { titleAttr += (string.IsNullOrEmpty(titleAttr) ? "" : "\n\n") + "Link: " + evt.Link; }
-                    <div class="row g-0 border-bottom table-row-hover">
-                        <div class="p-1 text-center col-sm-3">@row.DateText
-                            @if (!string.IsNullOrEmpty(row.TimeText))
-                            {
-                                <span> @row.TimeText</span>
-                            }
-                        </div>
-                        <div class="p-1 text-center col-sm-2 text-muted">@row.WatchText</div>
-                        <div class="p-1 text-center col-sm-2 text-muted">@row.CategoryText</div>
-                        <div class="p-1 text-start col-sm fw-bold" title="@titleAttr">
-                            @if (row.IsLive || row.IsUpcoming)
-                            {
-                                <span class="@row.StatusClass me-1">@row.Status</span>
-                            }
-                            @if (evt.Link != null)
-                            {
-                                <a href="@evt.Link" target="_blank" rel="noopener" class="text-decoration-none">@(evt.Name ?? "-")</a>
-                            }
-                            else
-                            {
-                                @(evt.Name ?? "-")
-                            }
-                        </div>
-                    </div>
+                    <partial name="_EventRow" model="row" />
                 }
             }
             else
