@@ -45,11 +45,21 @@ namespace ASP_site.Tests
         }
 
         [Fact]
-        public void PowerStone_ListsArcadeDreamcastAndPsp()
+        public void PowerStone_ListsArcadeDreamcastPspAndTheFightingCollection()
         {
             var game = GameInitializer.GetGames().Single(g => g.GameID == "powerstone");
-            Assert.Equal([Platform.Arcade, Platform.Dreamcast, Platform.PSP], game.Platforms);
-            Assert.Equal([Platform.Arcade, Platform.Dreamcast, Platform.PSP], game.ReleaseDates.Select(date => date.Platform).Distinct());
+            Assert.Equal(
+                [Platform.Arcade, Platform.PS4, Platform.XboxOne, Platform.Switch, Platform.PC, Platform.Dreamcast, Platform.PSP],
+                game.Platforms);
+            Assert.Contains(game.ReleaseDates, date => date.Platform == Platform.Arcade);
+            Assert.Contains(game.ReleaseDates, date => date.Platform == Platform.Dreamcast);
+            Assert.Contains(game.ReleaseDates, date => date.Platform == Platform.PSP);
+            Assert.Contains(
+                ReleaseDate.Flatten(game.ReleaseDates),
+                date => date.Year == 2025
+                    && date.Collection == "Capcom Fighting Collection 2"
+                    && date.PorterID == "capcom"
+                    && date.LinePlatforms.SequenceEqual([Platform.PS4, Platform.XboxOne, Platform.Switch, Platform.PC]));
         }
 
         [Fact]

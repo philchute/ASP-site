@@ -10,6 +10,7 @@ namespace ASP_site.Data {
       EnsureMediaAgeColumn(context);
       EnsureMapTypeColumn(context);
       EnsurePlatformsColumn(context);
+      EnsureGameSeriesColumns(context);
 
       // Clear all tables
       context.Maps.RemoveRange(context.Maps);
@@ -441,6 +442,56 @@ namespace ASP_site.Data {
           connection.Close();
         }
       }
+    }
+
+    private static void EnsureGameSeriesColumns(GameContext context)
+    {
+      if (context.Database.ProviderName?.Contains("Sqlite", StringComparison.OrdinalIgnoreCase) != true)
+      {
+        return;
+      }
+
+      var connection = context.Database.GetDbConnection();
+      var openedHere = connection.State != ConnectionState.Open;
+      if (openedHere)
+      {
+        connection.Open();
+      }
+
+      try
+      {
+        using var table = connection.CreateCommand();
+        table.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'Games'";
+        if (Convert.ToInt64(table.ExecuteScalar()) == 0)
+        {
+          return;
+        }
+
+        AddColumnIfMissing(connection, "SeriesGroup", "TEXT NULL");
+        AddColumnIfMissing(connection, "Series", "TEXT NULL");
+        AddColumnIfMissing(connection, "SeriesOrder", "INTEGER NULL");
+      }
+      finally
+      {
+        if (openedHere)
+        {
+          connection.Close();
+        }
+      }
+    }
+
+    private static void AddColumnIfMissing(System.Data.Common.DbConnection connection, string column, string definition)
+    {
+      using var check = connection.CreateCommand();
+      check.CommandText = $"SELECT COUNT(*) FROM pragma_table_info('Games') WHERE name = '{column}'";
+      if (Convert.ToInt64(check.ExecuteScalar()) > 0)
+      {
+        return;
+      }
+
+      using var alter = connection.CreateCommand();
+      alter.CommandText = $"ALTER TABLE \"Games\" ADD COLUMN \"{column}\" {definition}";
+      alter.ExecuteNonQuery();
     }
 
     private static void ThrowIfDuplicateIds<T>(IEnumerable<T> items, Func<T, string> idSelector, string label)

@@ -733,6 +733,70 @@ namespace ASP_site.Data.Initializers {
           Description = "Essence Engine is a game engine developed by Relic Entertainment, first used in 2006's Company of Heroes.",
           ParentID = "", Year = 2006
         },
+        new Engine {
+          EngineID = "Namco System 11",
+          Name = "Namco System 11",
+          Developer = "Namco",
+          License = "Proprietary",
+          Description = "Namco System 11 is an arcade system board developed by Namco.",
+          ParentID = "", Year = 1994
+        },
+        new Engine {
+          EngineID = "Namco System 12",
+          Name = "Namco System 12",
+          Developer = "Namco",
+          License = "Proprietary",
+          Description = "Namco System 12 is an arcade system board developed by Namco.",
+          ParentID = "", Year = 1997
+        },
+        new Engine {
+          EngineID = "Namco System 246",
+          Name = "Namco System 246",
+          Developer = "Namco",
+          License = "Proprietary",
+          Description = "Namco System 246 is an arcade system board developed by Namco.",
+          ParentID = "", Year = 2001
+        },
+        new Engine {
+          EngineID = "Namco System 256",
+          Name = "Namco System 256",
+          Developer = "Namco",
+          License = "Proprietary",
+          Description = "Namco System 256 is an arcade system board developed by Namco.",
+          ParentID = "", Year = 2004
+        },
+        new Engine {
+          EngineID = "Namco System 357",
+          Name = "Namco System 357",
+          Developer = "Namco",
+          License = "Proprietary",
+          Description = "Namco System 357 is an arcade system board developed by Namco.",
+          ParentID = "", Year = 2007
+        },
+        new Engine {
+          EngineID = "Namco System 369",
+          Name = "Namco System 369",
+          Developer = "Namco",
+          License = "Proprietary",
+          Description = "Namco System 369 is an arcade system board developed by Namco.",
+          ParentID = "", Year = 2011
+        },
+        new Engine {
+          EngineID = "Namco System ES3",
+          Name = "Namco System ES3",
+          Developer = "Bandai Namco",
+          License = "Proprietary",
+          Description = "Namco System ES3 is an arcade system board developed by Bandai Namco.",
+          ParentID = "", Year = 2015
+        },
+        new Engine {
+          EngineID = "Sony ZN-2",
+          Name = "Sony ZN-2",
+          Developer = "Sony",
+          License = "Proprietary",
+          Description = "Sony ZN-2 is an arcade system board.",
+          ParentID = "", Year = 1997
+        },
       };
     }
   }

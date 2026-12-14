@@ -61,18 +61,36 @@ namespace ASP_site.Pages.Releases
                 {
                     if (game.ReleaseDates.Length > 0)
                     {
-                        foreach (var date in game.ReleaseDates)
+                        foreach (var date in ReleaseDate.Flatten(game.ReleaseDates))
                         {
+                            if (date.Year is not int year)
+                            {
+                                continue;
+                            }
+                            var platformNames = date.LinePlatforms.Length > 0
+                                ? date.LinePlatforms.Select(ReleaseDate.FormatPlatform)
+                                : date.Platform is Platform platform
+                                    ? new[] { ReleaseDate.FormatPlatform(platform) }
+                                    : Array.Empty<string>();
+                            var detailParts = new List<string>();
+                            if (platformNames.Any())
+                            {
+                                detailParts.Add(string.Join(", ", platformNames));
+                            }
+                            if (!string.IsNullOrEmpty(date.Collection))
+                            {
+                                detailParts.Add(date.Collection);
+                            }
+                            detailParts.Add(ReleaseDate.FormatReleaseType(date.ReleaseVersion));
+                            detailParts.Add(ReleaseDate.FormatRegion(date.Region));
                             events.Add(new ReleaseEvent
                             {
-                                Year = date.Year,
+                                Year = year,
                                 Month = date.Month,
                                 Day = date.Day,
-                                Title = game.Name,
+                                Title = string.IsNullOrEmpty(date.Name) ? game.Name : date.Name,
                                 Kind = ReleaseKind.Game,
-                                Detail = date.Platform is Platform platform
-                                    ? $"{ReleaseDate.FormatPlatform(platform)} · {ReleaseDate.FormatReleaseType(date.ReleaseVersion)} · {ReleaseDate.FormatRegion(date.Region)}"
-                                    : $"{ReleaseDate.FormatReleaseType(date.ReleaseVersion)} · {ReleaseDate.FormatRegion(date.Region)}",
+                                Detail = string.Join(" · ", detailParts),
                                 Href = $"/Games/{Uri.EscapeDataString(game.GameID)}"
                             });
                         }

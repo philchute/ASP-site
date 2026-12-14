@@ -1,0 +1,73 @@
+@using ASP_site.Models
+@model (ReleaseDate[] Dates, Dictionary<string, string> Developers)
+
+<ul>
+@foreach (var release in Model.Dates)
+{
+    var platforms = release.LinePlatforms.Length > 0
+        ? release.LinePlatforms
+        : release.Platform is Platform one ? new[] { one } : Array.Empty<Platform>();
+    <li class="@(release.Featured ? "fw-bold" : null)">
+        @When(release)
+        @if (!string.IsNullOrEmpty(release.Name))
+        {
+            <text> — @release.Name</text>
+        }
+        @if (platforms.Length > 0)
+        {
+            <text> — @string.Join(", ", platforms.Select(ReleaseDate.FormatPlatform))</text>
+        }
+        @if (!string.IsNullOrEmpty(release.Board))
+        {
+            <text> — @release.Board</text>
+        }
+        <text> — @ReleaseDate.FormatReleaseType(release.ReleaseVersion) — @ReleaseDate.FormatRegion(release.Region)</text>
+        @if (!string.IsNullOrEmpty(release.DeveloperID))
+        {
+            <text> — developed by </text>
+            <a asp-page="/Developers/Index" asp-route-developerID="@release.DeveloperID">@Label(Model.Developers, release.DeveloperID)</a>
+        }
+        @if (!string.IsNullOrEmpty(release.PorterID))
+        {
+            <text> — ported by </text>
+            <a asp-page="/Developers/Index" asp-route-developerID="@release.PorterID">@Label(Model.Developers, release.PorterID)</a>
+        }
+        @if (!string.IsNullOrEmpty(release.Collection))
+        {
+            <text> — in @release.Collection</text>
+        }
+        @if (!string.IsNullOrEmpty(release.Note))
+        {
+            <text> — @release.Note</text>
+        }
+        @if (release.Ports.Length > 0)
+        {
+            <partial name="_ReleaseTree" model="(release.Ports, Model.Developers)" />
+        }
+    </li>
+}
+</ul>
+
+@functions {
+    private static string When(ReleaseDate release)
+    {
+        if (release.Year is not int year)
+        {
+            return "?";
+        }
+        if (release.Day.HasValue && release.Month.HasValue)
+        {
+            var month = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(release.Month.Value);
+            return $"{month} {release.Day:D2}, {year}";
+        }
+        if (release.Month.HasValue)
+        {
+            var month = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(release.Month.Value);
+            return $"{month} {release.Year}";
+        }
+        return year.ToString();
+    }
+
+    private static string Label(Dictionary<string, string> developers, string id) =>
+        developers.TryGetValue(id, out var name) ? name : id;
+}

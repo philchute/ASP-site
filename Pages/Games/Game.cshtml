@@ -92,25 +92,7 @@
 {
   <div>
     <h4>Release Dates:</h4>
-    <ul>
-      @foreach(ReleaseDate releaseDate in Model.Game.ReleaseDates)
-      {
-        <li>@(releaseDate.Platform is Platform releasePlatform ? $"{ReleaseDate.FormatPlatform(releasePlatform)} - " : "")@ReleaseDate.FormatReleaseType(releaseDate.ReleaseVersion) - @{
-          if (releaseDate.Day.HasValue && releaseDate.Month.HasValue)
-          {
-            @($"{System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(releaseDate.Month.Value)} {releaseDate.Day:D2}, {releaseDate.Year}")
-          }
-          else if (releaseDate.Month.HasValue)
-          {
-            @($"{System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(releaseDate.Month.Value)} {releaseDate.Year}")
-          }
-          else
-          {
-            @releaseDate.Year
-          }
-        } - @ReleaseDate.FormatRegion(releaseDate.Region)</li>
-     }
-    </ul>
+    <partial name="_ReleaseTree" model="(Model.Game.ReleaseDates, Model.DeveloperNames)" />
   </div>
   <hr/>
 } else { <div>No release dates available.</div>

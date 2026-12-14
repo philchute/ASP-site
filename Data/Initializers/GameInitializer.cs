@@ -4,7 +4,7 @@ using System.Linq;
 namespace ASP_site.Data.Initializers {
   public static class GameInitializer {
     public static Game[] GetGames() =>
-      GetListedGames().Concat(TimelineGameInitializer.GetGames()).ToArray();
+      GetListedGames().Concat(TimelineGameInitializer.GetGames()).Concat(FightingGameInitializer.GetGames()).ToArray();
 
     private static Game[] GetListedGames() {
       return new Game[] {
@@ -1608,38 +1608,8 @@ namespace ASP_site.Data.Initializers {
             new ReleaseDate{Year = 2017, Month = 9, Day = 21}
           ]
         },
-        new Game {
-          GameID = "cvssnk",
-          Platforms = [Platform.PC],
-          Name = "Capcom vs. SNK: Millennium Fight 2000",
-          Description = "Capcom vs. SNK: Millennium Fight 2000 is a crossover fighting game developed by Capcom.",
-          EngineID = "NAOMI",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 2000, Month = 8}
-          ]
-        },
-        new Game {
-          GameID = "cvssnk2",
-          Platforms = [Platform.PC],
-          Name = "Capcom vs. SNK 2: Mark of the Millennium 2001",
-          Description = "Capcom vs. SNK 2: Mark of the Millennium 2001 is a crossover fighting game developed by Capcom.",
-          EngineID = "NAOMI",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 2001, Month = 8}
-          ]
-        },
+        
+        
         new Game {
           GameID = "catacomb3d",
           Platforms = [Platform.PC],
@@ -2640,22 +2610,7 @@ namespace ASP_site.Data.Initializers {
             new ReleaseDate{Year = 2006, Month = 10, Day = 25}
           ]
         },
-        new Game {
-          GameID = "ds",
-          Platforms = [Platform.PC],
-          Name = "Darkstalkers",
-          Description = "Darkstalkers is a fighting game developed by Capcom.",
-          DeveloperID = "capcom",
-          EngineID = "CPS-2",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1994, Month = 7, Day = 5}
-          ]
-        },
+        
         new Game {
           GameID = "deadlock",
           Platforms = [Platform.PC],
@@ -4943,70 +4898,10 @@ namespace ASP_site.Data.Initializers {
             new ReleaseDate{Year = 2014, Month = 2, Day = 24}
           ]
         },
-        new Game {
-          GameID = "mvsf",
-          Platforms = [Platform.PC],
-          Name = "Marvel vs. Street Fighter",
-          Description = "Marvel vs. Street Fighter is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1997, Month = 6, Day = 20}
-          ]
-        },
-        new Game {  
-          GameID = "mvc",
-          Platforms = [Platform.PC],
-          Name = "Marvel vs. Capcom",
-          Description = "Marvel vs. Capcom is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1998, Month = 1, Day = 12}
-          ]
-        },
-        new Game {
-          GameID = "mvc2",
-          Platforms = [Platform.PC],
-          Name = "Marvel vs. Capcom 2",
-          Description = "Marvel vs. Capcom 2: New Age of Heroes is a crossover fighting game developed and published by Capcom.",
-          EngineID = "NAOMI",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 2000, Month = 3, Day = 23}
-          ]
-        },
-        new Game {
-          GameID = "mvc3",
-          Platforms = [Platform.PC],
-          Name = "Marvel vs. Capcom 3: Fate of Two Worlds",
-          Description = "Marvel vs. Capcom 3: Fate of Two Worlds is a crossover fighting game developed by Capcom.",
-          EngineID = "MT-Framework",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 2011, Month = 2, Day = 15}
-          ]
-        },
+        
+        
+        
+        
         new Game {
           GameID = "masterswordcontinued",
           Platforms = [Platform.PC],
@@ -5698,54 +5593,8 @@ namespace ASP_site.Data.Initializers {
             new ReleaseDate{Year = 2022, Month = 4, Day = 20, Region = Region.Worldwide}
           ]
         },
-        new Game {
-          GameID = "powerstone",
-          Platforms = [Platform.Arcade, Platform.Dreamcast, Platform.PSP],
-          Name = "Power Stone",
-          Description = "Power Stone is a fighting game developed by Capcom.",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          EngineID = "NAOMI",
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1999, Month = 2, Platform = Platform.Arcade, Region = Region.JP},
-            new ReleaseDate{Year = 1999, Month = 3, Platform = Platform.Arcade, Region = Region.NA},
-            new ReleaseDate{Year = 1999, Month = 2, Day = 25, Platform = Platform.Dreamcast, Region = Region.JP},
-            new ReleaseDate{Year = 1999, Month = 9, Day = 9, Platform = Platform.Dreamcast, Region = Region.NA},
-            new ReleaseDate{Year = 1999, Month = 10, Day = 14, Platform = Platform.Dreamcast, Region = Region.EU},
-            new ReleaseDate{Year = 2006, Month = 10, Day = 20, Platform = Platform.PSP, Region = Region.EU},
-            new ReleaseDate{Year = 2006, Month = 10, Day = 25, Platform = Platform.PSP, Region = Region.AU},
-            new ReleaseDate{Year = 2006, Month = 10, Day = 31, Platform = Platform.PSP, Region = Region.NA},
-            new ReleaseDate{Year = 2006, Month = 11, Day = 30, Platform = Platform.PSP, Region = Region.JP},
-          ]
-        },
-        new Game {
-          GameID = "powerstone2",
-          Platforms = [Platform.Arcade, Platform.Dreamcast, Platform.PSP],
-          Name = "Power Stone 2",
-          Description = "Power Stone 2 is a fighting game developed by Capcom.",
-          EngineID = "NAOMI",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 2000, Month = 4, Day = 20, Platform = Platform.Arcade, Region = Region.Worldwide},
-            new ReleaseDate{Year = 2000, Month = 4, Day = 27, Platform = Platform.Arcade, Region = Region.JP},
-            new ReleaseDate{Year = 2000, Month = 8, Day = 23, Platform = Platform.Dreamcast, Region = Region.NA},
-            new ReleaseDate{Year = 2000, Month = 8, Day = 24, Platform = Platform.Dreamcast, Region = Region.EU},
-            new ReleaseDate{Year = 2000, Month = 9, Day = 15, Platform = Platform.Dreamcast, Region = Region.UK},
-            new ReleaseDate{Year = 2006, Month = 10, Day = 20, Platform = Platform.PSP, Region = Region.EU},
-            new ReleaseDate{Year = 2006, Month = 10, Day = 25, Platform = Platform.PSP, Region = Region.AU},
-            new ReleaseDate{Year = 2006, Month = 10, Day = 31, Platform = Platform.PSP, Region = Region.NA},
-            new ReleaseDate{Year = 2006, Month = 11, Day = 30, Platform = Platform.PSP, Region = Region.JP},
-          ]
-        },
+        
+        
         new Game {
           GameID = "prefortress2",
           Platforms = [Platform.PC],
@@ -6746,266 +6595,22 @@ namespace ASP_site.Data.Initializers {
             MasterProtocols = "26"
           }
         },
-        new Game {
-          GameID = "sf2ww",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter 2: The World Warrior",
-          Description = "Capcom's sequel to Street Fighter, this game launched the fighting game genre.",
-          EngineID = "CPS-1",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1991, Month = 2, Day = 6}
-          ]
-        },
-        new Game {
-          GameID = "sf2ce",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter 2: Champion Edition",
-          Description = "'Street Fighter Dash' in Japan, the first update to The World Warrior, this version added the 4 bosses as playable characters and allowed for mirror matches.",
-          EngineID = "CPS-1",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1992, Month = 3, Day = 13}
-          ]
-        },
-        new Game {
-          GameID = "sf2hf",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter 2: Hyper Fighting Edition",
-          Description = "The second update to The World Warrior, this version added faster gameplay and some new moves.",
-          EngineID = "CPS-1",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1992, Month = 12, Day = 9}
-          ]
-        },
-        new Game {
-          GameID = "ssf2nc",
-          Platforms = [Platform.PC],
-          Name = "Super Street Fighter 2: The New Challengers",
-          Description = "The third update to The World Warrior, this version was a graphics overhaul and added four new characters: Cammy, Fei Long, Dee Jay, and T. Hawk.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1993, Month = 9, Day = 10}
-          ]
-        },
-        new Game {
-          GameID = "ssf2t",
-          Platforms = [Platform.PC],
-          Name = "Super Street Fighter 2: Turbo",
-          Description = "The fourth update to The World Warrior, this version added super moves and Akuma as a playable character.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1994, Month = 2, Day = 23}
-          ]
-        },
-        new Game {
-          GameID = "sfalpha",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter Alpha",
-          Description = "Street Fighter Alpha (ストリートファイターZERO) is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1995, Month = 6, Day = 5}
-          ]
-        },
-        new Game {
-          GameID = "sfalpha2",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter Alpha 2",
-          Description = "Street Fighter Alpha 2 (ストリートファイターZERO2) is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1996, Month = 2, Day = 27}
-          ]
-        },
-        new Game {
-          GameID = "spf2t",
-          Platforms = [Platform.PC],
-          Name = "Super Puzzle Fighter II Turbo",
-          Description = "Super Puzzle Fighter II Turbo (スーパーパズルファイターIIX) is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1996, Month = 5, Day = 29}
-          ]
-        },
-        new Game {
-          GameID = "sfalpha3",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter Alpha 3",
-          Description = "Street Fighter Alpha 3 (ストリートファイターZERO3) is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1998, Month = 6, Day = 29}
-          ]
-        },
-        new Game {
-          GameID = "sf3",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter 3",
-          Description = "Street Fighter 3 (ストリートファイターIII) is a fighting game developed by Capcom.",
-          EngineID = "CPS-3",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1997, Month = 2, Day = 4}
-          ]
-        },
-        new Game {
-          GameID = "sf32ndimpact",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter 3: 2nd Impact",
-          Description = "Street Fighter 3: 2nd Impact (ストリートファイターIII 2nd Impact) is a fighting game developed by Capcom.",
-          EngineID = "CPS-3",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1997, Month = 9, Day = 30}
-          ]
-        },
-        new Game {
-          GameID = "sf33rdstrike",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter 3: 3rd Strike",
-          Description = "Street Fighter 3: 3rd Strike (ストリートファイターIII 3rd Strike) is a fighting game developed by Capcom.",
-          EngineID = "CPS-3",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1999, Month = 5, Day = 12}
-          ]
-        },
-        new Game {
-          GameID = "sf4",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter 4",
-          Description = "Street Fighter 4 is a fighting game developed by Capcom.",
-          EngineID = "MT-Framework",
-          DeveloperID = "capcom",
-          SteamID = 21660,
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 2009, Month = 2, Day = 12}
-          ]
-        },
-        new Game {
-          GameID = "usf4",
-          Platforms = [Platform.PC],
-          Name = "Ultra Street Fighter 4",
-          Description = "Ultra Street Fighter 4 is a fighting game developed by Capcom.",
-          EngineID = "MT-Framework",
-          DeveloperID = "capcom",
-          SteamID = 45760,
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 2014, Month = 8, Day = 7}
-          ]
-        },
-        new Game {
-          GameID = "sf5",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter 5",
-          Description = "Street Fighter 5 is a fighting game developed by Capcom.",
-          EngineID = "unreal4",
-          DeveloperID = "capcom",
-          SteamID = 310950,
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 2016, Month = 2, Day = 12}
-          ]
-        },
-        new Game {
-          GameID = "sf6",
-          Platforms = [Platform.PC],
-          Name = "Street Fighter 6",
-          Description = "Street Fighter 6 is a fighting game developed by Capcom.",
-          EngineID = "RE-Engine",
-          DeveloperID = "capcom",
-          SteamID = 1364780,
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 2023, Month = 6, Day = 2}
-          ]
-        },
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         new Game {
           GameID = "svencoop",
           Platforms = [Platform.PC],
@@ -8191,54 +7796,9 @@ namespace ASP_site.Data.Initializers {
             new ReleaseDate{Year = 2015, Month = 4, Day = 28}
           ]
         },
-        new Game {  
-          GameID = "vs",
-          Platforms = [Platform.PC],
-          Name = "Vampire Savior",
-          Description = "Vampire Savior (ヴァンパイアセイヴァー) is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1997, Month = 5, Day = 19}
-          ]
-        },
-        new Game {  
-          GameID = "vh2",
-          Platforms = [Platform.PC],
-          Name = "Vampire Hunter 2",
-          Description = "Vampire Hunter 2 (ヴァンパイアハンター2) is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1997, Month = 9, Day = 13}
-          ]
-          },
-        new Game {  
-          GameID = "vs2",
-          Platforms = [Platform.PC],
-          Name = "Vampire Savior 2",
-          Description = "Vampire Savior 2 (ヴァンパイアセイヴァー2) is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1997, Month = 9, Day = 13}
-          ]
-        },
+        
+        
+        
         new Game {
           GameID = "wanted",
           Platforms = [Platform.PC],
@@ -8381,38 +7941,8 @@ namespace ASP_site.Data.Initializers {
             MasterProtocols = "Xonotic 3"
           }
         },
-        new Game {
-          GameID = "x-men",
-          Platforms = [Platform.PC],
-          Name = "X-Men: Children of the Atom",
-          Description = "X-Men: Children of the Atom is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1994, Month = 12, Day = 8}
-          ]
-        },
-        new Game {
-          GameID = "xvsf",
-          Platforms = [Platform.PC],
-          Name = "X-Men vs. Street Fighter",
-          Description = "X-Men vs. Street Fighter is a fighting game developed by Capcom.",
-          EngineID = "CPS-2",
-          DeveloperID = "capcom",
-          IsFree = false,
-          IsPaid = true,
-          IsOpenSource = false,
-          Genre = Genre.Fighting,
-          PlayWith = new List<int> { 1, 2 },
-          ReleaseDates = [
-            new ReleaseDate{Year = 1996, Month = 9, Day = 9}
-          ]
-        },
+        
+        
         new Game {
           GameID = "zombiemaster",
           Platforms = [Platform.PC],

@@ -37,6 +37,10 @@ namespace ASP_site.Data.Initializers {
           Description = "Founded in 1979. The 2008 merger with Vivendi Games created Activision Blizzard, which Microsoft bought in 2023."
         },
         new Developer {
+          DeveloperID = "alfa-system",
+          Name = "Alfa System"
+        },
+        new Developer {
           DeveloperID = "antimatter-games",
           Name = "Antimatter Games"
         },
@@ -47,6 +51,10 @@ namespace ASP_site.Data.Initializers {
         new Developer {
           DeveloperID = "apogee-software",
           Name = "Apogee Software"
+        },
+        new Developer {
+          DeveloperID = "arc-system-works",
+          Name = "Arc System Works"
         },
         new Developer {
           DeveloperID = "archetype-studios",
@@ -79,6 +87,14 @@ namespace ASP_site.Data.Initializers {
           AcquiredByID = "warner-bros-games",
           AcquiredYear = 2017,
           Description = "Disney bought the studio and closed it in 2016. Warner Bros. reopened it in 2017. Known for Hogwarts Legacy."
+        },
+        new Developer {
+          DeveloperID = "backbone-entertainment",
+          Name = "Backbone Entertainment"
+        },
+        new Developer {
+          DeveloperID = "bandai-namco",
+          Name = "Bandai Namco"
         },
         new Developer {
           DeveloperID = "barking-dog-studios",
@@ -244,6 +260,14 @@ namespace ASP_site.Data.Initializers {
           Description = "Sega bought the studio in 2005."
         },
         new Developer {
+          DeveloperID = "creative-materials",
+          Name = "Creative Materials"
+        },
+        new Developer {
+          DeveloperID = "crawfish-interactive",
+          Name = "Crawfish Interactive"
+        },
+        new Developer {
           DeveloperID = "criterion-games",
           Name = "Criterion Games",
           Year = 1993,
@@ -302,6 +326,10 @@ namespace ASP_site.Data.Initializers {
           AcquiredByID = "tencent",
           AcquiredYear = 2020,
           Description = "Tencent bought the studio in 2020, through Leyou. Known for Warframe."
+        },
+        new Developer {
+          DeveloperID = "digital-eclipse",
+          Name = "Digital Eclipse"
         },
         new Developer {
           DeveloperID = "disney",
@@ -386,6 +414,10 @@ namespace ASP_site.Data.Initializers {
           Description = "Licenses the Unreal Engine. Sold the Gears of War series to Microsoft in 2014. Minority stakes held by Tencent and Disney are not shown as acquisitions."
         },
         new Developer {
+          DeveloperID = "eurocom",
+          Name = "Eurocom"
+        },
+        new Developer {
           DeveloperID = "facepunch-studios",
           Name = "Facepunch Studios",
           Year = 2004,
@@ -406,6 +438,10 @@ namespace ASP_site.Data.Initializers {
         new Developer {
           DeveloperID = "flying-squirrel-entertainment",
           Name = "Flying Squirrel Entertainment"
+        },
+        new Developer {
+          DeveloperID = "freestyle-software",
+          Name = "Freestyle Software"
         },
         new Developer {
           DeveloperID = "fortress-forever-team",
@@ -499,6 +535,10 @@ namespace ASP_site.Data.Initializers {
         new Developer {
           DeveloperID = "human-head-studios",
           Name = "Human Head Studios"
+        },
+        new Developer {
+          DeveloperID = "human-soft",
+          Name = "Human Soft"
         },
         new Developer {
           DeveloperID = "id-software",
@@ -651,6 +691,10 @@ namespace ASP_site.Data.Initializers {
           Description = "Xbox's first-party group. Bought ZeniMax in 2021 and Activision Blizzard in 2023."
         },
         new Developer {
+          DeveloperID = "midway",
+          Name = "Midway Games"
+        },
+        new Developer {
           DeveloperID = "mojang-studios",
           Name = "Mojang Studios",
           Year = 2009,
@@ -689,6 +733,10 @@ namespace ASP_site.Data.Initializers {
           AcquiredByID = "ubisoft",
           AcquiredYear = 2009,
           Description = "Ubisoft bought the studio in 2009. Known for Trackmania."
+        },
+        new Developer {
+          DeveloperID = "namco",
+          Name = "Namco"
         },
         new Developer {
           DeveloperID = "naughty-dog",
@@ -805,6 +853,10 @@ namespace ASP_site.Data.Initializers {
         new Developer {
           DeveloperID = "presto-studios",
           Name = "Presto Studios"
+        },
+        new Developer {
+          DeveloperID = "probe-entertainment",
+          Name = "Probe Entertainment"
         },
         new Developer {
           DeveloperID = "prophecy-games",
@@ -961,6 +1013,10 @@ namespace ASP_site.Data.Initializers {
           Description = "Sega bought the studio in 2023. Known for Angry Birds."
         },
         new Developer {
+          DeveloperID = "rozner-labs",
+          Name = "Rozner Labs"
+        },
+        new Developer {
           DeveloperID = "running-with-scissors",
           Name = "Running With Scissors"
         },
@@ -985,6 +1041,10 @@ namespace ASP_site.Data.Initializers {
           Name = "Sega",
           Year = 1960,
           Description = "Owns Creative Assembly, Atlus, Sports Interactive, and Rovio. Sold Relic Entertainment in 2024, when that studio became independent again."
+        },
+        new Developer {
+          DeveloperID = "sensory-sweep",
+          Name = "Sensory Sweep Studios"
         },
         new Developer {
           DeveloperID = "sgtokidoki",
@@ -1055,6 +1115,10 @@ namespace ASP_site.Data.Initializers {
           Description = "Sony bought the studio in 2011. Known for Sly Cooper, Infamous, and Ghost of Tsushima."
         },
         new Developer {
+          DeveloperID = "sun-l",
+          Name = "Sun L"
+        },
+        new Developer {
           DeveloperID = "supercell",
           Name = "Supercell",
           Year = 2010,
@@ -1093,6 +1157,10 @@ namespace ASP_site.Data.Initializers {
           Description = "Sony made the Astro team its own studio in 2021, as Japan Studio wound down. Known for Astro Bot."
         },
         new Developer {
+          DeveloperID = "tectoy",
+          Name = "TecToy"
+        },
+        new Developer {
           DeveloperID = "tencent",
           Name = "Tencent",
           Year = 1998,
@@ -1127,6 +1195,10 @@ namespace ASP_site.Data.Initializers {
           AcquiredByID = "embracer-group",
           AcquiredYear = 2014,
           Description = "Publishing label inside Embracer. Nordic Games took the THQ name in 2014, after THQ's 2013 bankruptcy."
+        },
+        new Developer {
+          DeveloperID = "tiertex",
+          Name = "Tiertex Design Studios"
         },
         new Developer {
           DeveloperID = "tilted-mill-entertainment",

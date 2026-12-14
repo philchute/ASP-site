@@ -16,6 +16,7 @@ namespace ASP_site.Pages.Games
 
     public Game? Game { get; set; }
     public string? DeveloperName { get; set; }
+    public Dictionary<string, string> DeveloperNames { get; set; } = new();
     public List<Link> GameLinks { get; set; } = new List<Link>();
     public List<Franchise> Universes { get; set; } = [];
 
@@ -31,12 +32,10 @@ namespace ASP_site.Pages.Games
         GameLinks = await _context.Links.Where(l => l.GameID == GameID).ToListAsync();
         Game.Servers = await _context.Servers.Where(s => s.GameID == GameID).ToListAsync();
         Universes = await FranchiseLookup.ForGameAsync(_context, GameID);
+        DeveloperNames = await _context.Developers.ToDictionaryAsync(d => d.DeveloperID, d => d.Name);
         if (!string.IsNullOrEmpty(Game.DeveloperID))
         {
-          DeveloperName = await _context.Developers
-            .Where(d => d.DeveloperID == Game.DeveloperID)
-            .Select(d => d.Name)
-            .FirstOrDefaultAsync();
+          DeveloperName = DeveloperNames.GetValueOrDefault(Game.DeveloperID);
         }
       }
     }
