@@ -18,7 +18,7 @@ namespace ASP_site.Data.Initializers
             Timeline("cleopatra", "Cleopatra: Queen of the Nile", "Pharaoh expansion set in Ptolemaic Egypt. Placed at Cleopatra VII's accession in 51 BC.", "impressions-games", Genre.TBS, -51, AgeAppropriateness.Middle, 2000),
             Timeline("zeus", "Zeus: Master of Olympus", "City builder set in mythic Bronze Age Greece, in the age of the Trojan War.", "impressions-games", Genre.TBS, -1200, AgeAppropriateness.Middle, 2000),
             Timeline("emperor", "Emperor: Rise of the Middle Kingdom", "City builder set in ancient China. Placed at the founding of the Han in 206 BC; the campaign also visits other dynasties.", "impressions-games", Genre.TBS, -206, AgeAppropriateness.Middle, 2002),
-            Timeline("agkit", "American Girl: Kit Mystery Challenge!", "Nintendo DS game based on the American Girl Kit Kittredge books.", "thq", Genre.Adventure, 1934, AgeAppropriateness.Early, 2008, 6, 25),
+            Timeline("agkit", "American Girl: Kit Mystery Challenge!", "Nintendo DS game based on the American Girl Kit Kittredge books.", "thq", Genre.Adventure, 1934, AgeAppropriateness.Early, 2008, 6, 25, platforms: [Platform.NintendoDS]),
             Timeline("dow", "Warhammer 40,000: Dawn of War", "Real-time strategy game set in the Warhammer 40,000 universe.", "relic-entertainment", Genre.RTS, 41901, AgeAppropriateness.Teen, 2004, 9, 20),
             Timeline("dow2", "Warhammer 40,000: Dawn of War II", "Real-time strategy sequel set in the Warhammer 40,000 universe.", "relic-entertainment", Genre.RTS, 41902, AgeAppropriateness.Teen, 2009, 2, 19, engineId: "essence"),
             Timeline("dow3", "Warhammer 40,000: Dawn of War III", "Real-time strategy sequel set in the Warhammer 40,000 universe.", "relic-entertainment", Genre.RTS, 41903, AgeAppropriateness.Teen, 2017, 4, 27, engineId: "essence"),
@@ -30,11 +30,11 @@ namespace ASP_site.Data.Initializers
             Timeline("gta6", "Grand Theft Auto VI", "Events of the game take place in 2026.", "rockstar-games", Genre.Adventure, 2026, AgeAppropriateness.Teen, 2026, isReleased: false),
             Timeline("gtavc", "Grand Theft Auto: Vice City", "Events of the game take place in 1986.", "rockstar-games", Genre.Adventure, 1986, AgeAppropriateness.Teen, 2002, 10, 29),
             Timeline("kcd", "Kingdom Come: Deliverance", "A realistic RPG set in the Kingdom of Bohemia (modern-day Czech Republic) in 1403. Known for its historical accuracy.", "warhorse-studios", Genre.Adventure, 1403, AgeAppropriateness.Teen, 2018, 2, 13, engineId: "CryEngine3"),
-            Timeline("northandsouth", "North and South", "Classic NES game set in the War between the States.", "infogrames", Genre.TBS, 1861, AgeAppropriateness.Middle, 1989),
+            Timeline("northandsouth", "North and South", "Classic NES game set in the War between the States.", "infogrames", Genre.TBS, 1861, AgeAppropriateness.Middle, 1989, platforms: [Platform.NES]),
             Timeline("praetorians", "Praetorians", "Real-time tactics game set during Julius Caesar's campaigns.", "pyro-studios", Genre.RTS, -58, AgeAppropriateness.Middle, 2003, 3, 10),
             Timeline("rdr2", "Red Dead Redemption 2", "Captures the decline of the Wild West era in America (around 1899-1907).", "rockstar-games", Genre.Adventure, 1899, AgeAppropriateness.Teen, 2018, 10, 26),
             Timeline("ryse", "Ryse: Son of Rome", "Action-adventure game set in ancient Rome.", "crytek", Genre.Adventure, -68, AgeAppropriateness.Middle, 2013, 11, 22, engineId: "CryEngine3"),
-            Timeline("shadowofrome", "Shadow of Rome", "Playstation 2 game about the assassination of Julius Caesar. The sequel Shadow of Rome 2 was cancelled and became Dead Rising.", "capcom", Genre.Adventure, -44, AgeAppropriateness.Teen, 2005, 2, 8),
+            Timeline("shadowofrome", "Shadow of Rome", "Playstation 2 game about the assassination of Julius Caesar. The sequel Shadow of Rome 2 was cancelled and became Dead Rising.", "capcom", Genre.Adventure, -44, AgeAppropriateness.Teen, 2005, 2, 8, platforms: [Platform.PS2]),
             Timeline("sto", "Star Trek Online", "Star Trek Online MMORPG set in 2409.", "cryptic-studios", Genre.Adventure, 2409, AgeAppropriateness.Teen, 2010, 2, 2),
             Timeline("startrek25th", "Star Trek: 25th Anniversary", "Point-and-click adventure following the original Enterprise crew.", "interplay", Genre.Adventure, 2268, AgeAppropriateness.Middle, 1992, 9, 1),
             Timeline("startrekjudgmentrites", "Star Trek: Judgment Rites", "Sequel adventure continuing Kirk's five-year mission.", "interplay", Genre.Adventure, 2269, AgeAppropriateness.Middle, 1993),
@@ -48,7 +48,7 @@ namespace ASP_site.Data.Initializers
             Timeline("startrekds9fallen", "Star Trek: Deep Space Nine - The Fallen", "Third-person action-adventure set on Deep Space Nine.", "the-collective", Genre.Adventure, 2372, AgeAppropriateness.Teen, 2000, 11, 15),
             Timeline("startrekbotf", "Star Trek: The Next Generation - Birth of the Federation", "Turn-based 4X strategy set in the Next Generation era.", "microprose", Genre.TBS, 2365, AgeAppropriateness.Middle, 1999, 5, 25),
             Timeline("startreklegacy", "Star Trek: Legacy", "Real-time starship combat spanning Kirk through Picard.", "mad-doc-software", Genre.RTS, 2379, AgeAppropriateness.Teen, 2006, 12, 21),
-            Timeline("startrekbridgecrew", "Star Trek: Bridge Crew", "VR starship-bridge simulation set in the Kelvin Timeline. Next Generation content as DLC.", "ubisoft", Genre.Adventure, 2263, AgeAppropriateness.Middle, 2017, 5, 30),
+            Timeline("startrekbridgecrew", "Star Trek: Bridge Crew", "VR starship-bridge simulation set in the Kelvin Timeline. Next Generation content as DLC.", "ubisoft", Genre.Adventure, 2263, AgeAppropriateness.Middle, 2017, 5, 30, platforms: [Platform.VR]),
             Timeline("startrekresurgence", "Star Trek: Resurgence", "Narrative adventure set after Nemesis aboard the Resolute.", "dramatic-labs", Genre.Adventure, 2380, AgeAppropriateness.Teen, 2023, 5, 23),
             Timeline("dune1992", "Dune (1992)", "Adventure game adapting David Lynch's Dune.", "cryo-interactive", Genre.Adventure, 10191, AgeAppropriateness.Middle, 1992, settingCalendar: SettingCalendar.AfterGuild),
             Timeline("dune2", "Dune II: The Building of a Dynasty", "Real-time strategy game that defined the Westwood RTS lineage, set on Arrakis.", "westwood-studios", Genre.RTS, 10191, AgeAppropriateness.Middle, 1992, 12, 1, settingCalendar: SettingCalendar.AfterGuild),
@@ -87,7 +87,8 @@ namespace ASP_site.Data.Initializers
             int? releaseDay = null,
             bool isReleased = true,
             SettingCalendar settingCalendar = SettingCalendar.Gregorian,
-            string? engineId = null) => new()
+            string? engineId = null,
+            Platform[]? platforms = null) => new()
         {
             GameID = id,
             Name = name,
@@ -103,6 +104,7 @@ namespace ASP_site.Data.Initializers
             IsPaid = true,
             IsOpenSource = false,
             PlayWith = new List<int> { 1 },
+            Platforms = platforms ?? [Platform.PC],
             ReleaseDates =
             [
                 new ReleaseDate { Year = releaseYear, Month = releaseMonth, Day = releaseDay }

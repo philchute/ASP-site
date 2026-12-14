@@ -70,7 +70,9 @@ namespace ASP_site.Pages.Releases
                                 Day = date.Day,
                                 Title = game.Name,
                                 Kind = ReleaseKind.Game,
-                                Detail = $"{ReleaseDate.FormatReleaseType(date.ReleaseVersion)} · {ReleaseDate.FormatRegion(date.Region)}",
+                                Detail = date.Platform is Platform platform
+                                    ? $"{ReleaseDate.FormatPlatform(platform)} · {ReleaseDate.FormatReleaseType(date.ReleaseVersion)} · {ReleaseDate.FormatRegion(date.Region)}"
+                                    : $"{ReleaseDate.FormatReleaseType(date.ReleaseVersion)} · {ReleaseDate.FormatRegion(date.Region)}",
                                 Href = $"/Games/{Uri.EscapeDataString(game.GameID)}"
                             });
                         }

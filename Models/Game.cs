@@ -26,6 +26,7 @@ namespace ASP_site.Models {
     public int? SettingYear { get; set; }
     public SettingCalendar SettingCalendar { get; set; } = SettingCalendar.Gregorian;
     public AgeAppropriateness? Age { get; set; }
+    public Platform[] Platforms { get; set; } = [];
     public ReleaseDate[] ReleaseDates { get; set; } = [];
     public bool IsReleased { get; set; } = true;
     public bool IsPlayable { get; set; } = true;
@@ -89,7 +90,8 @@ namespace ASP_site.Models {
 
   public enum Genre { FPS, TPS, RPG,RTS, TBS, MOBA, Sports, Fighting, Adventure, Lightgun, Puzzle, Racing }
   public enum Region { Worldwide, NA, SA, EU, UK, JP, AU, Asia }
-  public enum ReleaseVersion { Alpha, Beta, Demo, FullGame, SteamRelease, ReRelease, LatestUpdate, Arcade, Dreamcast, GameCube, Xbox, PSP, PS1, PS2, PS3, PS4, PS5, Xbox360, Wii, WiiU, Switch, Mobile, VR }
+  public enum Platform { PC, Arcade, NES, NintendoDS, Dreamcast, GameCube, Wii, WiiU, Switch, PS1, PS2, PS3, PS4, PS5, PSP, Xbox, Xbox360, Mobile, VR }
+  public enum ReleaseVersion { Alpha, Beta, Demo, FullGame, SteamRelease, ReRelease, LatestUpdate }
   
   public class ReleaseDate {
     public required int Year { get; set; }
@@ -97,12 +99,30 @@ namespace ASP_site.Models {
     public int? Day { get; set; }
     public Region Region { get; set; } = Region.Worldwide;
     public ReleaseVersion ReleaseVersion { get; set; } = ReleaseVersion.FullGame;
+    public Platform? Platform { get; set; }
 
     public static string FormatReleaseType(ReleaseVersion version) => version.ToString()
         .Replace("FullGame", "Full Game")
         .Replace("SteamRelease", "Steam Release")
         .Replace("ReRelease", "Re-Release")
         .Replace("LatestUpdate", "Latest Update");
+
+    public static string FormatPlatform(Platform platform) => platform switch
+    {
+        ASP_site.Models.Platform.PC => "PC",
+        ASP_site.Models.Platform.NES => "NES",
+        ASP_site.Models.Platform.NintendoDS => "Nintendo DS",
+        ASP_site.Models.Platform.PS1 => "PlayStation",
+        ASP_site.Models.Platform.PS2 => "PlayStation 2",
+        ASP_site.Models.Platform.PS3 => "PlayStation 3",
+        ASP_site.Models.Platform.PS4 => "PlayStation 4",
+        ASP_site.Models.Platform.PS5 => "PlayStation 5",
+        ASP_site.Models.Platform.PSP => "PSP",
+        ASP_site.Models.Platform.Xbox360 => "Xbox 360",
+        ASP_site.Models.Platform.WiiU => "Wii U",
+        ASP_site.Models.Platform.GameCube => "GameCube",
+        _ => platform.ToString()
+    };
         
     public static string FormatRegion(Region region) => region.ToString()
         .Replace("NA", "North America")

@@ -185,6 +185,16 @@ namespace ASP_site.Data
           c => JsonSerializer.Deserialize<ReleaseDate[]>(JsonSerializer.Serialize(c, new JsonSerializerOptions()), new JsonSerializerOptions())!));
 
       modelBuilder.Entity<Game>()
+        .Property(g => g.Platforms)
+        .HasConversion(
+          v => JsonSerializer.Serialize(v, new JsonSerializerOptions()),
+          v => JsonSerializer.Deserialize<Platform[]>(v, new JsonSerializerOptions()) ?? Array.Empty<Platform>())
+        .Metadata.SetValueComparer(new ValueComparer<Platform[]>(
+          (c1, c2) => JsonSerializer.Serialize(c1, new JsonSerializerOptions()) == JsonSerializer.Serialize(c2, new JsonSerializerOptions()),
+          c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+          c => JsonSerializer.Deserialize<Platform[]>(JsonSerializer.Serialize(c, new JsonSerializerOptions()), new JsonSerializerOptions())!));
+
+      modelBuilder.Entity<Game>()
         .Property(g => g.ServerConfig)
         .HasConversion(
             v => JsonSerializer.Serialize(v, new JsonSerializerOptions()),
