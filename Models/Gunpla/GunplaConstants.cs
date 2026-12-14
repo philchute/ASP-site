@@ -36,6 +36,7 @@ namespace ASP_site.Models.Gunpla
             public const string RequiemForVengeance = "Mobile Suit Gundam: Requiem for Vengeance";
             public const string Seed = "Mobile Suit Gundam SEED";
             public const string SeedAstray = "Mobile Suit Gundam SEED Astray";
+            public const string SeedXAstray = "Mobile Suit Gundam SEED X Astray";
             public const string SeedDestiny = "Mobile Suit Gundam SEED Destiny";
             public const string SeedFreedom = "Mobile Suit Gundam SEED Freedom";
             public const string SeedStargazer = "Mobile Suit Gundam SEED C.E. 73: Stargazer";

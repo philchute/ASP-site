@@ -3,6 +3,7 @@ using ASP_site.Data;
 using ASP_site.Data.Initializers;
 using ASP_site.Helpers;
 using ASP_site.Models;
+using ASP_site.Services;
 using ASP_site.Models.Gunpla;
 using Microsoft.EntityFrameworkCore;
 
@@ -388,6 +389,150 @@ namespace ASP_site.Tests
 
             Assert.Contains(GunplaConstants.Timelines.UC, timelines);
             Assert.True(timelines.Count > 2, "Expected more than UC/Other after resolving series keys. Got: " + string.Join(", ", timelines));
+        }
+
+        [Fact]
+        public void Gundam_SeriesKeys_DoNotMapToOther()
+        {
+            var other = _context.Gundams
+                .AsEnumerable()
+                .SelectMany(g => g.Series.Select(s => new { g.ModelNumber, Series = s }))
+                .Where(x => !string.IsNullOrWhiteSpace(x.Series))
+                .Where(x => GundamHelpers.GetTimeline(x.Series) == GunplaConstants.Timelines.Other)
+                .Select(x => $"{x.ModelNumber}: {x.Series}")
+                .Distinct()
+                .ToList();
+
+            Assert.True(other.Count == 0,
+                "Series keys that map to Other:\n" + string.Join("\n", other));
+        }
+
+        [Fact]
+        public void Gundam_SeriesKeys_HaveAColor()
+        {
+            var gray = "#808080";
+            var uncolored = _context.Gundams
+                .AsEnumerable()
+                .SelectMany(g => g.Series)
+                .Where(s => !string.IsNullOrWhiteSpace(s))
+                .Distinct()
+                .Where(s => GundamHelpers.GetSeriesColor(s) == gray)
+                .OrderBy(s => s)
+                .ToList();
+
+            Assert.True(uncolored.Count == 0,
+                "Series keys that still use the default gray:\n" + string.Join("\n", uncolored));
+        }
+
+        [Fact]
+        public void GunplaKit_RelationshipIds_Resolve()
+        {
+            var kitIds = _context.GunplaKits.Select(k => k.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var dangling = _context.KitRelationships
+                .AsEnumerable()
+                .Where(r => !string.IsNullOrWhiteSpace(r.RelatedKitId) && !kitIds.Contains(r.RelatedKitId))
+                .Select(r => r.RelatedKitId)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Select(id => new { Id = id, Match = PadVariants(id).FirstOrDefault(kitIds.Contains) })
+                .Where(x => x.Match != null)
+                .Select(x => $"{x.Id} (kit is {x.Match})")
+                .OrderBy(s => s)
+                .ToList();
+
+            Assert.True(dangling.Count == 0,
+                "RelatedKitId values that miss an existing kit only by number padding:\n" + string.Join("\n", dangling));
+        }
+
+        [Fact]
+        public void GunplaKit_SuitModelNumbers_Resolve()
+        {
+            var accessoryGrades = new HashSet<GunplaGrade>
+            {
+                GunplaGrade.WaterSlide,
+                GunplaGrade.Sticker,
+                GunplaGrade.MetalSticker,
+                GunplaGrade.Part,
+                GunplaGrade.ActionBase
+            };
+
+            var kits = _context.GunplaKits.Include(k => k.Gundams).AsEnumerable()
+                .Where(k => !accessoryGrades.Contains(k.Grade))
+                .ToList();
+
+            var models = _context.Gundams.AsEnumerable().ToList();
+            var byNorm = models
+                .GroupBy(g => NormModel(g.ModelNumber))
+                .ToDictionary(g => g.Key, g => g.Select(x => x.ModelNumber).ToList());
+
+            var typos = new List<string>();
+            foreach (var kit in kits)
+            {
+                foreach (var cited in kit.GundamModels ?? new List<string>())
+                {
+                    if (string.IsNullOrWhiteSpace(cited)) continue;
+                    if (models.Any(g => g.ModelNumber.Equals(cited, StringComparison.OrdinalIgnoreCase))) continue;
+
+                    var key = NormModel(cited);
+                    var zeroKey = key.Replace('O', '0');
+                    var hits = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    if (byNorm.TryGetValue(key, out var same)) hits.UnionWith(same);
+                    if (byNorm.TryGetValue(zeroKey, out var zeros)) hits.UnionWith(zeros);
+                    if (hits.Count == 1)
+                    {
+                        typos.Add($"{kit.Id} -> {cited} (Gundam is {hits.Single()})");
+                    }
+                }
+            }
+
+            Assert.True(typos.Count == 0,
+                "Suit kit model numbers that miss an existing Gundam only by punctuation or O/0:\n" +
+                string.Join("\n", typos));
+
+            AssertLinked(kits, "HGUC-230", "JDG-00X");
+            AssertLinked(kits, "HG08-01", "MS-06J");
+            AssertLinked(kits, "HG08-07", "RGM-79G");
+            AssertLinked(kits, "MG-117", "G-Fighter");
+        }
+
+        private static void AssertLinked(List<GunplaKit> kits, string kitId, string modelNumber)
+        {
+            var kit = kits.Single(k => k.Id == kitId);
+            Assert.True(kit.Gundams.Any(g => g.ModelNumber == modelNumber),
+                $"{kitId} is not linked to {modelNumber}");
+        }
+
+        private static string NormModel(string value)
+        {
+            return Regex.Replace(value, "[^A-Za-z0-9]", "").ToUpperInvariant();
+        }
+
+        private static IEnumerable<string> PadVariants(string id)
+        {
+            var match = Regex.Match(id, @"^(.*?)(\d+)$");
+            if (!match.Success) yield break;
+
+            var prefix = match.Groups[1].Value;
+            var number = int.Parse(match.Groups[2].Value);
+            foreach (var width in new[] { 2, 3 })
+            {
+                var candidate = prefix + number.ToString("D" + width);
+                if (!candidate.Equals(id, StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return candidate;
+                }
+            }
+        }
+
+        [Fact]
+        public void MgsdKits_UseNonScale()
+        {
+            var wrong = _context.GunplaKits
+                .Where(k => k.Grade == GunplaGrade.MGSD && k.Scale != ScaleConverterService.NonScale.Name)
+                .Select(k => $"{k.Id} scale={k.Scale}")
+                .ToList();
+
+            Assert.True(wrong.Count == 0,
+                "MGSD kits should be non-scale:\n" + string.Join("\n", wrong));
         }
 
         [Fact]

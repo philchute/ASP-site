@@ -77,6 +77,7 @@ namespace ASP_site.Helpers
                 // Cosmic Era
                 GunplaConstants.Series.Seed or
                 GunplaConstants.Series.SeedAstray or
+                GunplaConstants.Series.SeedXAstray or
                 GunplaConstants.Series.SeedDestiny or
                 GunplaConstants.Series.SeedFreedom or
                 GunplaConstants.Series.SeedStargazer => GunplaConstants.Timelines.CE,
@@ -99,7 +100,10 @@ namespace ASP_site.Helpers
 
                 // Build
                 GunplaConstants.Series.BuildFighters or
+                GunplaConstants.Series.BuildFightersTry or
                 GunplaConstants.Series.BuildDivers or
+                GunplaConstants.Series.BuildDiversReRise or
+                GunplaConstants.Series.BuildMetaverse or
                 GunplaConstants.Series.PlamoKyoshiro => GunplaConstants.Timelines.Build,
 
                 _ => GunplaConstants.Timelines.Other
@@ -124,7 +128,8 @@ namespace ASP_site.Helpers
                 GunplaConstants.Series.HarmonyOfGundam or 
                 GunplaConstants.Series.BlueDestiny or 
                 GunplaConstants.Series.BattlefieldRecord or 
-                GunplaConstants.Series.RequiemForVengeance => "#FDB813", // Yellow-Orange
+                GunplaConstants.Series.RequiemForVengeance or
+                "GTO" or "Gundam The Origin" => "#FDB813", // Yellow-Orange
 
                 GunplaConstants.Series.WarInThePocket => "#8DB600", // Light Green
                 
@@ -168,11 +173,25 @@ namespace ASP_site.Helpers
 
                 GunplaConstants.Series.Seed or 
                 GunplaConstants.Series.SeedAstray or
+                GunplaConstants.Series.SeedXAstray or
                 GunplaConstants.Series.SeedDestiny or
                 GunplaConstants.Series.SeedFreedom or
                 GunplaConstants.Series.SeedStargazer => "#000080", // Dark-Blue
 
                 "Extreme Vs" => "#0000FF", // Gloss-Blue
+
+                GunplaConstants.Series.MSG00 => "#009688", // Teal
+                GunplaConstants.Series.AGE => "#C4A035", // Gold
+                GunplaConstants.Series.GReco => "#2E8B57", // Sea green
+                GunplaConstants.Series.IBO => "#6E2C3A", // Burgundy
+                GunplaConstants.Series.WFM => "#D4537E", // Pink
+
+                GunplaConstants.Series.BuildFighters or
+                GunplaConstants.Series.BuildFightersTry or
+                GunplaConstants.Series.BuildDivers or
+                GunplaConstants.Series.BuildDiversReRise or
+                GunplaConstants.Series.BuildMetaverse or
+                GunplaConstants.Series.PlamoKyoshiro => "#5C6BC0", // Indigo
                 
                 _ => "#808080" // Default Gray
             };
